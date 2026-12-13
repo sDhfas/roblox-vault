@@ -16,11 +16,11 @@ Regular broadleaf green tree for the JJK lobby. Started as a cherry-blossom grey
 4. **Bake** – Cycles DIFFUSE, color pass only, 1024² each, packed.
 5. **Fit** – canopy object scale set to 2.6× (3× was too big); all 174 branch tips sit inside it. Always use this method
 ## Final stats
-| Part | Tris | Material | Texture |
-|---|---|---|---|
-| Tree_Trunk | ~616 | Tree_Bark_Baked | Sakura_Bark_Color 1024² |
-| Tree_Canopy | 6,500 | Tree_Leaves_Baked | Tree_Leaves_Color 1024² |
-| **Total** | **~7.1k** | | |
+| Part        | Tris      | Material          | Texture                 |
+| ----------- | --------- | ----------------- | ----------------------- |
+| Tree_Trunk  | ~616      | Tree_Bark_Baked   | Sakura_Bark_Color 1024² |
+| Tree_Canopy | 6,500     | Tree_Leaves_Baked | Tree_Leaves_Color 1024² |
+| **Total**   | **~7.1k** |                   |                         |
 
 ## Animation (tried, reverted)
 A 120-frame gust sway (trunk lean + lagging canopy squash/rustle) was built in Blender, then removed. Lesson: Roblox does not import object-level animation; sway should be a Luau script. Reverting also reset the canopy scale wrongly once (must be uniform scale, not 1).
