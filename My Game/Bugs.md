@@ -16,6 +16,11 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 39 | Yuki's cannon kick looked like dancing: torso roll flipped sides between load and contact, both arms flung wide, step forward + slide back on landing | Kick v3: one lean direction, planted support foot, guard + balance arms, leg retracts in place | 2026-12-13 |
+| 38 | Yuki's Constriction: Garuda fell apart and re-assembled round the target (each piece blended on its own from the idle loop to the coil) | GarudaFollower.Slither: the body follows the head's trail and wraps | 2026-12-13 |
+| 37 | No movement anti-cheat: client teleport / speed / fly were accepted by the server | AntiCheatService + ACGraceUntil on every server move | 2026-12-13 |
+| 35 | Sukuna regenerated 1%/s (Roblox default Health script), undoing sorcerer damage | BossPhaseService removes it from the boss during the round | 2026-12-13 |
+| 36 | False phase 2 at round start (MaxHealth 100 -> 2000 read as 5% HP) | Phase checked from DamageService damage only | 2026-12-13 |
 | 34 | Dizzy stars around Sukuna's head (and everyone's) during the arrival: the intro freeze is a StunnedUntil stun | QuietStunUntil marks intro freezes; CombatController skips the stars / stun pose for them | 2026-12-13 |
 | 33 | Meguna V2 set didn't fit the 1.4x boss: body pieces double-scaled, head pieces snapped back to 1x (detaching resets to OriginalSize) | fitCostume sizes from stored BaseSize, updates OriginalSize, fixes the weld in place | 2026-12-12 |
 | 32 | Meguna V2 head/ears/hair stayed 1x on the 1.4x boss (loaded after the grow) | Costume pieces are scaled to the character's current scale before attaching | 2026-12-12 |

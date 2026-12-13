@@ -14,6 +14,12 @@ updated: 2026-12-12
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
+- [x] **Yuki v4** (v249): gravity field like [[REF - Yuki Gravity Field]] (slab ring, streaks, flares, bigger, victims' screen darkens + shakes, Yuki hasted M1s + -15% cooldowns in it), kicks + whip re-animated with tilt / hop / crunch + hitstop.
+- [x] **Yuki revamp** (v247): Blender clips (Shared.BlenderYuki), cannon kick, Star Rage: **Gravity** well (pins enemies, roots Yuki 1 s), overhead lash, constriction that slithers + wraps, all VFX purple. Waiting for the user's review. See [[Changelog]].
+- [x] **UI overhaul** (v243): dark JJK / cursed-energy theme (Shared.UITheme) on the roll screen (rebuilt), skill hotbar, HUD, shop, spin, results, music, hints. Backups in ServerStorage.Backups.UI_Before_Overhaul. Server anti-cheat (v238). See [[Changelog]].
+- [~] **Phase 9** done for everything testable solo (v233). Report: [[Shibuya Event - Final Report]]. **Still needs a multi-player test** + the open limitations listed there.
+- [x] **Phase 7 complete** (v231): boss health bar + intro beat, two phases (BossPhaseService), phase-2 attack variants, ground warnings, scaled HP. Phase 8 systems (EncounterService etc.) audited: boss KO / timeout / Sukuna leaving all return to the lobby cleanly. Multi-client test + Phase 9 still to do. See [[Changelog]].
 - [x] **Phase 6** spawn placement + round transition (SpawnService, MatchTransition), v207. Sukuna enters through the veil from BossSpawn. **Phase 7 (boss fight) awaits approval.** Placeholder creatures in `Assets/Placeholders/` (static, not imported). See [[Changelog]].
 - [x] Dev **FORCE START** button (top right, dev users / Studio only), v202. See [[Changelog]].
 - [x] **Sukuna Arrival, v181 + R6 follow-up** (replaces the scrapped Red Hour rooftop cinematic): title card → phase 1 Sukuna walks out of a veil, Blender walk-out clip, BugMan halo as the wheel, no accessories, #FFDBAC skin. [[Changelog]] · [[REF - Sukuna Arrives title card]]. Phase 4 remains on hold.
@@ -58,7 +64,7 @@ updated: 2026-12-12
     - **Build Shibuya 2x bigger** (user, 2026-12-12): `EventConfig.Arena.SizeScale = 2`.
     - The Kamo rework (poison/guided arrows, Red Scale, Crimson Binding) is paused; the KamoArrow model is already in Weapons.
 0. **M1 animation (2026-12-09):** before touching any animation, read [[TRAIN - Animation Lessons (read before animating)]]. Yuki punches are now **v8** (yuki8.py, v163). Todo and the original Yuki finisher are **v5**, made with `Assets/Animation/combos5.py` (rubber-band punches, Rule 17) + `r6_ik.py` (IK legs are done). Details and how to re-bake: [[REF - M1 v4 (Todo + Yuki rework)]]. Waiting on the user's verdict.
-0d. **Yuki v2 next:** look at the ball / whip / coil in play and tune (Studio must not be minimized for screenshots); re-do the four move clips in Blender per Rule 14; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
+0d. **Yuki v3 (v247) awaiting review:** moves re-done in Blender (`yuki_moves.py`, Rule 14 done); tune from the user's notes; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
 0a. **R6 + animation:** all character motion goes through `Shared.RigAnimator` + `Shared.AnimClips` (no uploaded animations). New clips go in AnimClips.
 0. **Training dummy is permanent until the user says remove it** (`Workspace.Lobby.TrainingDummy`, delete the model). Dev access: `Config.Dev`.
 0b. Mai's guns deal real damage (server-side). Other moves are still visual only: next is damage, Kamo blood ammo, Yuki stagger. Mai v2 is waiting for the user's review. Keep polishing VFX at close range (Blood Edge done).

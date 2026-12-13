@@ -24,3 +24,4 @@ Files live in `References/Media/`.
 - [[REF - Mai Guns v2]]: revolver / AR-15 / sniper / rocket reference photos and the user's remodel notes (session 37)
 - [[REF - Sukuna Arrives title card]] — phase 1 arrival title card (8:31 P.M. / RYOMEN SUKUNA ARRIVES), 2026-12-12
 - [[REF - Red Hour rooftop]] — scrapped rooftop cinematic + videoplayback (6) inspiration, 2026-12-12
+- [[REF - Yuki Gravity Field]] — user screenshots: slab ring + dark streaks + flares for Yuki's gravity field (v249)
