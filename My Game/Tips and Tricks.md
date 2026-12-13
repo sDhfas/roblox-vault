@@ -73,3 +73,5 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **Smooth the follow target** (`centre += (target - centre) * (1 - exp(-dt*7))`). The creature trails a beat behind, and it feels alive.
 - **Bake once, replay the same math.** Blender exports a small table (`GarudaPath`), and Roblox runs the identical formula. That keeps the file tiny and the motion exactly like the Blender preview.
 - **Uploads:** copy files to `%TEMP%\GreenTreeExport`, then use Open Cloud `/assets/v1/assets`. Poll the operation until `done` to get the asset id.
+- **Never stack two ColorCorrection effects with negative Saturation.** They add up: −1 + −1 = −2, and that inverts the hue (red turns cyan). Park the other effect at 0 first.
+- **Impact frames:** Highlights ignore ColorCorrection. CC Brightness ±1 + Contrast 1 + Highlight (AlwaysOnTop, fill black or white) = a clean silhouette frame. Don't use PointLights for 1-frame flashes: under Future lighting they smear over several frames.

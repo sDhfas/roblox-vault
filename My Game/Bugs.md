@@ -11,11 +11,16 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
-| 11 | MCP screen_capture / video_capture time out (plugin version changed warning) | Any screenshot in Play or Edit | Studio Assistant plugin | Low (tooling) | 2026-12-08 |
 
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 39 | WCS sound atlas wouldn't load: uploaded by account 1371724734, the place is owned by 3350812505, so the game had no permission | The user added the experience (universe 10782017786) in the audio's Creator Hub Permissions; Atlas set to rbxassetid://136066101241765, all 9 cues play (v257). Lesson: audio for this game must be uploaded by the owner or shared with the experience | 2026-12-13 |
+| 37 | WCS white impact frame came out garish, hue-inverted (red turned cyan) | Two ColorCorrections at Saturation −1 add up to −2 = inverted hue. The WCS grade is parked at Saturation 0 during the frames (see [[Tips and Tricks]]) | 2026-12-13 |
+| 38 | WCS chant caption overlapped the HUD class bar | Caption moved up to Y 0.66 of the screen | 2026-12-13 |
+| 11 | MCP screen_capture / video_capture timed out | Both work again (2026-12-13). Recordings land in `AppData/Local/Roblox/tmp-capture-storage/mcp` (15 fps) | 2026-12-13 |
+| 36 | The 1.4x Sukuna was always in the jump pose and his walk never played: RigAnimator's ground ray was a fixed 3.7 studs, his root stands 4.2 up | Ray length 3.7 x character scale | 2026-12-13 |
+| 35 | Sukuna showed the player's Korblox leg (R6 CharacterMesh survives the costume) | RoleService strips CharacterMesh on transform and when one is added later | 2026-12-13 |
 | 34 | Dizzy stars around Sukuna's head (and everyone's) during the arrival: the intro freeze is a StunnedUntil stun | QuietStunUntil marks intro freezes; CombatController skips the stars / stun pose for them | 2026-12-13 |
 | 33 | Meguna V2 set didn't fit the 1.4x boss: body pieces double-scaled, head pieces snapped back to 1x (detaching resets to OriginalSize) | fitCostume sizes from stored BaseSize, updates OriginalSize, fixes the weld in place | 2026-12-12 |
 | 32 | Meguna V2 head/ears/hair stayed 1x on the 1.4x boss (loaded after the grow) | Costume pieces are scaled to the character's current scale before attaching | 2026-12-12 |

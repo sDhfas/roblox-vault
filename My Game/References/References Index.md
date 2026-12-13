@@ -24,3 +24,5 @@ Files live in `References/Media/`.
 - [[REF - Mai Guns v2]]: revolver / AR-15 / sniper / rocket reference photos and the user's remodel notes (session 37)
 - [[REF - Sukuna Arrives title card]] — phase 1 arrival title card (8:31 P.M. / RYOMEN SUKUNA ARRIVES), 2026-12-12
 - [[REF - Red Hour rooftop]] — scrapped rooftop cinematic + videoplayback (6) inspiration, 2026-12-12
+- [[REF - Sukuna Slash VFX (2 videos)]] — Roblox slash showcase + JJK anime compilation, frame breakdown; source for the v246 slash VFX rework, 2026-12-13
+- [[REF - World Cutting Slash (video)]] — three Roblox WCS versions (chant captions, impact frames, crescent, ground split, sound layers); source for the v253 WCS revamp, 2026-12-13

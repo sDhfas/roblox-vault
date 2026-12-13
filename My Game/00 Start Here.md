@@ -14,6 +14,8 @@ updated: 2026-12-12
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Sukuna slash VFX rework (2026-12-13, v246):** razor needles with white/red flicker + collapse, red slits, starbursts, glints, floor scars instead of dust; from the user's 2 videos: [[REF - Sukuna Slash VFX (2 videos)]]. Not published yet.
+- [x] **Phase 8 + Sukuna walk / sprint / M1s (2026-12-13, v228):** sorcerer combat tallies, defeat + spectate, end conditions, disconnect handling, rewards; Sukuna's own Blender walk, sprint and 4-hit M1 combo (`Assets/Animation/SukunaWalk_R6.py`). See [[Changelog]]. Needs a multi-client test; re-run the Blender script to put the run + M1 actions into the .blend.
 - [x] **Phase 6** spawn placement + round transition (SpawnService, MatchTransition), v207. Sukuna enters through the veil from BossSpawn. **Phase 7 (boss fight) awaits approval.** Placeholder creatures in `Assets/Placeholders/` (static, not imported). See [[Changelog]].
 - [x] Dev **FORCE START** button (top right, dev users / Studio only), v202. See [[Changelog]].
 - [x] **Sukuna Arrival, v181 + R6 follow-up** (replaces the scrapped Red Hour rooftop cinematic): title card → phase 1 Sukuna walks out of a veil, Blender walk-out clip, BugMan halo as the wheel, no accessories, #FFDBAC skin. [[Changelog]] · [[REF - Sukuna Arrives title card]]. Phase 4 remains on hold.
@@ -50,6 +52,7 @@ updated: 2026-12-12
 - [x] **Shibuya event Phase 2 (2026-12-12, v151):** fair event-chance formula, server-side roll before each round, boss spin UI (EventService, EventController, EventSpinUI): [[Event Roll and Boss Spin]]
 - [x] **Sukuna spin v2 (2026-12-12, v153):** every round a reel of the players picks who is Sukuna (weighted by matches played in that server without being Sukuna); the Shibuya roll rides on it
 - [x] **Phase 3 — Sukuna assets + role reveal (2026-12-12, v157):** user-provided Roblox assets (head, shirt, pants, floating Mahoraga wheel) applied to the Sukuna player on round start. RoleRevealUI: darken/vignette/flash/shake for Sukuna, blue card for Sorcerers, red world FX on boss. Wheel uses spring-follow with bob and spin. Rule 14 deviation: SukunaReveal clip is keyframed, not Blender-baked.
+- [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #39)
 
 ## What's next
 00. **Shibuya Sukuna event:** Phases 1-3 done. **Waiting on the user** for:
