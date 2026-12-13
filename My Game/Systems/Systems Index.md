@@ -1,0 +1,13 @@
+# Systems Index
+Back to [[00 Start Here]] · template: [[_System Template]]
+
+| System | Status | Scripts | Notes |
+|--------|--------|---------|-------|
+|        | Idea / Building / Done |  |  |
+| [[Performance]] | Done | PerformanceController, CutsceneController | mobile optimization pass |
+| [[Wind]] | Done | WindController, Config.Wind | trees + shrubs sway one way |
+| [[Wheel Spin]] | Done (visual) | WheelController | Daily Spins wheel animation |
+| [[Domain Emergence]] | Done | CutsceneController, CutscenePlayer, PortalFX, Shared.CutsceneClips | roll-pad to domain entrance cutscene |
+| [[Save System and Match Progression]] | Done (Phase 1) | DataService, MatchProgressService, MatchService, ClassService, Shared.EventConfig | saves + event points |
+| [[Shibuya Sukuna Event - Phase 0 Inspection]] | Inspection | n/a | architecture report for the event |
+| [[Event Roll and Boss Spin]] | Done (Phase 2) | EventService, EventController, EventSpinUI, Shared.EventConfig | event chance + server roll + spin UI |

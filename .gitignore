@@ -1,0 +1,18 @@
+# Per-person Obsidian state (stops you two overwriting each other's layout)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+
+# Videos are too big for GitHub (100 MB per-file limit) - share these another way
+*.mp4
+*.mov
+*.mkv
+
+# Blender autosave backups
+*.blend1
+
+# System junk
+.DS_Store
+Thumbs.db
+desktop.ini

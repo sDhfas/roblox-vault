@@ -1,0 +1,75 @@
+---
+tags: [tips, blender, roblox]
+---
+# Tips & Tricks (Blender -> Roblox)
+Back to [[00 Start Here]] · [[Blender Animation Pipeline]] · [[Garuda]] · [[Bugs]]
+
+Hard-won lessons from building Garuda, the M1s and the video copies. Read this before modelling or animating.
+
+## Modelling for Roblox
+- **One palette texture instead of many parts.** Put colours in a grid image, then point each face's UVs at a colour cell. Each piece becomes ONE MeshPart with many colours, which means fewer parts and better mobile performance.
+- **Palette size: at least 256 px, with 64 px cells.** Small cells bleed into each other when Roblox shrinks textures at a distance (the black eye turned the bone zebra-striped). Keep shade colours close to the base colour.
+- **TextureID needs the IMAGE id, not the Decal id.** After uploading a Decal, run `InsertService:LoadAsset(decalId)` and read `Decal.Texture`. That gives you the real image id.
+- **Roblox recentres every imported mesh on its bounding box.** Export all meshes at the origin in one FBX, then read each part's position relative to the model pivot. That's its offset; store it as an attribute (`Offset`) and apply it every frame.
+- **Axes after FBX import** (default Blender export): Blender +Y becomes Roblox **+Z**, and Blender +Z becomes **+Y**. Build the CFrame with `CFrame.fromMatrix(pos, up:Cross(fwd), up, fwd)`.
+- **Reuse meshes.** 36 Garuda pieces use only 13 unique meshes. Size them per piece with `Size = BaseSize * scale`.
+- **Turn collision off** for anything visual (CanCollide, CanTouch and CanQuery all false), and **give shadows to the main piece only**.
+- **Chains (snakes, tails, ropes):** spacing between links must **shrink with link size**, or the small end turns into floating beads.
+
+## Animating in Blender
+- **Get timing right from video:** key at the video's real timestamps (frame = seconds x 30), and use fractional frames. Don't round.
+- **Hard poses (big bend + twist):** don't guess joint angles. Give each limb the **world direction it points** in the video, and solve the joint angles from that (`refcombos.W(...)`).
+- **Quaternion flips:** neighbouring keys must stay in the same hemisphere (flip the sign if `dot < 0`). Otherwise a limb swings the long way round between keys.
+- **A big swing (windmill, over the head) needs in-between keys.** Blender always takes the shortest path between two keys.
+- **Snake/dragon motion:** make the head follow a path and every segment follow the **same path a fixed distance behind**. Add a travelling wave (sin(k·distance − w·time)) that grows toward the tail. Bank into the turns. That reads as fluid and "wave-like".
+- **Resample paths by arc length**, so the head glides at a steady speed instead of speeding up and slowing down.
+- **Loops must be seamless:** use whole periods (the 7 s lap), and sin terms with whole numbers of cycles per lap.
+
+## Whole-body weight (Rule 15, learned the hard way on Todo/Yuki)
+- Full lesson list from the user's training videos: [[TRAIN - Animation Lessons (read before animating)]].
+- **Use IK legs** (foot targets) so the feet stay planted while the torso moves. The reference animators all do this.
+- **Legs do not follow the torso in R6 by default** (RigAnimator legs are relative to the root part). Give every leg key the torso's yaw, or the hips stay frozen and only the arms seem to move.
+- **Step in and sink on contact** (root forward 0.5-0.9 stud, down 0.2-0.3), shift the weight back on the wind-up, settle after.
+- **Counter-motion:** the arm that is not punching pulls back to the hip at contact. Never park it raised.
+- **A hook crashes INTO the target in front.** If the fist sweeps past to the side, it reads as a slap.
+- **The finisher must stay the attack it starts as.** Big leg poses during a punch's hold read as a kick.
+- **Spins turn the whole body** (legs included) and keep turning the same way to face front again.
+
+## Reading reference video
+- **Read each move from the angle that shows it best:** hooks and spins from the top-down view, heights and punches at the target from the front (a white hand end facing the camera = the arm points at the target).
+- **Check which joint a glowing block hangs from** before calling it a fist. Yuki's back kick foot looked like a hammer fist.
+- **JJS M1 template:** 1-frame snap (limb starts glowing), wind-up twist about 0.2 s, 2-4 frame whip with an arc trail, held follow-through, guard. About 0.58 s per press.
+- **Dense bakes blend as rotations, never as Euler numbers** ([[Bugs]] #16).
+
+## Checking your own work
+- **Render from the reference's camera angle** and lay the renders side by side with the video frames. You spot wrong arms in seconds.
+- **Render a GIF of the loop** before going to Roblox. It's cheap and shows the motion problems.
+- In Studio, **measure things** (distance to the player, head movement, ms per frame), don't just look at them.
+- Teleporting a test player? **Don't drop them on the roll pad.** It starts the cutscene and rolls a new class.
+
+## v4 M1 toolkit (session 34)
+- Author poses, not joint angles:
+  - root: pitch / yaw / roll;
+  - `p`: body offset;
+  - feet: floor targets;
+  - arms: world directions `W(fwd, right, up)`;
+  - head: world pitch / yaw.
+
+  `r6_ik.py` solves the legs (IK), the arms (swing) and the neck.
+- Key modes:
+  - `sharp` on the contact key: arrive fast, leave from rest.
+  - `stop` on the settle key.
+  - Everything else is a smooth spline.
+- Contact: aim the punching arm horizontal (up 0 to 0.1) straight at the target. Wind-ups stay low (up about -0.55 to -0.8) or the hands look like they randomly rise.
+- Turning the body 180 degrees flips what root pitch means: pitch is world-frame.
+- Check every bake with:
+  1. A contact sheet: side, front and top, with the dummy at z = -4.2.
+  2. The joint-jump check: under about 110 degrees per frame and no flips.
+  3. In Play, read limb positions numerically with `HRP:PointToObjectSpace`. Screenshots of dark avatars are hard to read.
+
+## Roblox runtime
+- **Move many parts with one `workspace:BulkMoveTo(parts, cframes)`.** Never set `.CFrame` in a loop.
+- **Distance LOD:** hide far-away pieces, and update at half rate in the middle distance.
+- **Smooth the follow target** (`centre += (target - centre) * (1 - exp(-dt*7))`). The creature trails a beat behind, and it feels alive.
+- **Bake once, replay the same math.** Blender exports a small table (`GarudaPath`), and Roblox runs the identical formula. That keeps the file tiny and the motion exactly like the Blender preview.
+- **Uploads:** copy files to `%TEMP%\GreenTreeExport`, then use Open Cloud `/assets/v1/assets`. Poll the operation until `done` to get the asset id.

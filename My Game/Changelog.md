@@ -1,0 +1,881 @@
+---
+tags: [log]
+---
+# Changelog
+Back to [[00 Start Here]] · see also [[Bugs]]
+
+Newest first.
+
+### 2026-12-13 — No dizzy stars during the arrival, v208
+- The intro freeze (RoleService "Reveal" stun) used `StunnedUntil`, so CombatController drew the hit-stun dizzy stars + stun pose on everyone, Sukuna included. RoleService now also sets `QuietStunUntil`; CombatController skips the stars and the stun pose for a quiet stun (combat stays locked the same). Tested: frozen, no stars.
+
+### 2026-12-13 — PROJECT 1 Phase 6: spawn placement + round transition, v207; placeholder creatures
+- **SpawnService** (NEW, `ServerScriptService.Services`, in Main's SERVICE_ORDER after ArenaBuilder):
+  - Sukuna: the arena's designated **BossSpawn** (just inside the city veil, facing the crossing), so his arrival walk still carries him in **through the veil** (user: keep that). Extra Sukuna stand beside him (14 / 28 studs).
+  - Sorcerers: candidates on rings of 34 / 46 / 58 studs around the crossing (24 each) + the arena TeamSpawns, spread evenly by angle, facing the boss.
+  - Every spot validated on the server: ground under it (ray ignores non-collidable paint), nothing overhead (not in / under a building), level enough, a clear standing box, MinGap 6 between players, 14 from Sukuna.
+  - Safe placing: waits for the character (fresh LoadCharacter if missing / late, 2 tries), streams the area in, moves + anchors, checks they arrived (6 studs); 2 retries, then a spare valid spot, then the lobby. Never left in the void.
+- **MatchService.startMatch**: fires `MatchTransition "out"` (black) to participants, plans + places everyone in parallel, **waits for all placements** (bounded) before the round hooks run, so the arrival / role cards / combat only start once everyone is down. Players sent to the lobby get `"in"`.
+- **MatchTransition** (NEW LocalScript): fades to black with a red line while placing; hands over to the arrival's title card once it is up (StartAt + 0.55 s); fades back by itself after 20 s at most.
+- Config: `EventConfig.Spawns` (Centre, Rings, PerRing, MinGap, BossClear, CharLoadTimeout, ArriveTolerance, Retries).
+- Tested solo (Force Start): 80 valid street spots, 0 rejected after the paint fix; 12-player plan min gap 17.6 studs; Sukuna walks from outside the veil wall (z 1861) to BossSpawn (z 1849.5) through it. Not yet tested with several real clients.
+- Note: `EventConfig.Arena` / `Veil` (the 2x ShibuyaEvent map at z 3500) is still unused; spawns use the live ShibuyaArena.
+- **Placeholder creatures** (static, no rig / animation per user; original blocky designs): `Assets/Placeholders/` placeholder_creatures.py, Placeholders.blend, Placeholder_Stag / Ox / Owl / Wolf .fbx (422 / 248 / 338 / 224 tris), renders/placeholders.png. Not imported into Studio yet.
+- The user's reference images for these were Jujutsu Kaisen shikigami; declined modelling those designs, made generic stand-ins instead.
+
+### 2026-12-12 — Meguna V2 set fits the 1.4x boss, v205
+- User: "the outfit doesnt fit". v203's fix pre-scaled late pieces, so body pieces ended up 1.4 x 1.4 (haori 6.5 studs) while head pieces still reset to 1x.
+- RoleService `fitCostume`: every costume accessory stores its scale-1 size (`BaseSize`, `BasePos` on its attachments). After the costume goes on and after `grow`, each piece is set to exactly BaseSize x character scale, its `OriginalSize` value is updated to match, and the AccessoryWeld C0/C1 are reset from the attachments. Pieces are never detached (Roblox snaps a detached accessory back to OriginalSize).
+- Tested solo: all 10 pieces ratio 1.40, head centred on the Head, front view fits.
+
+### 2026-12-12 — Phase 1 boss wears the Meguna V2 set, v203
+- User-provided catalog set (rigid R6 accessories, used as-is) added in RoleService `MEGUNA_V2`: 2D Head 112907702267077, Ears 125442520305369, Hair 87632774611140, Torso 129733963711609, Arm L 105131449979177, Arm R 73020432769130, Sleeve L 112256645997087, Sleeve R 80147870813748, Haori 98233180782983, Pants 135679436670414. Replaces the v1 head accessory; the old shirt/pants stay underneath as a base layer.
+- Real head + face hidden (the V2 head is a full head mesh). Pieces are non-colliding and massless.
+- Pieces that finish loading after the boss has grown are pre-scaled to his current size (the head was 1.2 studs on a 1.4x body).
+- A first 3D outfit was built in Blender (`Assets/SukunaOutfit/`: sukuna_outfit_build.py, .blend, .fbx, renders; 2.4k tris). It is **not used** (superseded by the V2 set) and was never imported.
+- Tested solo: all 10 pieces on, head 1.68 studs at 1.4x, arrival plays normally.
+
+### 2026-12-12 — Dev Force Start button, v202
+- `StarterPlayerScripts.DevForceStart` (NEW): gold **FORCE START** button, top right. Only for dev users (`Config.Dev.UserIds`, or anyone in Studio). Only shows in the lobby / intermission.
+- Sends `DevAction "ForceStart"`. ClassService checks dev again (3 s cooldown) and calls `MatchService.ForceStart()`. That starts a normal-length round with any player count; from intermission it skips straight to the roll. The Sukuna roll + arrival still play. Everyone gets an "X force started the round" announcement.
+- Tested solo in Studio: Lobby → Intermission → InMatch in 11.6 s, rolled Sukuna, button hid in the match, console clean.
+
+### 2026-12-12 — R6 arrival follow-up
+- Corrected the imported BugMan halo pivot, lowered it to 3.28 studs above the root before scaling, and kept the spring follow, bob and spin. Removed unused rooftop casting and catalog wheel loading.
+- Raised the veil to hide the halo before emergence. The title covers streaming requests for distant Sorcerers. Adjusted exposure and framing, restored previous CoreGui settings and added a cleanup timeout.
+- Re-baked the 191 Blender frames at 30 fps and verified the original JSON hash. Tested the solo boss round, late accessories, all six skin colors and a simulated Sorcerer reveal through cleanup. Two-client streaming remains unverified. Saved in Studio without publishing.
+
+### 2026-12-12 — Sukuna Arrival replaces Red Hour, v181
+- **Red Hour scrapped** (user). Cinematic off (`EventConfig.Roles.Cinematic.Enabled=false`). RedHourCinematic + the Cinematics folder archived in `ServerStorage.Backups.RedHour_Scrapped`. The Blender files stay in `Assets/RedHour/`.
+- **Arrival (new, 10.6 s, every player after the roll)** `StarterPlayerScripts.Controllers.SukunaArrival`:
+  - Title card from [[REF - Sukuna Arrives title card]] (0–3.9 s).
+  - Then a dark veil dome (ForceField shell, black core, ink rim) and phase 1 Sukuna (1.4x) walks out of it toward camera.
+  - Cocky walk (chest out, chin up, loose arms), stops, cracks his neck, throws his arms open, drops into a stance.
+  - Camera: low wide on the veil → low tracking shot → push-in on the neck crack → pulls back wide for the show-off.
+  - HUD + CoreGui held off the whole time (property guard, the match HUD turns itself back on otherwise). Everyone is stunned for the arrival.
+- **Animation made in Blender** (Rule 14): `Assets/Animation/sukuna_walkout.py` (scene "Sukuna Walkout" in RedHour.blend, 30 fps, 190 f) → `BlenderSukuna.lua/.rbxmx` → `ReplicatedStorage.Shared.BlenderSukuna` (`SukunaWalkout`, 6.33 s, events crack 4.5 / show 5.27, WalkSpeed 2.75).
+- **Server** (RoleService): anchors the boss, puts him behind the veil, walks the same eased path the clip expects, then releases him at 10.6 s. Ground found by raycast.
+- **Wheel = BugMan's halo**: cut from the BugMan model in Blender → `ReplicatedStorage.SukunaAssets.Halo` (MeshPart + SurfaceAppearance). 2.8 studs at scale 1 (3.9 at 1.4x). Same spring follow / bob / spin as before. Catalog wheel is only a fallback.
+- **Phase 1 look**: every own accessory removed (only the costume head stays), skin #FFDBAC on all parts. AvatarService no longer re-dresses a costumed character, and RoleService repaints if anything changes the BodyColors.
+- **Tested** (solo forced round): card, veil, walk sync, neck roll, arms open, settle, skin ffdbac on every part, 1 accessory (costume), halo 3.9 studs, boss unanchored after, console clean (only the #28 notice). Not yet tested with several players.
+
+### 2026-12-12 — Phase 3 and Red Hour, v169
+- Eligibility rechecked at Shibuya start, separate server feeder draw from living Sorcerers, participant-specific reveals, stale reel closes and disconnect role cleanup. [[REF - Red Hour rooftop]] records the Blender and Studio versions. Solo cutscene playback and simulated draw tests passed. Multi-client synchronization pending. No Phase 4.
+
+### 2026-12-12 — Mai motion polish, v165
+- Blender mai_polish.py / mai_polish.json uses the original baked_mai.json as input. Eight 60 Hz body clips, bounded smoothing and matched loop ends. Same lengths, masks and event times. Kamo remains 30 Hz. Fixed RigAnimator stride helper shadowing the action sampler. Isolated Studio R6 joint motion confirmed for all eight Mai clips and four Yuki M1s.
+
+### 2026-12-12 — R6 stride v6, place v164
+- Shared.RigAnimator uses two Blender cycles (Assets/Animation/stride6.py and stride6.json), phase-blended with speed. Straight arm paths, counter-rotation, weight transfer, longer sprint. No speed changes. Checked Studio DbgVel walk 16, run 28, reverse, strafe, idle and Yuki hit events at 1x and half speed. Awaiting live player feedback.
+
+### 2026-12-12 — Yuki heavy M1 v8, place v163
+- v162 (yuki7.py) replaced the jab and body shot. Player felt the first looked like a chop and disliked the uppercut. v163 (yuki8.py) replaces 1 with a horizontal hook and 3 with a driving cross. Retains v7 body hook and original kick. Studio tested all 4 events at normal and half speed. Awaiting feedback.
+
+### 2026-12-12 — M1 v6, place v161
+- Blender yuki6.py + yuki6.json in Assets/Animation. Yuki punches 1–3 only. Short left jab, right body hook, rising left. Stance and leg smoothing revised. Original kick and hit frames 6/20/35/49 preserved. Studio RigAnimator playtest fired all 4 events at 1x and 0.5x. Awaiting player feel feedback.
+
+### 2026-12-12 — Lobby polish (v160, saved)
+- Dimmed 41 paper lanterns. StarterPlayerScripts.LobbyWelcome adds a dismissible 16-second training dummy direction and distance cue. Client-only mist, motes and 24 tumbling leaves pause outside the lobby or on role assignment. Solo check: 20 emitters active, zero leaf overlaps sampled, no leaf collisions.
+- DataService selects Studio_PlayerData_v1 in Studio. Live store unchanged. [[Bugs]] #28 still open. Shibuya deferred.
+
+### 2026-12-12: Phase 3 — Sukuna assets, role reveal, floating wheel (v157)
+- **Assets wired in** from user-provided Roblox catalog items:
+  - Head: `96441451632606` (Sukuna Meguna head accessory)
+  - Shirt: `18731614418` (Meguna)
+  - Pants: `18731616491` (Meguna)
+  - Wheel: `17257802298` (Mahoraga Divine General Gold Wheel)
+- **RoleService** (`ServerScriptService.Services.RoleService`): on round start, every Sukuna gets the costume (shirt, pants, head) swapped in and a floating wheel spawned above them. The wheel uses a critically-damped spring follow with gentle bob (0.6 stud amp, 1.8 Hz) and slow spin (0.4 rps). Wheel is anchored, non-colliding, and auto-destroyed when the character despawns. Assets are cached with InsertService.
+- **RoleRevealUI** (`StarterPlayerScripts.Controllers.RoleRevealUI`, NEW): client-side reveal screens.
+  - **Sukuna:** darken overlay → red vignette (UIGradient) → at the rise (1.3 s) a red flash + camera shake → "YOU ARE SUKUNA" / "THE KING OF CURSES" → fade out.
+  - **Sorcerer:** light darken → blue-bordered card "YOU ARE A SORCERER" with who Sukuna is → fade out.
+  - **World FX (everyone sees):** red Highlight + PointLight on the Sukuna character. Burst particles at the rise. Attempts to play the SukunaReveal anim via LoadAnimation.
+- **EventController** updated: now listens to `RoleReveal` remote in addition to `EventRoll`.
+- **Note:** the SukunaReveal clip is keyframed in AnimClips, not Blender-baked. This is a deviation from Rule 14 (animate in Blender); logged here for tracking.
+- **Tested (solo forced round, v157):** Role = Boss, Scale = 2, shirt/pants swapped, head accessory applied, SukunaWheel in Workspace with correct spring position (Y≈16). Console clean (only the expected DataStore Studio warning, Bug #28).
+
+### 2026-12-12: Sukuna spin v2 (a reel of the players, every round)
+- **The user's notes:** "The roll should be between players, either they are Sukuna or a Sorcerer, not regular 1vAll or Sukuna". It should play every round and be weighted: "the more matches they played not getting Sukuna the higher the chance, in that one server".
+- **Every round,** 10 s before it starts, the server draws who becomes Sukuna.
+  - Weight = 1 + 0.5 × matches completed **in this server** without being Sukuna (cap 20, so max weight 11). Chance = weight ÷ everyone's total.
+  - Last round's Sukuna gets weight 0 if anyone else is in the server.
+  - The counter is **per server, in memory, not saved**. It goes up for every Sorcerer in a counted round and back to 0 when the player is picked (`EventConfig.Boss.Selection`).
+- **MatchService:**
+  - `SetNextBoss` (spun player) plus the `NextBossUserId` attribute.
+  - `SetBossPicker` fallback (weighted redraw if the spun player left).
+  - The started hook now passes `Boss`.
+  - The random pick is replaced.
+  - `Progress.TimesSukuna` is now counted.
+- **The Shibuya Incident chance** is still rolled at the same moment, and the event is activated first.
+  - On a hit, the same spin ends with "SUKUNA HAS AWAKENED / THE SHIBUYA INCIDENT HAS BEGUN".
+  - Otherwise: "THE KING OF CURSES / <NAME> IS SUKUNA".
+- **Spin UI (`EventSpinUI` rewritten):**
+  - **Cards:** player cards with avatar headshot, name and "% SUKUNA" odds; your cards have a gold edge and "YOU". Each player appears about as often as their odds.
+  - **Landing:** the chosen card turns crimson with a SUKUNA stamp. Then "YOU ARE SUKUNA" or "YOU ARE A SORCERER".
+  - **Header:** your odds and matches without being Sukuna, plus the Shibuya chance breakdown.
+  - **Confirmation:** the Sukuna is only named if `NextBossUserId` matches, and Shibuya is only announced if `EventState` / `EventRollId` match. Otherwise "ROLL CANCELLED".
+- **Tested:**
+  - 100k weighted draws matched the expected odds (5 / 7.5 / 12.5 / 20 / 55 %).
+  - Real round loop: spun player → `Role = Boss`, `NextBossUserId` cleared, counter reset to 0, `TimesSukuna` 1.
+  - Screenshots: solo landing, and a 6-player Shibuya landing with pretend players (headshots, odds, "YOU ARE A SORCERER").
+  - Console clean.
+- Place saved as **version 153**. **Remind: Publish.**
+
+### 2026-12-12: Shibuya event Phase 2 (event chance + server roll + boss spin UI)
+- **New chance formula** (`EventConfig.ChanceBreakdown`, returns every step):
+  1. average = eligible players' total points / eligible count.
+  2. bonus = MaxBonus 25% × (1 − e^(−avg/8)): diminishing returns, never reaches its cap.
+  3. population factor = min(eligible / 8, 1).
+  4. chance = clamp(5% + bonus × factor, 0, 35%).
+  5. The chance is 0 when the event is disabled, there are fewer than 5 eligible players, or the server is on cooldown.
+- **Tested table:**
+  - At 8 or more eligible players, adding players changes nothing. 5 players get 62.5% of the bonus.
+  - avg 0 → 5%, 1 → 7.9%, 4 → 14.8%, 8 → 20.8%, 16 → 26.6%, 25 → 28.9%, even 1000 → 30% (never guaranteed).
+  - The random generator matched its odds (5% / 20% / 35% → 4.96% / 20.09% / 34.90% over 100k draws).
+- **New `Services/EventService`:** rolls once per intermission, 10 s before the round (`MatchService.OnBeforeRound`, new hook).
+  - One server random number decides. On success `EventState = "Activated"` and `EventRollId` are set **before** clients are told.
+  - The server builds the reel itself: card order, landing card and landing offset. The share of Sukuna cards follows the real chance, and failed rolls get a near miss.
+  - It sends the `EventRoll` remote with a shared start time.
+  - No duplicates: one roll per intermission, no roll while an event is activated or running, cooldown of 20 min and 2 rounds.
+  - Round start (new `OnMatchStarted` hook) → `Running`, and the eligible players' points are spent. Round end → cleared. Aborted intermission (new `OnRoundAborted` hook) → cancelled and the cooldown given back.
+- **New client `EventController` + `EventSpinUI`:** plays exactly the server's reel.
+  - Look: charcoal plate, crimson SUKUNA (宿儺) cards vs steel NORMAL ROUND cards, gold marker.
+  - Motion: 6.5 s quartic slow-down with ticking clicks and a wobbling marker.
+  - Success: red flash and shake, "SUKUNA HAS AWAKENED" / "THE SHIBUYA INCIDENT HAS BEGUN".
+  - Failure: "NORMAL ROUND".
+  - Success is only shown if the replicated attributes confirm it; otherwise it shows "ROLL CANCELLED".
+- **User request:** Shibuya will be built **2x bigger**. `EventConfig.Arena.SizeScale = 2` (520 × 520); spawns and veil radius (280) are already doubled.
+- **Tested in play:**
+  - Forced success: activated before the spin, the second roll was refused, Running at round start, points spent, cleared at the end.
+  - Next intermission on cooldown: no roll.
+  - Forced failure: normal round, no state.
+  - Spoofed success packet with no activation: the UI showed ROLL CANCELLED.
+  - Screenshots of the success landing taken. Console clean.
+- Role assignment is **not** done (waiting for approval). Place saved as **version 151**. **Remind: Publish.**
+
+### 2026-12-12: Save system + Shibuya event Phase 0 (inspection) and Phase 1 (config + match progression)
+- **Phase 0:** read-only inspection of the whole place. Report: [[Shibuya Sukuna Event - Phase 0 Inspection]].
+- **Save system (new `Services/DataService`):** one DataStore record per player (`PlayerData_v1`, key `u_<UserId>`).
+  - Session lock (`Lock = { Session, JobId, Time }`, 180 s timeout, refreshed by the 60 s autosave). Loads wait for another server's lock and take it over after 6 tries or once it is stale. A server that lost the lock stops saving.
+  - Failed loads give TEMPORARY data that is never saved, so it can't wipe real progress; the player is told.
+  - Saves: autosave, on leave (releases the lock), BindToClose, and `SaveNow` after a match is credited.
+  - Schema `Version` + reconcile (new fields are filled in on old saves).
+  - Saves `Classes` (owned, equipped, locked, spins, lucky spins, cash), `Progress` and `Stats`.
+  - **Studio:** API access is OFF, so DataService uses an in-memory stand-in with the same code path (see [[Bugs]] #28).
+- **ClassService now persists:** the profile IS `data.Classes`. It waits for the data to load, drops classes that no longer exist, and dev overrides never lower a real balance.
+- **New `Shared/EventConfig`:** every event setting in one place, plus `Validate()` and the formulas `BossHealth`, `BossDamageMultiplier`, `ChanceFor`.
+  - Settings: chance (base 5%, +1% per average point, max 35%), progression, eligibility (5 players), duration (7 min max), cooldown (20 min and 2 rounds), Sukuna health/damage scaling, phase threshold 50%, rewards, arena spawns (centre 0,0,3500), veil (radius 140), boss selection rules.
+- **MatchService:** every round gets a unique id (`MatchId` attribute).
+  - `OnMatchCompleted(info)` fires once per round. `Counted` follows `EventConfig.Progression`: at least 60 s and at least 2 players at the start; timeouts count.
+  - `OnParticipantLeft` hook; `IsParticipant`, `GetMatchId`.
+  - Studio-only `ServerStorage.DevTools.MatchDebug` (force or end a round, simulate a leave).
+- **New `Services/MatchProgressService`:** credits completed rounds, server-side only.
+  - +1 event point per completed round, capped at 25. Saved `RecentMatchIds` plus an in-server set block duplicates.
+  - Leavers and rejoiners are never credited for that round. Hourly cap of 12. Idle decay (3-day grace, then -1 per day, anchor moves so days are never charged twice). Optional leave penalty (off).
+  - `SpendForEvent` (for Phase 2), `GetEventChance` and the `EventChance` / `EventEligible` attributes.
+  - Player attributes `MatchesCompleted` and `EventPoints`.
+- **Fixed** [[Bugs]] #27 (YukiService never started).
+- **Tested in play (all pass):**
+  - 3 s round: not counted.
+  - Completed round: 0 → 1 point and saved.
+  - Replay and re-credit of the same id: ignored.
+  - Leave mid-round, then rejoin: participant false, 0 points, `MatchesLeft` +1.
+  - Hourly cap: round 3 credited, round 4 gives 0 points.
+  - Decay: -3 after 6 idle days, second pass 0, within grace 0.
+  - Release save clears the lock; reload works.
+  - Fresh foreign lock: load refuses and our save is refused (LostLock).
+  - Stale lock and last-try steal: load OK.
+  - Console clean.
+- **Not tested yet:** the real DataStore, because Studio API access is off.
+- Place saved as **version 149**. **Remind: Publish.**
+
+### 2026-12-10: Garuda v2 (lifelike model, red-dot eyes, 20% smaller) + Yuki moveset rework (server-driven)
+- The user's notes:
+  - Rework Yuki; make Garuda more lifelike, show the red eyes (they never showed on the old model), a little smaller so he curls into a ball, keep the idle animation.
+  - Eyes were too big: they should be red dots inside a black circle.
+  - New kit from the pasted master prompt: Returning Kick, Star Rage: Mass, Whip, Constriction.
+- **Garuda v2 model:** new smooth 20-sided skull + curved prongs (Blender), model asset `97832906058944`, palette image `84905264084307`. The old model is backed up at `ServerStorage.Garuda_v1_backup`. `GarudaFollower` scales it by `GS = 0.8`; loop, wave and idle are unchanged.
+- **Eyes:** separate neon piece `GarudaEyes` riding on the head (asset `82650488746225`): a small red dot inside a black circle per side. Verified in play.
+- **New shared data:** `Shared.YukiData` holds every number (damage, cooldowns, timings).
+- **New server module `Services/YukiService`** (started from Main; `MoveService` hands Yuki's casts to it). States: Idle, TransformingIntoBall, BallReady, Traveling, Returning, TransformingIntoWhip, Whipping, Constricting, Recovering. Cooldowns are published as player attributes `CdEnd_<moveId>`; the hotbar reads them (`ServerCd = true` in ClassData). Death / class change / leaving cancels the sequence, the buff and any restraint.
+  - **1 Garuda: Returning Kick:** ball forms (0.35 s), kick 12 dmg, ball returns, recast window 1.8 s, second kick 16 dmg; the 13 s cooldown starts after the whole sequence.
+  - **2 Star Rage: Mass:** 8 s, 20 s cooldown; M1 5 -> 7 (`CombatService` reads `StarRageUntil`); no stacking, no speed change. Yuki's base M1 is now 5 per hit.
+  - **3 Garuda: Whip:** 15 s cooldown, 16 dmg, 150 degree horizontal sweep, range 18, one hit per target.
+  - **4 Garuda: Constriction:** 23 s cooldown, single target, restrained 1.5 s, 4 x 5 = 20 dmg. `StatusService.Clear` added for cleanup.
+- **Client:** `GarudaFollower` got a pose layer (`SetPose` ball / whip / coil, `ReleasePose`; head arrives first, body wraps in behind). New `Shared.YukiFX` draws the server's `YukiFx` events (hooked in `GarudaController`). New R6 clips in `AnimClips.Moves` (keyframe tables, **not Blender-baked yet**, a deviation from Rule 14): GarudaReturningKick, GarudaReturningKick2, GarudaWhip, GarudaConstriction.
+- **Old moves:** Crushing Strike, Binding Assault and Mass-Enhanced Kick are gone from the kit; their MoveVFX / AnimClips entries still exist, unused.
+- **Verified (server numbers, in play):** kick 12 then 16, recast works, cooldown after sequence; Rage M1 5 -> 7, 8 s, 20 s cd, no refresh; whip 16 once and spam rejected; Constriction 4 x 5, WalkSpeed 0 during, cleared after.
+- **NOT yet verified visually:** Studio was minimized, so no 3D screenshots of the ball / whip / coil. Check the ball size, whip crescent orientation and coil radius by eye.
+- Place saved as version 145. **Remind: Publish** for players to see it. Blender scene saved to `Assets/Garuda/GarudaV3.blend`.
+
+### 2026-12-10: R6 animation master standard added to the vault
+- The user's notes: analyze the pasted "Professional Roblox R6 Character Animation Engine" instruction and put it in Obsidian.
+- New note [[TRAIN - R6 Animation Master Standard]] (References/): structure, distilled requirements, how it maps to rules 11-15, tensions to resolve, per-attack template, QC checklist, starting timings (marked as a proposal), takeaways. Listed in [[References Index]].
+- Takeaway: the master standard is the quality bar; delivery stays Blender -> `BlenderClips` -> `RigAnimator` (Rule 14), not published KeyframeSequences.
+- Next: run its QC checklist on the Todo + Yuki M1s and try a Sukuna 3-hit light combo under it.
+- No game or place changes this session (nothing to save or publish)
+
+## 2026-12-09 (session 41): shouldered AR aim, body follows the mouse, AR run fade, stuck-trigger fix
+- The user's notes:
+  - The AR hold looked bad. Bring it to the shoulder, lean into the stock, aim down the sights, off hand on it.
+  - The body follows the mouse while the AR is up. The hands don't move with the mouse.
+  - Use the same run fade as the six-shooter.
+  - Don't worry about collision; the hands must meet the gun.
+  - The legs looked crab-like and spread out. Walk really slow when shooting.
+- **AR mount:** the AR is now welded to the RIGHT ARM (`AR_HAND_C0` = (0, -0.95, -0.36), grip in the fist) instead of the torso mount.
+- **Shouldered aim:** the procedural Rifle stance (`RigAnimator.RifleHold`) replaces the ARHold and ARFire clips.
+  - The values were solved numerically in Studio using the real Motor6D geometry: left hand 0.03 studs from the handguard, barrel dot 0.999 with the facing.
+  - Torso turned 70 degrees right (bladed), neck turned back +66 and tipped down onto the stock.
+  - Right arm (80, -10, -72), left arm (124, 50, 11).
+  - The legs turn with the bladed body (`rifleFollow` uses the RigAnimator `_follow` path), and their steps are 60% shorter while the rifle is up.
+- **Mouse follow:** while the AR is up and not faded, the local client calls `face()` toward `aimDir` every frame and sets Humanoid.AutoRotate = false, then restores it. The hands don't pitch with the mouse (user).
+- **Run fade:** `st.arAlpha` fades the AR over 0.55 s while running, and the trigger is blocked until it's back. Verified: Transparency 1 at run speed 28, 0 after stopping.
+- **Shooting slow:** AR shots set `ShootSlowFactor` 0.3 (really slow); MovementController uses it in place of 0.55.
+- **Fixed:** the trigger could stick when a mouse-up was lost, and the AR would fire by itself. `MaiGun.Trigger(down, "mouse")` now releases itself if MouseButton1 isn't actually pressed.
+- **Fixed:** the session 41 spawnBig rewrite briefly dropped `weld.Part1`; caught in testing.
+- Debug-only attributes: `DbgFaceLock`, `DbgRifle`.
+- Saved as **v137**. Remind the user to **Publish**.
+
+## 2026-12-09 (session 40): two-handed aim shot, run fade, AR drop + rocket fixed
+- The user's notes:
+  - Shoot with both hands up, with recoil, and transitions that flow.
+  - The raise into the aim should be slowish, and she can't shoot during it.
+  - Shooting while walking reset the animation every shot, so the walk looked frozen.
+  - Running with the gun looked goofy: fade the gun out while running and back in after, with no shooting during the fade or while it's gone.
+  - The AR didn't drop when empty, and the rocket had no projectile.
+- **Fixed:** [[Bugs]] #26, which was behind both the AR and rocket bugs.
+  - The session 38/39 recoil helper `gunKick` used `wrists`, which was declared further down MaiGun, so it was nil there.
+  - Every shot threw "attempt to index nil with Instance" inside `kickback`.
+  - That aborted the rest of the shot code: the AR loop never reached `finishAR` or the server shot, and the rocket never sent `GunShot("Rocket")`.
+  - Fix: `wrists` and `setAlpha` are forward-declared above the per-frame loop.
+  - Verified in play: a full 30-round mag empties, the AR drops into MaiGunRuntime and the revolver returns. The rocket body and trail fly.
+- **Two-handed aim (procedural):**
+  - `MaiGun.Fire` sets the character attribute `GunAimUntil`. The `RigAnimator` aim layer (`gunAim`) raises both arms to `AimHold` (pitch 88, roll 58; hands meet, gap measured at 0.01) over 0.32 s and lowers over 0.45 s, 1.3 s after the last shot.
+  - The wrist aim (pitch 10, yaw -58, 0.25 forward) points the barrel straight ahead; it was solved in Studio.
+  - A click while raising fires once the aim reaches 0.97 (`st.pendingShot`); further clicks during the raise are ignored.
+  - There's no per-shot clip any more (MaiShot is no longer played), so the legs keep walking.
+  - Recoil: the gun spring plus `KICK.M1`, which now kicks both arms plus the torso and neck.
+  - Remote clients set `GunAimUntil` on GunFx M1, so everyone sees the aim.
+  - Verified: clicks at 0, 0.1 and 0.7 s gave 2 shots; the click during the raise was ignored.
+- **Run fade:**
+  - While running (gunRun > 0.5) the held six-shooter fades out over 0.55 s and back in when she slows.
+  - One per-frame place now sets the revolver's visibility: `max(outAlpha, runAlpha)` (outAlpha is dropped or reforming).
+  - `canShoot` is false while runAlpha > 0.
+  - While running the gun arm uses the normal run arm.
+  - Verified: running at 28 the revolver has Transparency 1 and a click doesn't fire; after stopping it's back to 0.
+- Saved as **v134**. Remind the user to **Publish**.
+
+## 2026-12-09 (session 39): smoother gun transition, calmer walk and run, free arm, Kamo's bow back
+- The user's notes:
+  - The gun "randomly shifts" when pressing W.
+  - Slow down the transition from the low hold to the up position.
+  - Running arms "aren't straight" and the character shakes too much.
+  - The walk still looks goofy.
+  - Mai's non-gun hand doesn't move when walking or running.
+  - Kamo's bow is missing.
+- **RigAnimator v5 gait (everyone):**
+  - The arms swing straight forward and back with no roll wobble (constant 5 degree relax).
+  - Smaller shoulder turn (5), torso roll 1.5, bounce 0.05, and no hip-pitch rocking.
+  - The run leans 12 degrees with bigger strides and arms pumping from +14. Measured torso roll while running: under 1 degree.
+- **Mai's gun blend:**
+  - New eased weights on the animator: `gunUp` (rate 4/s, about 0.6 s) and `gunRun` (rate 6/s). All arm blends are slerps (`lerpJ`) instead of Euler Vector3 lerps; the Euler lerps caused the odd in-between "shift".
+  - MaiGun's wrist reads the same `anim.gunUp` and `anim.gunRun`, so the gun and the arm move together. Measured: at most about 7 degrees per frame through the transition.
+  - The free hand leaves the gun as she starts walking and swings or pumps like everyone else's. Measured: -20..+28 degrees walking, -26..+68 running (it was about 0 before).
+- **Fixed:** [[Bugs]] #25, Kamo's bow missing. The `Weapons.KamoBow` template had the same WeldConstraint problem as #23. Every template in `ReplicatedStorage.Weapons` now uses explicit `PartWeld` Welds. Verified: the bow shows on his back.
+- Saved as **v133**. Remind the user to **Publish**.
+
+## 2026-12-09 (session 38): Shift to run for everyone, Ctrl for shift lock, livelier walk, Mai's gun holds
+- The user's notes:
+  - The dropped six-shooter still showed in her hand.
+  - Make the walk more lively, with the gun and in general.
+  - Move the gun up and forward in the hand so it looks held.
+  - Shooting while walking or running slows you.
+  - Shift is run, Ctrl is shift lock.
+  - Running and the gun should blend smoothly.
+  - Every character can run with the same animation, Mai with her gun stays close to it.
+- During the session the user changed the hold twice:
+  - First: "both hands down, between the legs".
+  - Then: "when she starts walking return to the up position but move it down a little".
+- **Fixed:** [[Bugs]] #24. The revolver stayed visible after she dropped it.
+  - Hiding used `LocalTransparencyModifier`, which Roblox's camera resets every frame for anything inside the character.
+  - MaiGun now hides and fades with `Transparency` (`setAlpha`, with each part's base stored in a `BaseT` attribute).
+  - Verified: the held revolver reads Transparency 1 while the AR is out, and the prop drops.
+- **New `Controllers/MovementController`** (added to `Client` CONTROLLER_ORDER):
+  - Hold Shift (or gamepad L3) to run at 28; walking is 16. On mobile there's a RUN toggle button.
+  - The server's WalkSpeed is the base: it only multiplies a normal base, so slows and stuns win.
+  - Speed eases in and out.
+  - The player attribute `ShootSlowUntil` (set by MaiGun on M1 and AR shots) drops speed to 0.55x and stops the run.
+  - Ctrl is shift lock. The new PlayerModule uses the Input Action System: `StarterPlayer.PlayerModule.InputContexts.CameraContext.MouseLockSwitchAction` Keyboard{Primary,Secondary}Binding are set to Left/RightControl. The old BoundKeys fallback is kept.
+  - Tested: Shift gives WalkSpeed 28 with no mouse lock; a shot drops it to 9, then it eases back to 27.8; Ctrl gives MouseBehavior LockCenter.
+- **RigAnimator v4 walk and run (all characters):**
+  - Springier bounce, bigger shoulder turn and arm swing, and a hip pitch on each step.
+  - `runF` now goes from 18 to 26 studs/s. The run leans in, takes longer strides and pumps the arms.
+  - Debug: the character attribute `DbgVel` fakes the speed on an anchored rig for Studio checks.
+- **Mai's six-shooter stance** (procedural, `GunStance = Pistol`):
+  - **Standing:** two-handed low hold. Both hands meet in front of the hips, and the gun hangs straight down between the legs.
+  - **Walking:** gun back up beside the head, a little lower than before (arm 114 degrees), bobbing and rocking with the stride, free arm calmer.
+  - **Running:** the gun arm pumps low and forward, the muzzle stays ahead, and the free arm pumps.
+  - All three blend by walk and run weight.
+- MaiGun:
+  - `HAND_C0` changed to (0, -1.08, -0.3): the grip sits in the fist and the frame rides above the knuckles.
+  - New wrist layer: pitch is 10 degrees standing, 44 walking and 48 running, plus a -26 degree yaw while standing so the barrel hangs straight. It eases to 0 whenever a clip plays (shots and moves aim along the arm) and stacks under the kick spring.
+- Hold changed again from the user's photo refs (`References/Media/Mai Guns v2/mai-hold-ref-1/2`) and "don't turn the body, just make both hands meet in the middle, don't worry about collision":
+  - **Standing:** both arms reach down and forward (pitch 34) and roll in (58) until the hands meet in the middle (measured gap 0.01 studs). No body turn. The wrist (pitch 50, yaw -46) aims the muzzle forward and 25 degrees down; those angles were solved numerically in Studio.
+  - **Walking:** gun up beside the head. **Running:** run arm. Unchanged.
+  - Tuning hooks (Studio only): character attributes `DbgLowHold` (Vector2) and `DbgWrist` (Vector2).
+- Saved as **v130**.
+- Follow-up, "move the gun forward a bit in the hands and point downwards more":
+  - The standing hold slides the gun 0.4 studs forward along the barrel (`HOLD_FWD`, part of the wrist layer).
+  - The muzzle now points 45 degrees down. The wrist was re-solved to pitch 26, yaw -54.
+  - Saved as the next version after v130. Remind the user to **Publish**.
+
+## 2026-12-09 (session 37): Mai guns v2 (low-poly cartoon remodel, feel pass, gun walks)
+- The user's feedback on Mai v1:
+  - No camera recoil.
+  - The AR looked bad with its "double mag" and needs one big mag.
+  - Make every gun more low-poly and cartoony.
+  - Chamber rounds should be grey with a gold striker pin; gold rounds stay fully gold.
+  - The sniper bipod was trash; then it was removed entirely.
+  - The sniper stock should be longer and "10x better".
+  - The rocket launcher needs two open ends.
+  - Kickback should feel lively.
+  - Add different walk and run animations while she holds a gun.
+  - Mai drops her six-shooter whenever she conjures another gun.
+  - After a move gun is dropped, the six-shooter fades back into her hand over 1 s, and she can't shoot until it's back.
+  - Screen shake should be VERY minimal and grow a little with gun size.
+  - Shot regen is now 5.6 s.
+- The user sent new references for the revolver, AR-15, sniper (Barrett / .50 cal, then a Beretta Corvus for the mag) and rocket (AT4 / LAW / RPG-22): [[REF - Mai Guns v2]].
+- `Assets/Guns/guns.py` v2 to v8 (renders in `Assets/Guns/renders/v3_*` to `v8_*`):
+  - New helpers:
+    - `prism()`: extrudes a side-profile polygon, so stocks and mags have real silhouettes.
+    - `bar()`: a strut stretched between two points.
+    - `tube(... r_out2, r_in2, liner)`: flared and open tubes with a dark inner sleeve.
+    - `Gun.scale`.
+  - **Revolver:** stainless frame, fluted round cylinder, full-length underlug, vented rib, red front sight, curved wood grip.
+  - **AR:** black AR-15 with a flip rear sight, an A-frame front sight, an M-LOK slotted handguard, ONE curved mag and a collapsible stock.
+  - **Sniper:** black/gunmetal; skeleton stock built from extruded profiles (comb, strut, open triangle, tall butt, recoil pad, cheek riser). No bipod. The mag went through several iterations and is now Corvus-style: short, boxy, grey, flush, slight slant, sitting deep in the gun. The pistol grip is longer.
+  - **Rocket:** AT4-style. Open at both ends, thick mid body, octagonal flared rear bell and front cap, tan straps, yellow band, pop-up sights.
+  - Asset ids:
+
+    | Gun | Asset id |
+    |---|---|
+    | Revolver | 118471553980705 |
+    | AR | 74714445247606 |
+    | Rocket | 110313920065717 |
+    | Sniper (final) | 106268367231822 |
+
+  - Templates were rebuilt in `ReplicatedStorage.Weapons.Mai`. The v1 models are kept in `ServerStorage.MaiGunsOld`.
+  - Muzzles:
+
+    | Gun | Muzzle | Other |
+    |---|---|---|
+    | Revolver | (0, .36, -1.78) | |
+    | AR | (0, .43, -2.31) | |
+    | Sniper | (0, .4, -4.32) | |
+    | Rocket | (0, .5, -2.4) | Backblast (0, .5, 1.89) |
+
+- **Feel (`MaiGun`):**
+  - Camera recoil is removed. A tiny jitter shake remains (degrees): M1 .16, AR .2, Sniper .42, Rocket .55, explosion .9.
+  - Lively kickback:
+    - A weld spring on the gun: it snaps back and the muzzle flips up, then it springs home with overshoot.
+    - New `RigAnimator:Kick()`: underdamped body recoil on the arms, torso and neck, on top of any clip.
+- **Six-shooter flow:**
+  - `spawnBig` drops a copy of the revolver, which free-falls and fades like the move guns.
+  - `dropBig` calls `revolverBack()`: the revolver fades in over `Config.Mai.RevolverBack` (1 s) with a cursed-energy outline, then a snap sound.
+  - `Fire()` is blocked until the revolver is back. The server mirrors this with `st.revolverAt` (DropAt + 1 s - 0.15).
+- **Gun walks (`RigAnimator`):** a new character attribute `GunStance`, set by MaiGun.
+  - `Pistol`: low-ready gun hand that barely swings, gun shoulder bladed forward, free arm swings. When running, the gun arm tucks up, the torso leans in and the free arm pumps.
+  - `Rifle`: shorter leg swing. Hold clips with `walkSway` (ARHold 1, ARFire .6, MaiShot .7) get the walk's torso bob and sway, so the gun bobs every step.
+  - Note: this is procedural, like the rest of the locomotion. It extends the JJS walk and is not a Blender clip.
+- Chamber UI: normal rounds are grey (150,153,160) with a gold primer; gold rounds are fully gold.
+- Config: `RegenTime 5.6`, `RevolverBack 1`, `DropAt` for AR .35, Sniper 1.92 and Rocket 1.34.
+- Fixed: [[Bugs]] #23, gun parts floating away from the hand (WeldConstraint offsets). The templates now use explicit `Weld`s (PartWeld).
+- Tested in Play:
+  - Revolver welded correctly, pistol idle and walk poses, chamber UI colours.
+  - AR summon drops the revolver and fires.
+  - No console errors.
+- Also tested: Heavy Sniper via the real key. The six-shooter drops as a prop, she kneels with the sniper, it drops and lies on its side, and the revolver fades back. No console errors.
+- Sniper final asset: 106268367231822 (MaiSniperV8).
+- Saved as **v125** (v122 before this work). Remind the user to **Publish**.
+
+## 2026-12-09 (session 36): Mechamaru removed, Mai Zenin added, Kamo reload
+- Mechamaru was removed from every script; backups remain in ServerStorage.
+- **Mai Zenin** (Uncommon) was added:
+  - **M1:** revolver shots from a 6-round chamber with server-side ammo (MaiChamber, MaiIdx).
+  - **Secret 5th move:** each round has a 15% chance to be gold, which does double damage.
+  - **Move 1, Assault Rifle:** 30 rounds, full auto, then she drops it and it fades over 3.7 s. 20 s cooldown.
+  - **Move 2, Rejuvenation:** a full reload with a fast-spinning chamber UI. 12 s cooldown.
+  - **Move 3, Heavy Sniper:** kneel, one 45-damage shot, stand, drop. 35 s cooldown.
+  - **Move 4, Rocket Launcher:** shoulder-fired homing rocket, 70 damage plus 25 splash. 40 s cooldown.
+- New and changed scripts: `MaiService` (server), `MaiGun` (client), `BlenderMoves` clips (`Assets/Animation/mai_anims.py`), guns (`Assets/Guns/guns.py`), and the gun SFX atlas.
+- **Kamo:** a 5 s blood reload after every 4th M1, with an animation and a bar.
+- No auto-aim for Kamo's bow or Mai's guns.
+- Fixed: [[Bugs]] #22, the rocket orbiting the target. Homing is now distance-scaled, with a 3.5 stud capture radius.
+- Saved as **v120**, then **v122**.
+
+## 2026-12-09 (session 35): v5 rubber-band punches, Yuki hand-plant kick, two engine fixes
+- The user reviewed v4:
+  - Yuki's spin kick was good, but she should **plant her hands** to show weight, and it did "a weird 180 twice" at the end.
+  - A missed 4th M1 made every character do "a weird stomp".
+  - The punches looked like **swings**. They must be **rubber bands** (new **Rule 17**, lesson 0 in [[TRAIN - Animation Lessons (read before animating)]]).
+- New file: `Assets/Animation/combos5.py`. Bake: `baked_v5.json`.
+- Changed: every punch is a rubber band:
+  1. Start down.
+  2. Tilt and pull back, with the arm leading and the body following.
+  3. Loaded creep.
+  4. A 2-frame cannon release straight at the target.
+  5. Overshoot, then settle.
+
+  The other hand comes forward on the load and yanks back on the release.
+  - **Todo:** R straight, L straight, R uppercut, then a heavy L straight finisher (long load).
+  - **Yuki:** L straight, R body shot, L uppercut.
+- Changed: Yuki's 4th is now spin, dive, **both hands planted on the floor**, a mule kick straight back into the target, a held kick, then she pushes up off her hands and finishes the turn to face front.
+- Fixed: [[Bugs]] #20, the double 180 flip. `RigAnimator.lerpJ` blends rotations (slerp) instead of Euler numbers. This affects every fade and mask in the game.
+- Fixed: [[Bugs]] #21, the stomp on a missed finisher. The `Whiffed` clip no longer plays on a miss. The finisher's own follow-through plays, and the miss lock still applies.
+- Fixed in the Blender tools: planted R6 feet now slide out along the floor instead of driving through it (`r6_ik.solve_leg`). Hit events land on the first frame at or after contact.
+- Yuki's gaps are now 0.42 / 0.42 / 0.42 s. Todo's are unchanged.
+- Checks: checksum matches, the worst joint step is 109 degrees in one frame, no console errors, and a full combo for both classes was played on the dummy.
+- Saved as **v114**. Remind the user to **Publish** after approving.
+
+## 2026-12-09 (session 34): Todo + Yuki M1s rebuilt from scratch (v4: IK feet, one spline, overlap)
+- The user asked Claude to redo the M1s on its own, using the training lessons ("try to invision what gets the person there and create the fluid movements").
+- New Blender tooling in `Assets/Animation/`:
+  - `r6_ik.py`: planted **IK feet**; the root sinks on its own when the stance gets wide; one **cubic spline** through the whole combo; arms lag the torso by 0.025 s and the head by 0.05 s.
+  - `combos4.py`: both combos, written as key poses.
+  - `v4tools.py`: contact sheets with colour-coded limbs and a dummy target.
+  - Bake: `baked_v4.json`. Renders: `renders/v4/`.
+- **Aoi Todo:**
+  1. Right hook: the arm swings out wide and crashes into the target.
+  2. Left hook.
+  3. Right uppercut from a dip.
+  4. Heavy left straight: long coil, big step-in, held impact. No kick.
+- **Yuki Tsukumo:**
+  1. Left straight, chambered at the hip.
+  2. Right body hook.
+  3. Left uppercut (the user asked for this).
+  4. Spinning back kick: pivots on the left foot, leans away, and the right heel drives straight back into the target. The spin carries on round to face front (no reset).
+- Every hit runs load, release, a 2-frame strike, overshoot, settle, then a slow drift that becomes the next hit's load (Rule 13). The free arm pulls back to the hip, and guards stay low (no raised hands).
+- Changed: clip lengths and gaps.
+  - Todo clips: 0.53 / 0.50 / 0.53 / 1.17 s. Gaps: 0.48 / 0.45 / 0.48 s.
+  - Yuki clips: 0.47 / 0.47 / 0.50 / 0.83 s. Gaps: 0.42 / 0.42 / 0.45 s.
+  - Hit events land when the fist arrives (torso contact + 0.025 s).
+  - `SWING_LIMB` for Todo is now R, L, R, L.
+- Checked:
+  - Baked data checksum matches.
+  - No joint flips (fixed the arm solver, see [[Bugs]] #18).
+  - In Play, the kick foot sits 2.2 studs in front of the hips at waist height, the same as in Blender.
+  - No console errors.
+- Playtest only: the user's Korblox leg was removed (and the avatar reset) so the leg work is visible. This is not saved in the game.
+- Saved as **v112**. Remind the user to **Publish** after approving.
+
+## 2026-12-09 (session 33): studied the user's 6 animation training videos
+- The user put together training videos after being unhappy with the Todo/Yuki M1s. All 6 were studied frame by frame (contact sheets and zoomed sequences). The narration was transcribed offline (rough).
+- Added: [[TRAIN - Animation Lessons (read before animating)]], the hub with every lesson and a pre-show checklist, linked from [[00 Start Here]].
+- Added one note per video:
+  - [[REF - TRAIN Combo Research 1 (battlegrounds M1 tutorial)]]
+  - [[REF - TRAIN Combo Research 2 (Blender punch combo walkthrough)]]
+  - [[REF - TRAIN General Animation (12 principles, Devgrams)]]
+  - [[REF - TRAIN Heavy Attack (Black Flash look)]]
+  - [[REF - TRAIN Combat System Inspiration (Arczi)]]
+  - [[REF - TRAIN Weird Cutscene Move (iai slash)]]
+- Media: all 6 videos, frame sheets and rough transcripts are in `References/Media/Training/` (Rule 16: every video goes in the vault).
+- Biggest finding: the reference workflow uses **IK legs** (feet planted while the torso twists), **torso first, then arms, then head**, and **anticipation, fast strike, overshoot, settle**. Our rig is FK-only, which explains the stiff, arm-only look.
+- No game changes this session (Studio closed, last save v110).
+
+## 2026-12-08 / 09 (session 32): Todo + Yuki M1s copied from the cyan/purple videos, then a weight pass
+- Changed: **Aoi Todo** and **Yuki Tsukumo** M1s rebuilt from the user's two new JJS clips (cyan trail = Todo, purple trail = Yuki), keyed in Blender. Full breakdown + the user's feedback: [[REF - Video M1 Copies 2 (Todo cyan, Yuki purple)]].
+  - v108: first copy (`refcombos2.py`). Todo: right hook, left hook, wide left, right hook finisher. Yuki: left straight, right low hook, left low punch, finisher.
+  - v109: Yuki's finisher corrected to a **spinning back kick** (the user: "yukis is a spinning back kick ... on the last m1"; I had misread her foot as a fist).
+  - User review (2026-12-09 00:00): too stiff, only the arms move; Todo 1-3 look like slaps; Todo 4 turns into a flourish kick; Yuki 3 must be an uppercut; Yuki 4 returns to a weird position; hands raise for no reason. New **Rule 15**.
+  - v110: weight pass (`refcombos3.py`): legs twist with the torso, step-in + sink on contact, head follows, other arm pulls back, hooks land in front, Todo 4 = heavy punch, Yuki 3 = uppercut, back kick turns the whole body. **Not play-tested before the user stopped the session. The user is not happy with the M1s yet and will train Claude.**
+- Added: the striking limb **glows** like JJS (`CombatController.M1_GLOW`: Todo cyan, Yuki purple, a `Highlight` on the limb) with a wider trail.
+- Added: `Config.Combat.ClassGap` + `GapFor(class, i)`: per-class time between presses (Todo 0.52/0.55/0.55 s, Yuki 0.48/0.55/0.48 s), used by client and server.
+- Fixed: arms spinning a full circle in one frame. See [[Bugs]] #16.
+- Vault: Rules 15 and 16 added to [[00 Start Here]]; all reference videos copied into `References/Media/`.
+- Saved as **v108**, **v109**, **v110** (Studio closed after v110). Remind the user to **Publish** once the M1s are approved.
+
+## 2026-12-08 (session 31): Garuda modelled + animated in Blender, circling Yuki
+- Added: **Garuda**, Yuki's shikigami, built from the user's 9 reference images and fully modelled and animated in Blender (Rule 14). See [[Garuda]].
+  - Bone serpent: skull with a black and orange eye on each side and twin snout prongs, 34 plated vertebrae, crystal blades, forked tail. About 3.8k tris.
+  - It circles any **YukiTsukumo** player like a dragon, close in, rising and dipping 3 times a lap. A wave ripples nose to tail, and it banks into the turn and trails her when she runs.
+  - Runtime: `Shared.GarudaFollower` + `Shared.GarudaPath` (generated bake) + `Controllers.GarudaController`. 0.037 ms per frame, distance LOD, no collision.
+  - The two Garuda moves send the companion away while the gold attack version is out (`MoveVFX.companionAway`).
+- Fixed during the build (my own review passes):
+  - Vertebrae separated into beads toward the tail → spacing now scales with vertebra size.
+  - Blocky side stubs and box "handles" on the skull → rounded plates and a smooth crown.
+  - Zebra stripes in Roblox → palette rebuilt at 256 px. See [[Bugs]] #15.
+  - The snout pointed too far in at her → the head's inward glance is now capped small.
+- Paused (the user switched tasks): the **video M1 copies**. Progress is in [[REF - Video M1 Copies (A and B)]].
+  - Also fixed `r6_anim.key`: quaternion keys now stay in one hemisphere, so limbs no longer swing the long way round.
+- Saved as **v105**.
+
+## 2026-12-08 (session 29): M1s authored in Blender (Rule 14)
+- Added: **Rule 14** in [[00 Start Here]]: always animate with Blender unless the user says otherwise.
+- Added: Blender R6 animation pipeline, see [[Blender Animation Pipeline]] (`Assets/Animation/`).
+  - `r6_anim.py` builds an R6 rig (6 joint empties + coloured parts) that uses the exact RigAnimator pose convention, keys poses with real Blender easing (snap/drift/bounce), samples it back and renders preview strips.
+  - `combos.py` authors each class's M1 chain as **one continuous action**, cut at the hits, so each clip ends on the exact frame the next one starts (Rule 13).
+- Changed: **M1 v6** for Todo, Yuki and Mechamaru is now the Blender bake. It lives in the generated module `ReplicatedStorage.Shared.BlenderClips` (30 fps, every frame keyed linear), and `AnimClips` swaps it in at the bottom. v5 stays as the fallback if the module fails to load. **Noritoshi is untouched.**
+  - Todo: 0.40 / 0.40 / 0.47 / 0.83 s, hits at 0.13 / 0.13 / 0.13 / 0.37
+  - Yuki: 0.43 / 0.43 / 0.53 / 1.00 s, hits at 0.13 / 0.13 / 0.13 / 0.47 (axe kick)
+  - Mechamaru: 0.37 / 0.37 / 0.40 / 0.73 s, hits at 0.13 / 0.13 / 0.13 / 0.33 (side kick)
+- Verified in play: fists land about 3.4 studs straight ahead of the root, and the kicks extend forward (the axe kick chops down). Saved as **v101**.
+
+## 2026-12-08 (session 28): M1 v5 from the user's JJS tutorial video
+- Analysed the whole 16:37 video (a Moon Animator tutorial building a JJS R6 M1 combo). Wrote the timeline, a frame-by-frame breakdown of the finished combo and the principles to [[REF - JJS R6 M1 Animation Tutorial]]. Contact sheets are in `References/Media/JJS tutorial/`.
+- Changed: **M1 v5** for Todo, Yuki and Mechamaru (`AnimClips` "M1 v5" block). **Noritoshi is untouched** (bow shots, per the user).
+  - Each hit goes: wind-up with the hand cocked high by the head, SNAP to full extension, HOLD + DRIFT the impact, then rebound through an open-arm guard bounce into the next wind-up (Rule 13: no resets).
+  - The whole body moves: twist 40-60°, forward pitch 20-35°, a big drop, the rear leg kicked back about 60°, the off arm tucked back.
+  - Hit 3 is a deep low lunging body blow, which flows straight into the finisher's **charge** (hunched, forearms crossed over the face). That charge explodes into the finishing kick; the stun-kick rule is kept.
+  - **Todo:** full power. Right straight, left straight, low blow, charge into a push-kick.
+  - **Yuki:** heavier and about 12% slower with deeper drops. Heavy right straight, **overhand hammer** (the tutorial's 12:36 heavy), the deepest low blow, charge into an axe kick.
+  - **Mechamaru:** crisp and mechanical, about 12% snappier, with less lean and shorter holds. Right straight, left straight, low lunging double palm, charge into a thruster side kick.
+  - Fixed: the punching arms now counter the torso twist, so the fist lands ON the target. Before, the fist ended about 74° off to the side; v3/v4 had a milder version of the same flaw. Verified: the fist direction is (−0.19, −0.26, −0.95), straight ahead.
+  - `Config.Combat.Gap` is now 0.34 / 0.34 / 0.40 (JJS cadence, so the impact hold can be seen).
+- Saved **v100**.
+
+## 2026-12-08 (session 27): M1s flow into each other (Rule 13), Kamo shoots, more OOMF
+- Added **Rule 13** to Start Here, in the user's words: M1 animations must flow into each other and never reset to a position.
+- Changed: **M1 v4 flow chains** for all 4 classes (`AnimClips`, "M1 v4" block).
+  - Hit k goes wind-up, IMPACT, overshoot, follow-through, and each follow-through IS the next hit's wind-up. A right punch ends twisted left, which is the load for the left hook.
+  - No guard pose between hits; the body only eases back to idle after the last hit or when you stop.
+  - **Todo:** right straight, left hook, heavy right, push-kick. Deeper lunges (up to 1.05 studs), 58-64° corkscrews, the off arm thrown back.
+  - **Yuki:** heavy cross, spinning backfist, rise into a double-hand hammer smash, axe kick. The heaviest and widest set.
+  - **Mechamaru** (was stiff): full-body diagonal chops right and left, a lunging double palm, a thruster side kick.
+  - **Hit-stop** (JJS): when a hit connects, the swing nearly freezes for 0.065 s (finisher 0.1 s), on everyone's screen.
+- Changed: **Noritoshi's M1s are BOW SHOTS.**
+  - Three rapid shots, where each release recoil is the next nock and the stance shifts every shot (standing, stepping back, low crouch).
+  - Shot 4 is a charged **power shot**: a long heavy draw, the body leans back, then a huge recoil slides him back. It stuns like the other finishers, and a miss still means can't-walk.
+  - Aim: mouse on PC, screen centre on mobile/controller (and when the mouse is off-screen). Light aim assist snaps to a target within 14°. He turns to face the shot.
+  - Glowing blood arrows (`MoveVFX.Arrow`) fly at 230 studs/s with a trail and fire from the bow; the string draws on every shot.
+  - Server: a spherecast along the validated aim (80-stud range), with damage applied when the arrow arrives (`Config.Combat.Ranged`; damage 6/6/7/13).
+  - Tested on the dummy at 18 studs: 6, 6, 7, then the power shot with the stun applied.
+- Saved **v98**.
+
+## 2026-12-08 (session 26): JJS influence pass
+- **Rule 12: always take influence from JJS (Jujutsu Shenanigans)** for combat feel, animations and VFX.
+- Changed: **M1 punches v3, JJS-style: the whole body moves.**
+  - Wind-up: a big coil away.
+  - Impact: the body lunges low over the front foot, with a long step and the rear leg driving back. The torso corkscrews about 45-60° and leans 20° forward, the off arm swings back for balance, and the punching arm crosses toward the target.
+  - Then a follow-through and a loose recoil.
+  - Hooks pivot the whole body. The lunge step is faster (19, finisher 26).
+  - Todo is now: right straight, left hook, heavy right, push-kick.
+  - Checked frozen at impact in play.
+- Changed: **hit sounds are now SLAPS** (a band-limited skin crack, a fleshy smack and a low thud; no click).
+  - **Punch whooshes are lower and airier** (centre around 540 Hz) and quieter in game (0.3, finisher 0.45).
+  - New atlas `78970044711979` (Roblox status: Reviewing). The `SFX` slices were updated. Preview: `Assets/Audio/M1_sounds_preview.mp3`.
+- Changed: **Noritoshi Kamo's bow animations, made lively.**
+  - M1 1: a wide bow sweep (coil, full-body lunge, the bow scythes across).
+  - M1 3: a crouch that explodes into an overhead bow smash.
+  - M1 4: a crouch, then a higher 360 heel kick.
+  - **Piercing Blood:** he steps back into a side-on archer stance with legs wide and leans into the draw (the string really draws). On release the recoil kicks the body back and the string hand flies off.
+  - **Crimson Binding:** a snap quick-draw, then a two-handed yank back on the blood ropes.
+  - **Blood Edge:** three alternating full-body lunging slashes.
+  - Checked in play: the archer stance with the bow and the beam coming from the bow.
+- Changed: **match HUD v2** ("waiting for players" plate). It's in the lobby-sign style: dark gradient, steel edge, gold accent, Oswald.
+  - "WAITING FOR PLAYERS" with animated dots, one pip per player needed (count 1/5), and a breathing gold underline.
+  - Countdowns are big gold numbers that turn red and pulse in the last 10 s.
+  - Announcements slide in on their own plate with a red accent.
+  - Scales down for phones and hides during the roll cutscene.
+- Changed: **walk v3, JJS-style swagger.** Slightly hunched, with a bigger arm swing that goes further forward than back and trails the legs, the shoulders turn with the stride, weight rocks side to side, and there's a springy bob. The turning fix from v2 is kept.
+  - JJS's own animation file can't be used: Roblox only plays animations owned by the game's creator. This is a recreation of the style.
+- Saved **v96**.
+
+## 2026-12-08 (session 25c): cutscene arms, per the user's photos
+- Changed: in the **roll-screen stance**, the arms now hang naturally at the sides ("regular facing"). The retarget twist and outward angle are gone (`CutscenePlayer.ARM_REST`).
+  - The end of Emerge blends into the same rest pose (`ARM_REST_BLEND`), so the switch to Stance doesn't pop; verified that the arm positions match exactly.
+- Changed: **flying up over the portal**, the arms were "in my neck": R6 shoulders sit at the top of the torso and the head is 2 studs wide.
+  - Emerge from about 2.9 to 6.3 s: arms swing 28° down and the shoulders slide 0.6 studs out, eased in and out.
+  - Checked numerically: the inner end of each arm is at x 1.12 to 1.22, clear of the head (x ≤ 1). The below-shot in play shows the arms wide and clear.
+- Saved **v94**.
+
+## 2026-12-08 (session 25b): roll cutscene fixes for R6
+- Fixed: on the roll screen, R6 players stood **inside the water**. R6 humanoids report HipHeight = 0, so the stand height came out 2 studs short. CutsceneController now measures the legs on R6. This also fixes the exit teleport after the roll screen, which was 2 studs low. Checked in play: standing on the portal surface.
+- Changed: during the **fly-up** (Emerge about 2.9 to 4.4 s), the arms' **Y pose is wider**: each arm swings about 15° further out from the head, eased in and out (`CutscenePlayer.ARM_SPREAD`).
+  - A first try widened the roll-screen stance arms by mistake; that was reverted.
+- Saved **v91 / v92**.
+
+## 2026-12-08 (session 25): R6 only, fluid animation, theme music, SFX, Kamo's bow, M1 combos
+- **Changed: the game is R6-only.** Everyone spawns as `StarterPlayer.StarterCharacter` (an R6 rig).
+  - New **AvatarService** (server) dresses that R6 body in each player's own avatar: clothes, accessories, face and colours.
+  - Fixed: StarterCharacter's PrimaryPart was Head, so any `PivotTo` teleport sank players 1.5 studs. It's now HumanoidRootPart.
+  - The training dummy was rebuilt as R6.
+- Added: **fluid procedural animation** for every character. **Rule 11: always fluid animations unless told otherwise.**
+  - `Shared.RigAnimator` writes Motor6D.Transform each frame. There are no uploaded animation assets and nothing to replicate.
+  - The default Animate script is blocked by an empty `StarterCharacterScripts.Animate`.
+  - `Controllers.CharacterAnimController` gives every player and the dummy an animator.
+  - Locomotion: idle breathing; a stride-synced walk where the feet don't skate; jump/fall; landing squash.
+  - Action clips use Catmull-Rom interpolation and fade in from the body's current pose, so combos flow together.
+  - Legs stay planted when the torso twists, except during spin kicks (`legsFollow`).
+  - Far characters update less often (mobile).
+  - **The user disliked the walk, and specifically the turning**: v2 is calmer, has no lean into turns, and turning no longer reads as sideways or backwards steps.
+- Changed: **the domain cutscene was copied to R6** (`Shared.CutsceneClipsR6`, generated). For every frame, the R15 pose is rebuilt and each straight R6 limb is aimed from the shoulder or hip at where the R15 hand or foot was. Arm direction error is 0.
+  - CutscenePlayer picks the R6 clips automatically. The goo, drips and hand camera are mapped to R6 parts.
+  - The walk animator pauses during the cutscene.
+  - Checked in play: the splash shot and the final stance look right.
+- Added: **theme music**, "No Hesitation" (best part).
+  - The song was cut to one seamless 126.09 s loop, found at the exact repeat point. Asset `101275398402481`.
+  - `Controllers.MusicController` loops it, fades in on join, ducks under the cutscene, and has a ♪ mute button on the left edge.
+  - Volume: the user asked for 50% quieter and then 40% quieter again, so it's now **0.105**.
+  - Roblox audio moderation: **Reviewing** at upload time.
+- Added: **combat SFX**. 26 sounds were synthesized in Python (`Assets/Audio/combat_sfx_synth.py`) and packed into ONE atlas upload, `133822745528926`, played as slices with PlaybackRegion (`Shared.SFX`).
+  - All 16 moves now have sound timed to their VFX; explosions and mass impacts carry their own sounds.
+  - M1s have swing, hit and metal-hit sounds.
+- Added: **Kamo uses a bow**. It was modelled in Blender (recurve, black limbs, red grip wrap, gold fittings; asset `114541972423786`) and lives at `ReplicatedStorage.Weapons.KamoBow`.
+  - `Shared.KamoBow` (local, purely visual): the bow hangs on his back and moves to his left hand when he attacks. The string (two Beams through a Nock attachment) really draws back to his right hand.
+  - Piercing Blood fires from the drawn bow; Crimson Binding is a bow release.
+- Added: **M1 combos**, 4 hits per class, flowing into each other. Hit 4 is always a finishing kick:
+  - Todo: jab, cross, lead hook, push-kick
+  - Yuki: heavy cross, backfist, hammer fist, axe kick
+  - Mechamaru: chop, chop, double palm, thruster side-kick
+  - Kamo: bow bash, palm, rising bow strike, 360 spinning heel kick
+  - A finishing kick that **connects stuns and slows** the target (1.6 s, speed 4, no jump, dizzy stars and a wobble animation).
+  - A finishing kick that **misses** means the attacker **can't walk** for 1 s and stumbles.
+  - **Controls:** left click (PC), a round M1 button (mobile), or R2 (controller).
+  - Hits are predicted locally and checked by the server (`CombatService`, `StatusService`). Clicks are buffered so mashing still chains.
+  - Who can be hit: the dummy and NPCs always; players only in a match, boss vs sorcerers.
+  - Numbers live in `Config.Combat`.
+  - Tested on the dummy: 7, 7, 8, 14 damage, and the stun was applied.
+- Changed: **punches v2** (the user said they looked stiff). Based on their boxer reference photo:
+  - an orthodox stance held through the combo
+  - an anticipation dip and twist before each punch
+  - the arm slides from the chin out to full extension
+  - hips and shoulders turn, weight shifts, a follow-through, then a fast snap back to guard
+  - the other hand guards the face
+  - Checked from a side view in play.
+- Added: a body animation for all 16 moves (bow draw, slashes, clap, beam stance, slam and more).
+- Saved **v89** (systems) and **v90** (punch v2 + pivot fix).
+
+## 2026-12-08 (session 24): lucky spins, dev access to every class, training dummy, Blood Edge polish
+- Checked: the sorcerer move work from the last session was all still in the place (ClassData roster, MoveVFX, MoveFX kit, MoveService, MoveController). No "clauderanout" file was found in Downloads; nothing was missing.
+- Fixed: **MoveService was never started**: it wasn't in Main's SERVICE_ORDER, so moves only showed on the caster's screen and Boogie Woogie never swapped. Added. Swap now works on the dummy (tested: positions trade, dummy walks home).
+- Fixed: hotbar showed moves in alphabetical order (3,1,2,4). UIListLayout now sorts by LayoutOrder, so keys 1-4 go left to right.
+- Fixed: **lucky spins** (see [[Bugs]] #8). The server side worked; the UI made it look broken.
+  - The gold "LUCKY SPINS: n" bar is now a button: tap it to do a lucky spin straight away.
+  - With LUCKY ODDS selected, the big spin button reads "LUCKY SPIN (n)" in gold, and the odds toggle shows which mode is on.
+  - The result toast says "LUCKY - RARITY!". It drops back to normal odds when lucky spins run out.
+  - Tested: 3 lucky spins in a row, all counted as lucky, and the counter went down.
+- Added: **dev access to every moveset**. `Config.Dev.UserIds = { 3350812505 }`; everyone in a Studio playtest counts too (`AllowInStudio`).
+  - Devs own all 4 classes, get 999 spins and 99 lucky spins.
+  - A **DEV class switcher** sits above the hotbar (4 chips in rarity colours). Tapping one equips that class instantly, even if locked; it goes through the `DevAction` remote and is checked on the server.
+  - Remove the user id from Config to take it away.
+- Added: **permanent training dummy** `Workspace.Lobby.TrainingDummy` at (-30, -350), the open corner of the plaza by Daily Spins, facing the spawn.
+  - Canvas-fabric R15 rig with wrapped hands and a red sash, on a slate and gold base disc, with a "TRAINING DUMMY / Test your moves here" sign in the lobby sign style.
+  - Root anchored, 1000 HP, auto-heals. The `DummyReset` script inside it walks it home 2.5 s after it's moved (Boogie Woogie).
+  - Collision: the area was clear. **Remove it only when the user asks**: delete the TrainingDummy model (everything is inside it).
+- Changed: **Blood Edge** is bigger. Crescents are about 2x the size, with a dark outer layer, a longer blade with a hot edge and a trail, and a 3rd wide finisher slash with an impact star and a small shake.
+- Added: `MoveVFX.Paused` debug flag (freezes mesh animations for screenshots).
+- Remotes list now also creates MoveCast, MoveFx and DevAction up front.
+- Saved **v81** (lucky / dev / dummy / MoveService) and **v83** (Blood Edge).
+- Problem: Studio's MCP screenshots and video capture started timing out mid-session. Output says the Assistant plugin version changed: **restart Studio**.
+
+## 2026-12-08 (session 23): polished orbiting streaks
+- The user DOES want orbiting parts around the portal; the old ones just looked bad.
+- Added: **OrbitFX** (Blender, asset 139102947986372): smooth, tapered crescent water streaks with a lens cross-section, arched like a wave lip, each with a 3-droplet trail.
+  - Two rings: OrbitInner (9 white streaks, spin 0.95) and OrbitOuter (11 pale-cyan streaks, spin 0.6), turning the same way as the vortex.
+  - Stored in `CutsceneFX.Portal` and driven by PortalFX's SPIN table.
+- Changed: at the user's request they sit further out. Radial scale 1.3 (inner radius about 14, outer about 16); `OrigSize` / `OrigCFrame` attributes keep the unscaled values.
+- Test video `Emergence_test8.mp4`, no errors. Saved **v75**.
+
+## 2026-12-07 (session 22): no spinning pieces around the portal
+- User feedback: the spinning pieces around the portal looked bad.
+- Removed:
+  - the old dashed `Domain.Swirl` marks; they're now hidden locally during the cutscene and roll screen, and restored in Finish
+  - the broken white Foam strips (hidden)
+  - the spin on the cyan Rim and the Pool
+- Added: a static white surf crest (Blender WaveRing) on the rim, gently heaving. The outward-rolling white wave rings stay. The swirl inside the black vortex itself stays.
+- Test video `Emergence_test6.mp4`, no errors. Saved **v74**.
+
+## 2026-12-07 (session 21): sound fade + Blender white water
+- Changed: about 1 s after the roll menu opens (0.3 s delay + 1 s fade), every cutscene sound fades to 0 and stops. Before, the water kept looping quietly. Tested: water_loop reaches 0 and stops.
+- Added: **WhiteWaterFX** (asset 90011752487386), made in Blender, in `ReplicatedStorage.CutsceneFX.Water`:
+  - WaveRing: a white crest with foam clumps (unit radius)
+  - SplashJet: 11 water tongues with droplets
+  - Droplets: a dome of 36 drops
+- Changed: `PortalFX` uses them.
+  - Ripples are now rising white wave crests that roll outward and settle (they used to be flat decal rings).
+  - `Splash()` adds the jet and droplet meshes (shoot up and out, droplets fall, fade).
+  - Sprite spray cut to 18 × power, using the droplet texture instead of the snowflake-looking splash.
+- Test video `Assets/DomainFX/Emergence_test5.mp4`, no errors. Saved **v73**.
+
+## 2026-12-07 (session 20): cutscene sound effects
+- The user asked for synthesized sound effects (option 2). Ripping audio from the anime YouTube clip was declined: it's copyrighted and Roblox moderation flags it.
+- Added: 8 sounds generated in Python (numpy/scipy; script in vault `Assets/DomainFX/sfx/synth.py`) and uploaded as Audio. IDs are in `ReplicatedStorage.CutsceneFX.Sounds` attributes:
+  - vortex_open 122292762075685
+  - fall_whoosh 91815895887894
+  - water_loop 119567421503864
+  - hand_emerge 113571808031773
+  - burst_splash 91048554041644
+  - launch_whoosh 70720616586339
+  - land_splash 126337904166112
+  - goo_drips 90291173791814
+- Wired into `CutsceneController` with `sfx(name, volume, speed, looped)`, non-positional:
+  - lobby: vortex opening and fall
+  - domain: water loop (quieter under the roll screen), vortex, hand, burst, goo, launch, fall and landing
+- Test: all 10 cues fire, no errors. The sounds were still "Reviewing" in Roblox moderation, so they're silent until approved. Saved **v72**.
+- Note: the user doesn't like the cube/shard debris (see [[Domain Emergence]]).
+
+## 2026-12-07 (session 19): domain emergence cutscene v2
+- Request: turn the 10 Toji "invades the domain" screenshots ([[REF - Domain Exit (Toji)]]) into the domain-entry animation, made in Blender, with VFX for the black portal and moving water.
+- Added: Blender VFX meshes.
+  - **DomainPortalFX** (asset 84623552356114): pool, funnel, swirl arms, light streaks, cyan rim, foam, rays, splash crown.
+  - **DomainGooFX** (120687803831243): goo head cap, goo arm sleeve, drop.
+  - Both in `ReplicatedStorage.CutsceneFX`.
+- Added: 5 particle/decal textures (droplet, splash, ripple, streak, spark). Image IDs are in `CutsceneFX.Textures` attributes.
+- Added: animation made in Blender on an R15 mannequin (`Assets/DomainFX/DomainEmergence.blend`).
+  - Clips: Emerge 7.8 s, Fall loop, Stance loop.
+  - Baked into `ReplicatedStorage.Shared.CutsceneClips` (compact 12-bit data, checksum-verified).
+- Added: `Controllers/CutscenePlayer`. It plays the clips by writing joint Transforms (AnimationConstraint or Motor6D).
+  - **Fixed bug:** the old cutscene used KeyframeSequenceProvider, which only works in Studio, so its animations most likely never played in the live game. See [[Bugs]] #7.
+- Added: `Controllers/PortalFX` covers the vortex, ripples, spray, sparks, splash crown and light.
+- Changed: `CutsceneController` rewritten (same API). Old version in `ServerStorage.Backups.Cutscene_v1`.
+  - Lobby: the vortex opens and he falls in.
+  - Domain:
+    - A: top-down vortex.
+    - B: a hand breaks the black water (head hidden, body lifted 1.2 studs).
+    - C: inverted burst, goo dripping and falling off, splash crown, white flash.
+    - D: top-down launch with arms spread.
+    - E: fall, crouch landing, stance on a black puddle; the roll screen opens.
+- Tests: 4 playtest videos (vault `Assets/DomainFX/Emergence_test1-4.mp4`).
+  - Fixed along the way:
+    - The Blender funnel renders inside-out in Roblox, so a flat black Neon core is used instead.
+    - Light rays were too opaque.
+    - Goo was reflective and looked blue.
+    - Spray was too big.
+    - The hand was hidden under the surface.
+  - No errors.
+- Saved **v69** and **v71**.
+
+## 2026-12-07 (session 18): lanterns only around the edges
+- Changed: hanging lanterns now frame the slab only. Saved **v65**.
+  - 16 poles: x ±38 on 6 rows down the sides, plus (±20,-340) and (±20,-434).
+  - Strings run down both sides and across the south (entrance) edge. The north edge runs from the corners to x ±20, leaving the middle open so the torii and Main Hall stay clear.
+  - 41 lanterns, 10 lights. Collision check: 0 hits.
+- The sides sit at x ±38, not at the slab edge (±56), because the crates, wheel, shop zone and donate pad take up the real edge there.
+- Backup: the v2 layout (whole slab) is in `ServerStorage.Backups.HangingLanterns_v2`; v1 (avenue) is in `HangingLanterns_v1`.
+
+## 2026-12-07 (session 17): lanterns across the slab + stronger wind
+- **Mistake:** a build script with an infinite loop froze and crashed Studio. Nothing was lost (v62). Added rule 10 to [[00 Start Here]].
+- Changed: hanging lanterns now cover the whole concrete slab. Saved **v63**.
+  - 18 poles: x ±38 on rows z -340/-358/-378/-398/-418/-434, plus x ±12 on rows -340/-358/-420.
+  - Strings run down the outer columns and across rows -340/-358/-419, with a star over the seal.
+  - 107 lanterns, one about every 5 studs; 21 lights; lowest tip y 9.8.
+  - Collision check: clear. The old layout is in `ServerStorage.Backups.HangingLanterns_v1`.
+- Fixed: trees "not moving". The wind only runs in Play mode, and it was too subtle (about 0.4 studs). Saved **v64**.
+  - New values: TreeLean 2, TreeGust 5, new TreeSway 1.8 (constant slow sway), ShrubGust 6, ShrubSway 2.5, Flutter 0.6, GustSpeed 30, GustLength 110. Lantern values moved into Config.
+  - Playtest: canopies now move about 0.9 studs on average and up to 1.6 studs within 4 s.
+
+## 2026-12-07 (session 16): lanterns + plaza
+- Checked the "didn't save" report: everything from sessions 12–14 **was** in the place. It most likely just wasn't **published**. See [[Bugs]] #6.
+- Changed: all 12 stone lanterns are now a kasuga-doro style lantern (hex base, shaft, firebox with warm glow, curled hex roof, jewel top, moss). Built in Studio as a single union per lantern, with one invisible collider each. Old parts are in `ServerStorage.Backups.StoneLanterns_old`. Saved: **v60**
+- Added: plaza paving `Lobby.PlazaPaving`: 389 flagstones, a dark granite border inside the curbs, dark edging along the walkway, a 36-stone granite ring and a red inlay around the spawn seal. Visual only; Gravel stays the floor collider. Saved: **v61**
+- Added: hanging red paper lanterns `Lobby.HangingLanterns`: 10 red poles (x ±12; z -340, -357, -372, -418, -430), 5 strings across the avenue, strings along each side, and an X over the seal. 58 lanterns, 14 with lights, lowest tip at y 10 (above heads). They sway with the wind (new "lantern" kind in [[Wind]]). Saved: **v62**
+- Collision: poles are clear of everything; lanterns are clear. Playtest: no errors; lanterns sway.
+- Notes: Blender was closed, so all three models were built from Studio parts instead. See [[Lanterns]].
+
+## 2026-12-07 (session 15): save problem
+- User reports the Roblox work from sessions 12–14 did **not save** (shrubs, rocks, wind, wheel animation, chests/wheel/boards/roll station). Obsidian notes did save.
+- Added rule 9 to [[00 Start Here]]: save after anything major, verify the save, commit Team Create script drafts, log it right away, remind to publish.
+- Plan: reopen the place, check what's missing, restore it (assets are already uploaded, so no Blender rebuild needed), saving after each step.
+
+## 2026-12-07 (session 14): chests, wheel, boards, roll station
+- Changed: crate chests, pads, Donate stand (offering box), leaderboards (notice boards), wheel frame and Roll Station pavilion rebuilt in Blender. See [[Stations and Roll Station]]
+- Added: [[Wheel Spin]] client animation (idle → eased 3–5-turn spin → rest; pointer ticks, chasing bulbs); removed old server WheelSpin tween
+- Tested: roll pad through the new pavilion → domain → back ✓; no script errors
+- Saved: place version 57
+
+## 2026-12-07 (session 13): rocks + wind
+- Added: 13 rock types modelled in Blender (boulders, mossy, slabs, stepping stones, standing stones, clusters, feature stone). See [[Rocks]]
+- Added: 159 rocks placed (38 courtyard, 121 hills), embedded + slope-tilted, 0 overlaps; big courtyard rocks are solid
+- Added: [[Wind]] system: all trees + shrubs lean one way with travelling gusts (client-only, phone-friendly). Tunable in `Config.Wind`
+- Saved: place version 56
+
+## 2026-12-07 (session 12): shrubs
+- Added: 14 shrub variations modelled in Blender (round, hedges, tall, cloud-pruned, azaleas, white flowers, fern, boxwood). See [[Shrubs]]
+- Added: 209 shrubs placed (111 courtyard, 98 outside) with collision checks, 0 overlaps
+- Saved: place version 54
+
+## 2026-12-07 (session 11): every lobby building revamped
+- Changed: Pagoda, Gatehouse, WestHall, EastHall, Kura, Shop, Walls and both red torii rebuilt in Blender (same footprints, same style, polished). See [[Lobby Buildings Revamp]]
+- Optimized: lobby buildings 941 parts + 109 SurfaceGuis → 274 parts
+- Added: reusable tools: Blender helper library + `ServerStorage.DevTools.BuildingSwap` (marker placement, swap, precise overlap check). See [[Building Revamp Pipeline]]
+- Changed: wall caps unified to slate blue (were mixed blue/black/green)
+- Fixed: 2 courtyard trees nudged off the new wall cap
+- Tested: gate/walls block, steps & verandas walkable, torii passable; roll pad → domain, shop UI, shop sign/lights all OK
+- Saved: place version 53
+
+## 2026-12-07 (session 10): building revamp starts
+- Changed: **MainHall rebuilt in Blender**: curved roofs, rafters, brackets, lattice shoji; same footprint. 533 parts + 70 SurfaceGuis → 45 parts. See [[MainHall Revamp]]
+- Added: invisible colliders from the old hall; old hall backed up to `ServerStorage.MainHall_OLD_Backup`
+- Fixed (during build): v1 body was 2.8 studs too far forward. Caught by the walk test; v2 uploaded
+- Tested: stairs, wall, balcony rail; overlap check clean (ground contact only)
+- Added: [[Building Revamp Pipeline]] for the remaining buildings
+
+## 2026-12-07 (session 9)
+- Fixed: 2 courtyard trees were standing on the stone plaza (one hid the CRATES sign). Moved onto grass: (29,-406)→(114,-403), (-39,-396)→(-56,-468)
+- Placement rules now also: trunk ≥10 studs off the plaza, ≥18 studs from any sign
+- Precise collision re-check of all 241 trees: 0 overlaps, 0 on stone
+
+## 2026-12-07 (session 8): big optimization pass
+- Changed: trees darker (new shared 512² textures)
+- Optimized: 225 out-of-reach trees → low-poly LODs (~820 tris), no physics/shadows, streaming imposters; tree tris 760k → ~240k
+- Optimized: Domain + Island no longer Persistent, so 0 domain parts loaded in the lobby; CutsceneController updated (CenterPosition attribute)
+- Optimized: CanTouch off on ~2,200 parts, shadows off on ~2,100 small/decor parts
+- Added: PerformanceController (turns off DoF + SunRays on phones / low graphics)
+- Fixed: GreenTree was unanchored; canopy now non-collidable like the rest
+- Tested: roll pad → cutscene → domain → roll screen → back to lobby → shop all working; 0 overlaps, 0 floating
+- Details: [[Performance]]
+
+## 2026-12-07 (session 7)
+- Added: `Workspace.BackgroundForest`: 197 trees in 60 natural clusters on the hills (240–740 studs out), incl. 4 umbrella trees on hill shoulders
+- Skipped steep slopes (normal.Y < 0.8) and kept the road from spawn to the gate clear (|x| < 35)
+- Collision re-check of all 241 trees: 0 overlaps, 0 floating
+- ⚠️ Performance: ~241 trees × ~3.15k tris ≈ 760k tris total. Test on mobile; consider StreamingEnabled / fewer far trees / impostor LODs
+
+## 2026-12-07 (session 6)
+- Added: uploaded 8 trees to Roblox (IDs in [[Tree Variants]]); templates in `ServerStorage.TreeTemplates`
+- Added: 44 trees in `Workspace.ScatteredTrees`: 2 umbrella landmarks by the gate approach, 16 small trees in the courtyard, 26 big trees ringing the walls
+- Collision: every tree checked against buildings, walls, paths, bamboo, lanterns + each other. 0 overlaps, 0 floating. Kept clear: spawn, shop, roll pad, Hakari, gate entrance
+- Trunks collide (Hull), canopies don't (players walk under/through)
+- Fixed: Studio screenshot hang was a hidden "Modifying packages" dialog
+- New rule in [[00 Start Here]]: always check collision
+
+## 2026-12-07 (session 5)
+- Added: reference [[REF - Umbrella Blossom Tree]] (shape only)
+- Added: new landmark tree **TreeUmbrella** (~3.15k tris, green), see [[Tree Variants]]
+
+## 2026-12-07 (session 4)
+- Changed: optimized all 7 [[Tree Variants]], ~7.1k to ~3.15k tris each; FBX files re-exported; 7k backup kept
+
+## 2026-12-07 (session 3)
+- Added: 7 tree variants (Tall, Wide, Leaning, Young, Lumpy, TwoTier, Ancient), same colors, see [[Tree Variants]]
+- Added: `Assets/` folder + [[Assets Index]]; .blend saved for the first time as `GreenTree_Variants.blend`
+
+## 2026-12-07 (session 2)
+- Fixed: domain teleport + roll GUI + shop GUI not working (see [[Bugs]] #1–#3)
+- Changed: `ServerScriptService.Main` now starts ClassService, RollService, LobbyNPCs
+- Restored: `ReplicatedStorage.Shared.Remotes` (Remotes.Get + RemoteEvents folder)
+- Added: `Config.Roll` section; Config.Match set to MinPlayers 5 / Intermission 45
+
+## 2026-12-07
+- Added: vault set up (Start Here, Game Idea, Bugs, Changelog, Systems, Scripts, References, Inbox)
+
+<!-- Template:
+## YYYY-MM-DD
+- Added:
+- Changed:
+- Fixed: (link to [[Bugs]])
+- Notes:
+-->
+
+### Shibuya crossing first pass, supersedes the orb arrival
+- ServerStorage.Maps.ShibuyaArena contains the Blender layout and CityVeil. ArenaBuilder remains the fallback. Previous blockout in ServerStorage.Backups.Crossing_Blockout.
+- SukunaArrival uses a street tracking shot and a quiet stare. Shared.BlenderSukuna updated. Source and R6 export under Assets/ShibuyaCrossing. Solo Studio tested, unpublished.
+
+### Shibuya West
+- 729 studs across (90% of 810), 24 separate architectural designs, empty central avenues, perimeter skyline. Studio additions include lettering and street lighting. Previous map under ServerStorage.Backups.District_810. Source in Assets/ShibuyaCrossing/West.
+- Halo holds steady heading with spring follow and bob. Solo tested and saved without publishing.
+
+### Shibuya towers
+- WestBeforeTowers archived. Same 729 stud crossing with 24 towers, 32 billboard graphics and 24 vertical signs. Blender source in Assets/ShibuyaCrossing/Skyline. SurfaceGui graphics and lights are Studio additions. Solo playtest and road clearance checks passed. Saved without publishing.
+
+### R15 veil walk
+- VeilActor and ReplicatedStorage.SukunaAssets.ArrivalR15 present the intro locally. R6 stays authoritative for gameplay. No pull strands or halo bob. Blender and in-place KeyframeSequence in Assets/ShibuyaCrossing/R15. Solo tested, saved without publishing.

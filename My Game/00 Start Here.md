@@ -1,0 +1,130 @@
+---
+tags: [home]
+game: "[GAME NAME]"
+updated: 2026-12-12
+---
+# 00 Start Here — [GAME NAME]
+
+> [!important] Claude: read this note first, every chat, before doing anything else.
+
+## What the game is
+- **One-line pitch:** Jujutsu Kaisen boss-vs-team game: one player is Sukuna, the rest are sorcerers.
+- **Genre:** JJK PvP / class roll
+- **Target players:** 
+- Full details → [[Game Idea]]
+
+## What's done
+- [x] **Phase 6** spawn placement + round transition (SpawnService, MatchTransition), v207. Sukuna enters through the veil from BossSpawn. **Phase 7 (boss fight) awaits approval.** Placeholder creatures in `Assets/Placeholders/` (static, not imported). See [[Changelog]].
+- [x] Dev **FORCE START** button (top right, dev users / Studio only), v202. See [[Changelog]].
+- [x] **Sukuna Arrival, v181 + R6 follow-up** (replaces the scrapped Red Hour rooftop cinematic): title card → phase 1 Sukuna walks out of a veil, Blender walk-out clip, BugMan halo as the wheel, no accessories, #FFDBAC skin. [[Changelog]] · [[REF - Sukuna Arrives title card]]. Phase 4 remains on hold.
+- [~] Red Hour rooftop cinematic v169: **scrapped** by the user, archived ([[REF - Red Hour rooftop]]).
+- [x] Mai motion polish and action playback fix, place v165, [[Changelog]].
+- [x] Walk and sprint v6, place v164, [[Changelog]].
+- [x] Lobby atmosphere and training guidance, v160. See [[Changelog]]. Shibuya deferred at user request.
+- [x] Vault set up (2026-12-07)
+- [x] Lobby green tree model (see Green Tree Model note)
+- [x] 7 tree variants made + archived: [[Tree Variants]]
+- [x] Umbrella landmark tree from reference: [[REF - Umbrella Blossom Tree]]
+- [x] Chests, wheel (+ spin animation), boards, Roll Station revamped: [[Stations and Roll Station]] · [[Wheel Spin]]
+- [x] 13 rock types (159 placed): [[Rocks]] · wind sway: [[Wind]]
+- [x] 14 shrub types, 209 placed: [[Shrubs]]
+- [x] All lobby buildings + torii revamped: [[Lobby Buildings Revamp]]
+- [x] MainHall revamped in Blender: [[MainHall Revamp]]
+- [x] Big mobile optimization pass: see [[Performance]]
+- [x] Background forest: 197 trees on the hills
+- [x] 44 trees scattered with collision checks (2026-12-07): [[Tree Variants]]
+- [x] Fixed roll pad, domain teleport, shop/roll GUIs (2026-12-07)
+- [x] Sorcerer roster (Kamo, Mechamaru, Todo, Yuki) with 16 moves + VFX, hotbar, MoveService (2026-12-08)
+- [x] **Mechamaru removed, Mai Zenin added** (gun class: revolver M1 + AR / Rejuvenation / Heavy Sniper / Rocket + secret gold rounds). Kamo has a 5 s reload after every 4th M1. No auto-aim on bow or guns (2026-12-09, session 36)
+- [x] Mai guns v2: low-poly cartoon remodels from the user's refs, tiny scaled shake (no camera recoil), springy kickback, revolver drop and 1 s fade-back, Pistol/Rifle walk stances, 5.6 s regen (session 37): [[REF - Mai Guns v2]]
+- [x] **Shift = run (everyone), Ctrl = shift lock**, livelier walk and real run, shooting on the move slows. Mai: two-handed low hold when standing, gun up beside the head when walking, gun run (session 38, v128)
+- [x] R6-only, fluid procedural animation (RigAnimator), R6 cutscene, theme music, combat SFX, Kamo bow, 4-hit M1 combos with stun-kick finisher (2026-12-08)
+- [x] Lucky spins fixed, DEV access to every class (switcher above hotbar), lobby training dummy (2026-12-08)
+- [x] Garuda shikigami modelled + animated in Blender (2026-12-08): [[Garuda]]
+- [x] Todo + Yuki M1s copied from the cyan/purple JJS videos, then a whole-body weight pass (v110, 2026-12-09). **The user is NOT happy with them yet**: see [[REF - Video M1 Copies 2 (Todo cyan, Yuki purple)]]
+- [x] Todo + Yuki M1s **rebuilt from scratch (v4)** with IK feet, one spline per combo and torso-to-arms-to-head overlap (v112, 2026-12-09). **v5 (v114):** rubber-band punches + Yuki hand-plant mule kick. Waiting for the user's review: [[REF - M1 v4 (Todo + Yuki rework)]]
+- [x] **Garuda v2 + Yuki moveset rework (2026-12-10, place v145):** lifelike Garuda with red-dot eyes, 20% smaller; server-driven Returning Kick (12/16), Star Rage: Mass (M1 5->7), Whip (16), Constriction (20): [[Garuda]] · [[Changelog]]. Server numbers verified; **visuals not yet checked by eye**
+
+- [x] **Save system + Shibuya event Phase 1 (2026-12-12, place v149):** DataService (session-locked DataStore; classes, spins and cash now persist), EventConfig (all event settings), match ids and completion in MatchService, MatchProgressService (event points from completed rounds, anti-duplicate, anti-rejoin, hourly cap, decay): [[Save System and Match Progression]] · [[Shibuya Sukuna Event - Phase 0 Inspection]]
+
+- [x] **Shibuya event Phase 2 (2026-12-12, v151):** fair event-chance formula, server-side roll before each round, boss spin UI (EventService, EventController, EventSpinUI): [[Event Roll and Boss Spin]]
+- [x] **Sukuna spin v2 (2026-12-12, v153):** every round a reel of the players picks who is Sukuna (weighted by matches played in that server without being Sukuna); the Shibuya roll rides on it
+- [x] **Phase 3 — Sukuna assets + role reveal (2026-12-12, v157):** user-provided Roblox assets (head, shirt, pants, floating Mahoraga wheel) applied to the Sukuna player on round start. RoleRevealUI: darken/vignette/flash/shake for Sukuna, blue card for Sorcerers, red world FX on boss. Wheel uses spring-follow with bob and spin. Rule 14 deviation: SukunaReveal clip is keyframed, not Blender-baked.
+
+## What's next
+00. **Shibuya Sukuna event:** Phases 1-3 done. **Waiting on the user** for:
+    - approval before Phase 4 (arena build + teleportation).
+    - turning on Game Settings > Security > Enable Studio Access to API Services, so real saving can be tested.
+    - **Build Shibuya 2x bigger** (user, 2026-12-12): `EventConfig.Arena.SizeScale = 2`.
+    - The Kamo rework (poison/guided arrows, Red Scale, Crimson Binding) is paused; the KamoArrow model is already in Weapons.
+0. **M1 animation (2026-12-09):** before touching any animation, read [[TRAIN - Animation Lessons (read before animating)]]. Yuki punches are now **v8** (yuki8.py, v163). Todo and the original Yuki finisher are **v5**, made with `Assets/Animation/combos5.py` (rubber-band punches, Rule 17) + `r6_ik.py` (IK legs are done). Details and how to re-bake: [[REF - M1 v4 (Todo + Yuki rework)]]. Waiting on the user's verdict.
+0d. **Yuki v2 next:** look at the ball / whip / coil in play and tune (Studio must not be minimized for screenshots); re-do the four move clips in Blender per Rule 14; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
+0a. **R6 + animation:** all character motion goes through `Shared.RigAnimator` + `Shared.AnimClips` (no uploaded animations). New clips go in AnimClips.
+0. **Training dummy is permanent until the user says remove it** (`Workspace.Lobby.TrainingDummy`, delete the model). Dev access: `Config.Dev`.
+0b. Mai's guns deal real damage (server-side). Other moves are still visual only: next is damage, Kamo blood ammo, Yuki stagger. Mai v2 is waiting for the user's review. Keep polishing VFX at close range (Blood Edge done).
+0c. Restart Studio if MCP screenshots hang (plugin version changed).
+1. Check the `Config.Roll` numbers (spins, cash, prices) are what you want
+2. Hook the wheel animation to a real server-side Daily Spin reward ([[Wheel Spin]])
+3. Test on a phone / Studio Device Emulator ([[Performance]])
+4. **Publish** the place so players get sessions 12–19 (lanterns, wind, domain emergence cutscene)
+4b. Watch the new cutscene in a live server once published ([[Domain Emergence]]); tweak shot timing if wanted
+5. Next revamp idea: Domain island (9.5k parts) ([[Building Revamp Pipeline]]). Lanterns/plaza done ([[Lanterns]])
+6. Fill in [[Game Idea]]
+
+## Map of the vault
+- [[Game Idea]] — the concept and core loop
+- [[Bugs]] — open and fixed bugs
+- [[Changelog]] — what changed, by date
+- [[Systems Index]] — one note per game system (in `Systems/`)
+- [[Scripts Index]] — one note per script (in `Scripts/`)
+- [[References Index]] — reference images, videos and links (in `References/`)
+- [[TRAIN - Animation Lessons (read before animating)]] — what the user's training videos teach (in `References/`)
+- [[Assets Index]]: 3D models and art (in `Assets/`)
+- [[Inbox]] — quick ideas, sort later
+
+## Rules for Claude (follow in every chat)
+1. **Always read "00 Start Here" before doing anything else.**
+2. **References:** whenever I send a reference image, video or link:
+   - Save the file into `References/Media/` (links go in the note itself).
+   - Create a note in `References/` from [[_Reference Template]], named `REF - <short name>`, and add it to [[References Index]].
+   - **Describe** what's in it, **study** it, and **break down how it would work in Roblox**: mechanics, UI, layout, style and scripting ideas.
+   - **Research** anything you don't recognise (the game it's from, how a feature is usually built) and add what you find **with sources**.
+   - Add a short **"Takeaways for [GAME NAME]"** section.
+   - **Link** the note to any related [[Systems Index|Systems]] notes (and add a backlink in those notes).
+3. **After every session**, update:
+   - this note (What's done / What's next),
+   - [[Changelog]] (new dated entry),
+   - [[Bugs]] (new, fixed or changed bugs).
+4. Use [[links]] between notes; new systems/scripts use the templates in their folders.
+5. Move anything sorted out of [[Inbox]] into the right note.
+6. **ALWAYS check collision on anything I ask you to build or place.** Nothing may overlap buildings, walls, paths, spawns, interaction zones, or each other. Run a real overlap check (GetPartsInPart, excluding only the object itself + ground; with real shapes, see [[Performance]]). Trees/props go on grass, never on the stone plaza or in front of signs, re-check the final result, and report the numbers.
+7. **Studio screenshots hanging = a pop-up dialog is blocking Studio.** Use computer use to look at the screen and close it (e.g. the "Modifying packages" warning; OK keeps changes).
+8. **Performance rules:** follow the rules in [[Performance]] for anything new (no physics/shadows on unreachable things, never make big far areas Persistent, ~3k tris near / ~800 far).
+9. **SAVE AFTER ANYTHING MAJOR** (user's rule, 2026-12-07). "Major" = any new/changed model, building, placement batch, script or system, or anything that took more than a few steps. After each one:
+   - Save the place (save_place) **and check it worked**: note the version number it returns, and if it says Busy / NeedsUserAction / Failed, stop and tell the user.
+   - This place is **Team Create**: script edits can stay as unsaved drafts. Make sure scripts are committed/saved, not just models.
+   - Re-open check: after saving, confirm the change is really in the place (e.g. the folder/script exists) before telling the user it's saved.
+   - Write it in [[Changelog]] right away (what changed + place version), not only at the end of the session.
+   - "Saved" ≠ "published": players only see changes after the user **publishes**. Remind the user to publish when a batch of work is done.
+11. **ALWAYS FLUID ANIMATIONS unless the user says otherwise** (user's rule, 2026-12-08). Every animation has anticipation, smooth easing, follow-through and fades from the current pose; no stiff snaps. The game is **R6 only**.
+12. **ALWAYS TAKE INFLUENCE FROM JJS (Jujutsu Shenanigans)** (user's rule, 2026-12-08): combat feel, M1s, animations (whole body moves), hit effects and sounds. We can't use their asset files (animations/sounds belong to them), so recreate the style.
+13. **ALWAYS MAKE MY M1 ANIMATIONS FLOW INTO EACH OTHER. THEY CANNOT RESET BACK TO A POSITION. THEY NEED TO FLOW INTO ONE ANOTHER.** (user's rule, 2026-12-08, in their words). How: every M1 hit's follow-through pose IS the next hit's wind-up (e.g. a right punch ends twisted left = the load for a left hook); no hit starts or ends in a fixed guard; only after the LAST hit (or when the combo stops) does the body ease back to idle.
+14. **ALWAYS ANIMATE WITH BLENDER UNLESS SAID OTHERWISE** (user's rule, 2026-12-08, in their words). Pipeline: keyframe on the R6 rig in Blender (scene "R6Anim", builder `Assets/Animation/r6_anim.py`), render preview strips to check the motion, then bake to `ReplicatedStorage.Shared.BlenderClips` (generated) which RigAnimator plays. A whole combo is ONE continuous Blender action cut at the hit boundaries, so the M1s flow into each other (Rule 13). Full how-to: [[Blender Animation Pipeline]].
+15. **ALWAYS MAKE THE MOVEMENTS FLOW WITH OTHER BODY PARTS** (user's rule, 2026-12-09, in their words). Arms never move alone. How:
+   - The **hips and legs turn with the torso** on every punch (in Roblox R6 the legs do not follow the torso by themselves: give the leg keys the torso's yaw).
+   - The **body steps in** and sinks on contact, then settles; weight shifts back on the wind-up.
+   - The **head follows** the torso part of the way (eyes stay on the target).
+   - The **other arm pulls back** to the hip as the punch lands (counter-motion). **No hands raising for no reason.**
+   - Hits **land on the target in front** (a hook crashes into the target, it does not sweep past to the side: that reads as a slap).
+   - Spins (back kicks etc.) turn the **whole body**, legs included.
+16. **Write to the vault without being asked** (user, 2026-12-09: "do i have to say to write it for you to write it?"). Rule 3 notes are part of every task, not an extra step. **Every video file the user sends goes into `References/Media/`**, with a note.
+17. **PUNCHES ARE RUBBER BANDS, NOT SWINGS** (user, 2026-12-09, "a very important lesson"): start down, tilt, pull back with the body following, load to the limit, then release like a cannon with the body following. The other hand is the momentum: forward on the load, yanked back on the release. Full lesson: [[TRAIN - Animation Lessons (read before animating)]] (lesson 0).
+10. **Never write a loop that can run forever in execute_luau** (Studio freezes and must be force-closed). Check every loop count first, cap it (e.g. `math.min(n, 50)`), and add `task.wait()` in big loops.
+
+**Shikigami:** [[Garuda]], Yuki's circling bone serpent (Blender model and loop, `Shared.GarudaFollower`).
+**M1 history:** [[REF - Video M1 Copies (A and B)]] (first pair, replaced) → [[REF - Video M1 Copies 2 (Todo cyan, Yuki purple)]] (replaced) → [[REF - M1 v4 (Todo + Yuki rework)]] (current).
+
+![[Assets/Garuda/Garuda_circling_preview.gif]]
+*Garuda's circling loop (Blender, session 31). The user loved this one.*
+
+**Read before modelling/animating:** [[Tips and Tricks]] · **[[TRAIN - Animation Lessons (read before animating)]]**
