@@ -8,6 +8,7 @@
 #   ReggieBat       toss the receipt, batting stance, full swing ("toss" 0.22, "hit" 1.35)
 import json, math
 import r6_ik as K, r6_anim as A
+import arm_twist as AT
 from combos4 import W, NEUTRAL
 from yuki_moves import Clip
 CUTS = [0, .46, .92, 1.40, 2.20]
@@ -124,7 +125,7 @@ def lua():
     rep = {}
     f = lambda v: ("%g" % v).replace("0.", ".", 1) if 0 < abs(v) < 1 else ("%g" % v).replace("-0", "0") if v == 0 else "%g" % v
     for fn in CLIPS:
-        c = fn(); b = c.bake(); rows = b["frames"]; m = c.name == "ReggieM1"
+        c = fn(); b = c.bake(); rows, _ = AT.untwist(b["frames"]); m = c.name == "ReggieM1"
         keep = reduce(rows, [int(round(x * 60)) for x in CUTS[1:]] if m else [len(rows) - 1], .9 if c.name == "ReggieAimHold" else 1.6)
         out.append("\t%s = { events = { %s }, frames = {" % (c.name, ", ".join('{ t = %g, name = "%s" }' % (t, n) for t, n in b["events"])))
         for a in range(0, len(keep), 8): out.append("\t\t" + ",".join("{%d,%s}" % (k, ",".join(f(round(v, 1) if i not in (3, 4, 5) else round(v, 2)) for i, v in enumerate(rows[k]))) for k in keep[a:a + 8]) + ",")
@@ -155,11 +156,11 @@ for name, raw in RAW do
 					table.insert(list, { t = math.max(k.t - a, 0), ease = "linear", pose = k.pose })
 				end
 			end
-			Clips.M1[i] = { length = b - a, fadeIn = i == 1 and 0.06 or 0.04, fadeOut = 0.3, hitstop = false, keys = list,
+			Clips.M1[i] = { length = b - a, fadeIn = i == 1 and 0.09 or 0.04, fadeOut = 0.3, hitstop = false, keys = list,
 				events = { { t = HITS[i] - a, name = "hit" } }, mask = MASK, baked = true }
 		end
 	else
-		Clips[name] = { length = raw.frames[#raw.frames][1] / FPS, fadeIn = 0.07, fadeOut = 0.28, keys = keys, events = raw.events,
+		Clips[name] = { length = raw.frames[#raw.frames][1] / FPS, fadeIn = 0.1, fadeOut = 0.3, keys = keys, events = raw.events,
 			mask = name == "ReggieAimHold" and UPPER or MASK, baked = true, hitstop = false }
 	end
 end

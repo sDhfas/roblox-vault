@@ -10,6 +10,7 @@
 # pulled back along the arrow by the right shoulder. Distance hand to hand = 1.95 studs at full draw.
 import math
 import r6_ik as K, r6_anim as A
+import arm_twist as AT
 from combos4 import W, NEUTRAL
 from yuki_moves import Clip
 import reggie_anims as RA
@@ -24,25 +25,27 @@ def m1():
     c.k(.07, root=(-5, -38, 2), p=(0, -.12, -.03), la=W(.93, -.05, -.05), ra=W(.84, -.45, -.10), lf=(-.35, 0, -.45), rf=(.4, 0, .45), head=(-3, -4), hip=(.85,))
     c.k(.17, root=(3, -74, 3), p=(.03, -.17, .08), la=W(1, .02, .05), ra=W(.93, -.04, .30), lf=(-.2, 0, -.75), rf=(.25, 0, .70), head=(0, -8))
     c.k(.22, ev="hit1", root=(5, -80, 3), p=(.04, -.17, .11), la=W(1, .02, .05), ra=W(.92, -.02, .33))
-    c.k(.27, root=(10, -92, 6), p=(.05, -.15, .20), la=W(.98, -.12, .12), ra=W(-.78, .30, .42), head=(2, -8))
+    c.k(.27, root=(10, -92, 6), p=(.05, -.15, .20), la=W(.98, -.12, .12), ra=W(-.45, .75, .45), head=(2, -8))
+    c.k(.345, root=(-1, -72, 0), p=(0, -.36, .07), la=W(.94, -.10, -.10), ra=W(.15, .40, -.90), lf=(-.22, 0, -.85), rf=(.3, 0, .78), head=(3, -7))   # the hand drops past the hip
     # 2: the hand that flew back drops under him, he sinks with it and shoots from knee height
     c.k(.42, root=(-13, -54, -7), p=(-.04, -.55, -.06), la=W(.88, -.08, -.30), ra=W(.72, -.52, -.38), lf=(-.25, 0, -.95), rf=(.35, 0, .85), head=(4, -6))
     c.k(.57, root=(-7, -80, -13), p=(-.08, -.88, -.05), la=W(1, 0, .0), ra=W(.95, -.10, .14), lf=(-.2, 0, -1.10), rf=(.3, 0, 1.00), head=(3, -10))
     c.k(.64, ev="hit2", root=(-6, -84, -14), p=(-.08, -.92, -.02), la=W(1, 0, .01), ra=W(.94, -.08, .18))
-    c.k(.69, root=(-1, -96, -12), p=(-.06, -.86, .10), la=W(.98, -.14, .02), ra=W(-.70, .55, -.10), head=(4, -10))
+    c.k(.69, root=(-1, -96, -12), p=(-.06, -.86, .10), la=W(.98, -.14, .02), ra=W(-.45, .85, -.05), head=(4, -10))
     # 3: springs up out of the crouch, both hands over his head, draws while the bow comes down, front foot stomps on the release
-    c.k(.84, root=(8, -58, 7), p=(.04, -.10, .06), la=W(.55, .02, .84), ra=W(.45, -.35, .82), lf=(-.35, .42, -.50), rf=(.3, 0, .35), head=(10, -6))
+    c.k(.84, root=(8, -58, 7), p=(.04, -.10, .06), la=W(.55, .02, .84), ra=W(.50, -.10, .86), lf=(-.35, .42, -.50), rf=(.3, 0, .35), head=(10, -6))
     c.k(.97, root=(9, -76, 6), p=(.02, .02, -.05), la=W(.86, 0, .50), ra=W(.80, -.10, .62), lf=(-.25, .30, -.85), rf=(.3, 0, .45), head=(6, -8))
     c.k(1.07, ev="hit3", root=(-5, -82, 2), p=(0, -.36, -.30), la=W(1, 0, .03), ra=W(.94, -.02, .32), lf=(-.2, 0, -1.05), rf=(.3, 0, .55), head=(0, -10))
-    c.k(1.12, root=(-9, -94, -1), p=(0, -.44, -.32), la=W(.98, -.12, -.03), ra=W(-.55, .42, .70), head=(-2, -10))
+    c.k(1.12, root=(-9, -94, -1), p=(0, -.44, -.32), la=W(.98, -.12, -.03), ra=W(-.35, .70, .62), head=(-2, -10))
+    c.k(1.21, root=(-12, -62, -3), p=(.02, -.46, -.12), la=W(.90, -.16, -.30), ra=W(.12, .45, -.88), lf=(-.28, 0, -.85), rf=(.35, 0, .65), head=(-3, -7))
     # 4: gathers low, the back foot slides out, a long shaking draw with the whole body behind the arrow
     c.k(1.30, root=(-14, -34, -5), p=(.04, -.46, .06), la=W(.74, -.20, -.55), ra=W(.62, -.52, -.55), lf=(-.35, 0, -.65), rf=(.4, 0, .75), head=(-4, -4))
     c.k(1.46, root=(7, -70, 5), p=(.10, -.44, .34), la=W(.99, 0, .10), ra=W(.94, -.22, .14), lf=(-.2, 0, -.80), rf=(.35, 0, 1.15), head=(2, -10))
     c.k(1.62, root=(16, -88, 9), p=(.16, -.54, .52), la=W(.99, 0, .13), ra=W(.86, 0, .45), rf=(.35, 0, 1.25), head=(4, -14))
     c.k(1.73, root=(19, -93, 11), p=(.18, -.58, .58), la=W(.99, .01, .13), ra=W(.82, .02, .52), head=(5, -15))
     c.k(1.76, ev="hit4", root=(17, -92, 10), p=(.17, -.56, .58), la=W(.99, .01, .12), ra=W(.82, .02, .52))
-    c.k(1.82, root=(27, -108, 13), p=(.16, -.42, .92), la=W(.95, -.22, .26), ra=W(-.92, .15, .38), lf=(-.2, .12, -.55), head=(8, -14))
-    c.k(1.96, root=(17, -98, 9), p=(.12, -.42, .86), la=W(.96, -.18, .12), ra=W(-.80, .45, -.08), lf=(-.25, 0, -.45), head=(4, -12))
+    c.k(1.82, root=(27, -108, 13), p=(.16, -.42, .92), la=W(.95, -.22, .26), ra=W(-.62, .66, .42), lf=(-.2, .12, -.55), head=(8, -14))
+    c.k(1.96, root=(17, -98, 9), p=(.12, -.42, .86), la=W(.96, -.18, .12), ra=W(-.55, .75, -.25), lf=(-.25, 0, -.45), head=(4, -12))
     c.k(2.25, "stop", **NEUTRAL)
     return c
 
@@ -54,8 +57,8 @@ def pierce():
     c.k(.68, root=(9, -84, -7), p=(.08, -.90, .40), la=W(1, 0, .04), ra=W(.90, -.02, .34), rf=(.35, 0, 1.25), lf=(-.2, 0, -1.05), head=(2, -12))
     c.k(.82, root=(12, -90, -8), p=(.10, -.96, .47), la=W(1, 0, .04), ra=W(.87, 0, .40), head=(2, -13))
     c.k(.85, ev="fire", root=(10, -89, -7), p=(.10, -.94, .46), la=W(1, 0, .04), ra=W(.87, 0, .40))
-    c.k(.91, root=(25, -108, -2), p=(.12, -.74, 1.02), la=W(.96, -.18, .22), ra=W(-.90, .25, .34), lf=(-.2, .10, -.60), head=(7, -12))
-    c.k(1.08, root=(16, -98, -5), p=(.10, -.78, .95), la=W(.97, -.14, .10), ra=W(-.82, .42, -.05), lf=(-.25, 0, -.50), head=(3, -12))
+    c.k(.91, root=(25, -108, -2), p=(.12, -.74, 1.02), la=W(.96, -.18, .22), ra=W(-.62, .66, .42), lf=(-.2, .10, -.60), head=(7, -12))
+    c.k(1.08, root=(16, -98, -5), p=(.10, -.78, .95), la=W(.97, -.14, .10), ra=W(-.60, .75, -.10), lf=(-.25, 0, -.50), head=(3, -12))
     c.k(1.55, "stop", **NEUTRAL)
     return c
 
@@ -97,7 +100,7 @@ def lua():
            "-- row = frame (60 fps), root x,y,z,px,py,pz | neck | rarm | larm | rleg | lleg. KamoM1 is one action, cut into 4 bow shots below.", "local RAW = {"]
     rep = {}
     for fn in CLIPS:
-        c = fn(); b = c.bake(); rows = b["frames"]; m = c.name == "KamoM1"
+        c = fn(); b = c.bake(); rows, _ = AT.untwist(b["frames"]); m = c.name == "KamoM1"
         keep = RA.reduce(rows, [int(round(x * 60)) for x in CUTS[1:]] if m else [len(rows) - 1], 1.4)
         out.append("\t%s = { events = { %s }, frames = {" % (c.name, ", ".join('{ t = %g, name = "%s" }' % (t, n) for t, n in b["events"])))
         for a in range(0, len(keep), 8): out.append("\t\t" + ",".join("{%d,%s}" % (k, ",".join(f(round(v, 1) if i not in (3, 4, 5) else round(v, 2)) for i, v in enumerate(rows[k]))) for k in keep[a:a + 8]) + ",")
