@@ -10,12 +10,15 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Open
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
+| 46 | Yuki's and Sukuna's cooldowns clear when the player changes class (Reggie's and Kamo's don't) | Use a move, change class and back | YukiService, SukunaService | Low (ask the user first) | 2026-12-21 |
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
 | 11 | MCP screen_capture / video_capture time out (plugin version changed warning) | Any screenshot in Play or Edit | Studio Assistant plugin | Low (tooling) | 2026-12-08 |
 
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 45 | Kamo's hips / legs flipped up to 98 degrees in one frame when a clip ended (feet crossed under the body) | `kamo_anims.plant` keeps each foot on its own side of the hips, plus recovery keys | 2026-12-21 |
+| 44 | Arms rolled up to 176 degrees in one frame in Reggie's and Kamo's clips (IK picks either roll) | `Assets/Animation/arm_twist.py` untwists the baked arm before export; use it for every new clip | 2026-12-21 |
 | 43 | Start menu intro stuttered on first load: it started at 1.2 s while the rest of the game was still loading (10 stalls, up to 250 ms) | ShrineMenu waits for smooth frames before the intro (`settle()`) | 2026-12-21 |
 | 42 | Gravity read as rain, then goop; its lines and grey view also spilled outside the field | v9: violet lines clipped to a dome (domeTop), view effect only inside the sphere | 2026-12-21 |
 | 41 | Garuda whip moved as one straight stick (tip only 0.05 s behind the hand) | LashDir replayed later down the body (Lag 0.10), so a loop rolls to the tip | 2026-12-21 |

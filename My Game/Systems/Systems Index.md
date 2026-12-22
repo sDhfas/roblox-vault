@@ -12,3 +12,5 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Shibuya Sukuna Event - Phase 0 Inspection]] | Inspection | n/a | architecture report for the event |
 | [[Event Roll and Boss Spin]] | Done (Phase 2) | EventService, EventController, EventSpinUI, Shared.EventConfig | event chance + server roll + spin UI |
 | [[Reggie Star]] | Waiting for review | ReggieService, ReggieAim, ReggieController, Shared.ReggieData / ReggieFX / Projectile / TargetCircle | class that replaced Aoi Todo |
+| [[Noritoshi Kamo]] | Waiting for review | KamoService, CasterKit, KamoController, Shared.KamoData / KamoBow / KamoFX / BlenderKamo | blood archer class |
+| [[SFX Library]] | Waiting for a listen | Shared.SFX, CutsceneFX.Sounds | all combat sounds, how to swap one |

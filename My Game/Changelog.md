@@ -6,6 +6,19 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Noritoshi Kamo rework, real sound effects, balance pass, v308
+- **Kamo** (user's "Project 2", phases 5-6): new bow, arrows, blades and trap from Blender, four new bow M1s, four server-run moves. Full note: [[Noritoshi Kamo]]. "Crimson Binding" is now **Crimson Snare**.
+- **Sounds** (user: "they are bad" about the generated ones): every generated combat sound is now Creator Store audio, trimmed and levelled, with several takes that never repeat twice in a row. How it works and how to swap one: [[SFX Library]].
+- **User's own picks:** Sukuna grab 81149584080706, Cleave 138872970959779, sniper 123444285617739, gun drop 9114700557, revolver x5 (9114729252, 9114727430, 9114727268, 9114728959, 9114727718).
+- **Sukuna's Cleave:** the grab sound finishes first (grab 0.15 s, cuts 0.83-1.57 s, throw 1.71 s), animation retimed to match. Damage unchanged (8 x 3 + 10).
+- **Cooldowns (phase 7):** Reggie 12 / 15 / 16 / 22, Kamo 11 / 13 / 16 / 20. Final Invoice damage 55 / 32 -> **45 / 26**, because its cooldown was halved.
+- **No endless stuns:** `StatusService.ChainTime` lets chained holds from Kamo and Reggie total 3 s, then the target can't be held for 2.5 s.
+- **Cooldowns survive** a class change and a reset for Reggie and Kamo. Yuki's and Sukuna's still clear on a class change.
+- **Fixed while re-checking:** arms rolled up to 176 degrees in one frame in some clips (Bug #44), Kamo's legs flipped up to 98 degrees (Bug #45).
+- **Tested on the dummy (solo), twice:** Kamo M1 6/6/7/13, Pierce 26, Blades 3 x 8, Snare 10, Scale speed 16 -> 20.8 -> 16. Reggie M1 5/5/6/12, truck 18, Collateral 3 x 8, ball 26, house 45. Stun, knockback, death, class change and bad requests cancel and clean up. Sounds start on the animation's contact frames. Console clean.
+- **Not tested:** anything by ear, a second player, a real match, a real phone, roll screen by eye, leaving mid-move. **Not published.**
+- Backup: `ServerStorage.Backups.BeforeKamo` (29 items).
+
 ### 2026-12-21 — Reggie Star (was Aoi Todo), game title, pistol UI back, v301
 - **Aoi Todo -> Reggie Star** (user's "Project 2", phases 1-4 done in one go at the user's request). Full note: [[Reggie Star]]. Players who own Todo in an old save now own Reggie (`ClassService.RENAMED`).
 - **Start menu title:** CURSED THRONE / JUJUTSU SHOWDOWN in pixel letters above the list (own ScreenGui `ShrineMenuTitle`, letters are data in `ShrineMenu.GLYPHS`). The Play / Credits list moved down 54 px (`LIST`), the Play slashes follow it.

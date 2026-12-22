@@ -13,19 +13,23 @@ Contractual Recreation: he burns receipts and the goods appear. All numbers are 
 |---|---|---|---|
 | M1 | Knives | gaps .42/.42/.44 | One of 5 random knives thrown per hit, 5/5/6/12, range 90, first target only |
 | 1 | Rental Agreement | 12 s | Receipt burns .75 s, a truck charges 80 studs down the aim line. 18, stun .5 s |
-| 2 | Collateral (hold) | 18 s | Aim up to 3.5 s, radius 13. 5 random objects (3 cars, anvil, barbell), 8 each, max 3 hits per target |
-| 3 | Pinch Hitter | 15 s | Rooted, camera pitch locked, left / right mouse turns him (85 deg/s). Ball at 1.35 s, 26 |
-| 4 | Final Invoice (hold) | 45 s | Aim up to 4 s, radius 17. Wind-up .9 s, house lands 1.1 s later. 55 in the middle, 32 at the edge |
+| 2 | Collateral (hold) | 15 s | Aim up to 3.5 s, radius 13. 5 random objects (3 cars, anvil, barbell), 8 each, max 3 hits per target |
+| 3 | Pinch Hitter | 16 s | Rooted, camera pitch locked, left / right mouse turns him (85 deg/s). Ball at 1.35 s, 26 |
+| 4 | Final Invoice (hold) | 22 s | Aim up to 4 s, radius 17. Wind-up .9 s, house lands 1.1 s later. 45 in the middle, 26 at the edge |
 
 - **Interrupted** (stun, grab, knockback while aiming or winding up): move stops, 3 s cooldown.
 - **Death, reset, class change, leaving:** everything he sent is removed too.
 - `BusyUntil` on the character blocks M1s while he casts.
 
+- **Stun chains** are capped (`StatusService.ChainTime`: 3 s held, then 2.5 s free).
+- **Cooldowns** survive a reset and a class change.
+- **Sounds:** [[SFX Library]].
+
 ## Where it is
 - Server: `Services.ReggieService` (moves), `CombatService` (knives), `Shared.Projectile` (flight, used by server and clients).
 - Client: `Controllers.ReggieAim` (hold to aim, batting camera), `Controllers.ReggieController`, `Shared.ReggieFX`, `Shared.TargetCircle` (reusable: `new` and `Warn`).
 - Models: `ReplicatedStorage.ReggieAssets` (17, Blender). Source `Assets/ReggieStar/reggie_models.py`, asset 123673655010230.
-- Animations: `Shared.BlenderReggie`. Source `Assets/Animation/reggie_anims.py`, asset 136154054388382.
+- Animations: `Shared.BlenderReggie`. Source `Assets/Animation/reggie_anims.py`, asset 108549668752581 (arms untwisted, v308).
 
 ## Notes
 - New hold-to-aim move: `Hold = true` in ClassData, `MaxHold` / `Range` / `Radius` in the data, a runner in `ReggieService.HELD`.
