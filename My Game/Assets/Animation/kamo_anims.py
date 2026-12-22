@@ -14,6 +14,16 @@ import arm_twist as AT
 from combos4 import W, NEUTRAL
 from yuki_moves import Clip
 import reggie_anims as RA
+def plant(c, gap=.32, frm=0.0):
+    # a straight R6 leg is pushed outwards when its foot target sits (nearly) under the hip, and flips over when the target
+    # crosses it. Turned side-on that happens all the time, so: front foot always ahead of its hip, back foot behind it.
+    for t, k, mode in c.keys:
+        if t <= frm or k["root"][1] > -15: continue
+        R = A.R(*k["root"])
+        for ch, side in (("lf", -1), ("rf", 1)):
+            z = K.hip_pivot(side, R, k["p"]).z; f = k[ch]
+            k[ch] = (f[0], f[1], min(f[2], z - gap) if side < 0 else max(f[2], z + gap))
+    return c
 CUTS = [0, .42, .84, 1.30, 2.25]
 HITS = [.22, .64, 1.07, 1.76]
 CANT = [8, 62, -14, 18]
@@ -46,8 +56,9 @@ def m1():
     c.k(1.76, ev="hit4", root=(17, -92, 10), p=(.17, -.56, .58), la=W(.99, .01, .12), ra=W(.82, .02, .52))
     c.k(1.82, root=(27, -108, 13), p=(.16, -.42, .92), la=W(.95, -.22, .26), ra=W(-.62, .66, .42), lf=(-.2, .12, -.55), head=(8, -14))
     c.k(1.96, root=(17, -98, 9), p=(.12, -.42, .86), la=W(.96, -.18, .12), ra=W(-.55, .75, -.25), lf=(-.25, 0, -.45), head=(4, -12))
+    c.k(2.10, root=(7, -42, 4), p=(.05, -.22, .36), la=W(.60, -.20, -.55), ra=W(-.10, .38, -.90), lf=(-.35, 0, -.50), rf=(.35, 0, 1.0), head=(1, -5))
     c.k(2.25, "stop", **NEUTRAL)
-    return c
+    return plant(c)
 
 def pierce():
     c = Clip("KamoPierce", flow={"ra": (36, .65), "la": (44, .8), "head": (20, .8)})
@@ -59,8 +70,9 @@ def pierce():
     c.k(.85, ev="fire", root=(10, -89, -7), p=(.10, -.94, .46), la=W(1, 0, .04), ra=W(.87, 0, .40))
     c.k(.91, root=(25, -108, -2), p=(.12, -.74, 1.02), la=W(.96, -.18, .22), ra=W(-.62, .66, .42), lf=(-.2, .10, -.60), head=(7, -12))
     c.k(1.08, root=(16, -98, -5), p=(.10, -.78, .95), la=W(.97, -.14, .10), ra=W(-.60, .75, -.10), lf=(-.25, 0, -.50), head=(3, -12))
+    c.k(1.34, root=(5, -40, -2), p=(.04, -.30, .40), la=W(.60, -.20, -.60), ra=W(-.10, .38, -.90), lf=(-.35, 0, -.55), rf=(.35, 0, 1.0), head=(1, -5))
     c.k(1.55, "stop", **NEUTRAL)
-    return c
+    return plant(c)
 
 def blades():
     c = Clip("KamoBlades", flow={"ra": (36, .58), "la": (30, .6), "head": (18, .7)})
@@ -71,7 +83,7 @@ def blades():
     c.k(.58, root=(-24, 46, -12), p=(-.03, -.48, -.72), ra=W(.45, -.88, .02), la=W(-.62, -.60, -.10), rf=(.5, .22, .60), head=(-6, -2))
     c.k(.74, root=(-18, 40, -9), p=(-.03, -.42, -.62), ra=W(.30, -.85, -.35), la=W(-.45, -.60, -.45), rf=(.5, .05, .40), head=(-3, 0))
     c.k(1.10, "stop", **NEUTRAL)
-    return c
+    return plant(c)
 
 def snare():
     c = Clip("KamoSnare", flow=RA.F)
