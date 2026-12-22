@@ -14,6 +14,7 @@ updated: 2026-12-21
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Yuki v9** (v290): gravity = violet spiritual pressure inside a dome, grey-violet view only inside it, whip cracks at 0.42 s, kick v5. Waiting for the user's review; needs a 2-player test.
 - [x] **Yuki v6** (v287): gravity = pressure beats (`gravity_press.py` meshes), kicks + whip on the new flow bake (`yuki_moves.py`), whip rolls hand to tip. Waiting for the user's review.
 - [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
 - [x] **Yuki v4** (v249): gravity field like [[REF - Yuki Gravity Field]] (slab ring, streaks, flares, bigger, victims' screen darkens + shakes, Yuki hasted M1s + -15% cooldowns in it), kicks + whip re-animated with tilt / hop / crunch + hitstop.

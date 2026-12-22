@@ -6,6 +6,16 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Yuki v9: spiritual pressure inside a dome, faster whip, kick v5, v290
+- **Gravity** (replaces the v6 pressure dome, which read as "goop"). Tried a spacetime grid + black mass (v288): user said no black hole. Now Bleach-style spiritual pressure: violet lines stream straight down and surge once per second.
+- **Everything stays inside the sphere:** lines start on the skin of a dome (field radius 26, `domeTop`) and are clipped by it; tick lines on victims too. Faint violet rim (ForceField ball) shows the edge.
+- **View:** grey-violet screen + dip per surge only for people inside the sphere (YukiGravityCC / YukiGravityBlur). No full-screen lines.
+- **Whip:** crack 0.68 -> **0.42 s**, throw 0.28, lag 0.074, recover 0.2. Damage unchanged (22).
+- **Kick v5:** rubber-band load and release, body rises over the support leg. Contact 0.75 / 0.40 s, damage unchanged.
+- `YukiFXKit` now only holds PressCracks. Old versions: ServerStorage.Backups.Yuki_v5.
+- **Studio's `Shared.BlenderYuki` is the master**; the vault copy `Assets/Animation/BlenderYuki.lua` is stale.
+- Tested in Play: lines stay in the dome, everything cleans up, console clean. The rim was made slightly brighter after that test. Not tested: a second player's view (victim and outsider), knockback, phone performance. The damage area was not changed. **Not published.**
+
 ### 2026-12-21 — Yuki v6: gravity is PRESSURE (not rain), flowing kicks, rolling whip, v287
 - **Note:** the place was at v286 before this session; v252-v286 (title menu, HUD changes, "No cooldowns" dev button...) were made outside this log.
 - **Gravity rebuilt** (user: "should look like pressure not rain"). Falling needles, trails, splashes, flares, glyph ring and rising aura removed. One big weight (PressFront) now drops on the whole field once per second (BEAT 1, FALL 0.32) and everything answers on that beat: the air dome squashes, slabs are driven down a notch, dark floor cracks flare purple, 18 loose rocks strain upward then get slammed flat, dust rolls out along the floor. The first weight lands with her slam. Each damage tick drops a small weight on the victim. Victims' view: camera pushed down + screen dips with every press.
