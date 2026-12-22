@@ -14,6 +14,7 @@ updated: 2026-12-21
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Pixel UI + smooth intro** (v294): `Shared.VoxelSkin` skins every game screen, 29 pixel icons. Waiting for the user's review; check phone, role reveal and event spin.
 - [x] **Start menu scenery** (v292): pixel shrine grounds fill the space round the shrine (`ShrineMenu.ShrineBackdrop`). Waiting for the user's review; check on a phone.
 - [x] **Yuki v9** (v290): gravity = violet spiritual pressure inside a dome, grey-violet view only inside it, whip cracks at 0.42 s, kick v5. Waiting for the user's review; needs a 2-player test.
 - [x] **Yuki v6** (v287): gravity = pressure beats (`gravity_press.py` meshes), kicks + whip on the new flow bake (`yuki_moves.py`), whip rolls hand to tip. Waiting for the user's review.

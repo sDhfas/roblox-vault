@@ -16,6 +16,7 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 43 | Start menu intro stuttered on first load: it started at 1.2 s while the rest of the game was still loading (10 stalls, up to 250 ms) | ShrineMenu waits for smooth frames before the intro (`settle()`) | 2026-12-21 |
 | 42 | Gravity read as rain, then goop; its lines and grey view also spilled outside the field | v9: violet lines clipped to a dome (domeTop), view effect only inside the sphere | 2026-12-21 |
 | 41 | Garuda whip moved as one straight stick (tip only 0.05 s behind the hand) | LashDir replayed later down the body (Lag 0.10), so a loop rolls to the tip | 2026-12-21 |
 | 40 | Yuki kicks looked stiff: all parts keyed on the same frame, contact pose parked, angles rounded to whole degrees | Flow bake (leading hips, spring arms/head, 0.1 deg) | 2026-12-21 |

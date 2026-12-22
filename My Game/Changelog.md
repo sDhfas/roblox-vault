@@ -6,6 +6,16 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Pixel UI everywhere + smooth start menu intro, v294
+- **Intro lag fixed** (Bug #43). Measured on the PC: worst intro frame 250 ms -> 21 ms. ShrineMenu now stays black with a few embers (`settle()`) until the art is built, the sound is loaded and the last 0.6 s ran smoothly (gives up after 12 s), so the intro starts about 2 s later. The shrine moves in 40 steps/s, and the menu is destroyed in small pieces (was a 90 ms freeze).
+- **Pixel UI** (user: "update the ui to be mostly voxel style", start menu stays): new `Shared.VoxelSkin` + `StarterPlayerScripts.VoxelUI`. One skin turns UICorner / UIStroke / UIGradient into square bodies, notched pixel borders (light top, dark bottom), 4 colour bands and Press Start 2P text. Screens still set colours on their own strokes and gradients; the skin copies them.
+- **Covers:** match HUD, banner, hotbar, dev chips, shop, roll, defeat/spectate, boss bar, M1 button, reload bar, Mai's chamber, spin, role reveal, lobby signs and leaderboards. NOT the start menu, cutscenes, veil or chant.
+- **New screens:** add the ScreenGui's name to SCREENS in VoxelUI and build it with UITheme as usual.
+- **29 pixel icons** (12x12, `VoxelSkin.Icon(parent, id, theme, props)`): 20 moves on the hotbar + 9 shop items. Text art in the module, no uploads.
+- UITheme: the spinning edge glow is gone (it redrew every HUD panel every frame).
+- Backup: `ServerStorage.Backups.UI_pre_voxel` (UITheme, MoveController, BossHUDController, ShrineMenu).
+- Checked by eye: HUD, hotbar, shop, roll, defeat, spectate, banner, boss bar. Console clean. Not checked: event spin, role reveal, reload bar, M1 button, cooldown overlay, phone screen. **Not published.**
+
 ### 2026-12-21 — Start menu: pixel scenery around the shrine, v292
 - User: "add some more voxel art in the background of the start menu, keep the shrine but remove all that dead space". The shrine itself is unchanged.
 - **New scene:** blood moon, mountains, pagodas, halls, torii with rope and paper streamers, stone lanterns, fox statues, graves, red maples, stone steps running down behind PLAY / CREDITS. Lantern glow flickers and leaves fall.
