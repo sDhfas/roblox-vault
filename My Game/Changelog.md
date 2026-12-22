@@ -6,6 +6,15 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Start menu: pixel scenery around the shrine, v292
+- User: "add some more voxel art in the background of the start menu, keep the shrine but remove all that dead space". The shrine itself is unchanged.
+- **New scene:** blood moon, mountains, pagodas, halls, torii with rope and paper streamers, stone lanterns, fox statues, graves, red maples, stone steps running down behind PLAY / CREDITS. Lantern glow flickers and leaves fall.
+- **Flow:** fades in from black while the shrine rises. On Play the sky slides up and the ground down.
+- **Where:** `StarterPlayerScripts.ShrineMenu` + new child `ShrineBackdrop` (JSON: palette, 1947 back + 1872 front rects, 16 lights; 4 px cells). Drawn as native Frames in two own ScreenGuis (ShrineMenuBack 4998, ShrineMenuLive 4999). No uploads.
+- The shrine's see-through insides are backed with black so the scene does not show through its mouth.
+- Source sketch: `Assets/StartMenu/scene.py` (same scene; Studio's data is the master, random details differ slightly). Old menu: `ServerStorage.Backups.ShrineMenu_v1`.
+- Tested in Play at 2374x992: intro, Play exit, all three guis removed, console clean, ~190 fps on the PC. Not tested: phone (about 3.8k extra frames while the menu is open), portrait, screens wider than 2.8:1. **Not published.**
+
 ### 2026-12-21 — Yuki v9: spiritual pressure inside a dome, faster whip, kick v5, v290
 - **Gravity** (replaces the v6 pressure dome, which read as "goop"). Tried a spacetime grid + black mass (v288): user said no black hole. Now Bleach-style spiritual pressure: violet lines stream straight down and surge once per second.
 - **Everything stays inside the sphere:** lines start on the skin of a dome (field radius 26, `domeTop`) and are clipped by it; tick lines on victims too. Faint violet rim (ForceField ball) shows the edge.
