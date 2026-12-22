@@ -16,6 +16,8 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 41 | Garuda whip moved as one straight stick (tip only 0.05 s behind the hand) | LashDir replayed later down the body (Lag 0.10), so a loop rolls to the tip | 2026-12-21 |
+| 40 | Yuki kicks looked stiff: all parts keyed on the same frame, contact pose parked, angles rounded to whole degrees | Flow bake (leading hips, spring arms/head, 0.1 deg) | 2026-12-21 |
 | 39 | Yuki's cannon kick looked like dancing: torso roll flipped sides between load and contact, both arms flung wide, step forward + slide back on landing | Kick v3: one lean direction, planted support foot, guard + balance arms, leg retracts in place | 2026-12-13 |
 | 38 | Yuki's Constriction: Garuda fell apart and re-assembled round the target (each piece blended on its own from the idle loop to the coil) | GarudaFollower.Slither: the body follows the head's trail and wraps | 2026-12-13 |
 | 37 | No movement anti-cheat: client teleport / speed / fly were accepted by the server | AntiCheatService + ACGraceUntil on every server move | 2026-12-13 |

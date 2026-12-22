@@ -1,7 +1,7 @@
 ---
 tags: [home]
 game: "[GAME NAME]"
-updated: 2026-12-12
+updated: 2026-12-21
 ---
 # 00 Start Here — [GAME NAME]
 
@@ -14,6 +14,7 @@ updated: 2026-12-12
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Yuki v6** (v287): gravity = pressure beats (`gravity_press.py` meshes), kicks + whip on the new flow bake (`yuki_moves.py`), whip rolls hand to tip. Waiting for the user's review.
 - [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
 - [x] **Yuki v4** (v249): gravity field like [[REF - Yuki Gravity Field]] (slab ring, streaks, flares, bigger, victims' screen darkens + shakes, Yuki hasted M1s + -15% cooldowns in it), kicks + whip re-animated with tilt / hop / crunch + hitstop.
 - [x] **Yuki revamp** (v247): Blender clips (Shared.BlenderYuki), cannon kick, Star Rage: **Gravity** well (pins enemies, roots Yuki 1 s), overhead lash, constriction that slithers + wraps, all VFX purple. Waiting for the user's review. See [[Changelog]].

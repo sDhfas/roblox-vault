@@ -6,6 +6,15 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Yuki v6: gravity is PRESSURE (not rain), flowing kicks, rolling whip, v287
+- **Note:** the place was at v286 before this session; v252-v286 (title menu, HUD changes, "No cooldowns" dev button...) were made outside this log.
+- **Gravity rebuilt** (user: "should look like pressure not rain"). Falling needles, trails, splashes, flares, glyph ring and rising aura removed. One big weight (PressFront) now drops on the whole field once per second (BEAT 1, FALL 0.32) and everything answers on that beat: the air dome squashes, slabs are driven down a notch, dark floor cracks flare purple, 18 loose rocks strain upward then get slammed flat, dust rolls out along the floor. The first weight lands with her slam. Each damage tick drops a small weight on the victim. Victims' view: camera pushed down + screen dips with every press.
+- **Blender meshes:** `Assets/GravityFX/gravity_press.py` -> PressDome 102806101491860, PressFront 72865733447518, PressCracks 114660538543302, PressSkirt 116410461296327 -> `ReplicatedStorage.YukiFXKit`. The three rain meshes moved to the backup.
+- **Kicks v4:** new "flow" bake in yuki_moves.py: hips lead, side lean and free arms/head trail on damped springs (drag, overshoot, settle), 0.1 deg precision instead of whole degrees, no frozen contact key. The leg is one pendulum swing: dip, back, through the target, across, down. Contact times unchanged (0.75 / 0.40).
+- **Whip v3:** the hand draws one full circle and the loop ROLLS from hand to tip (YukiData.LashDir + Whip.Lag 0.10; GarudaFollower POSES.lash v6), rests on the floor, crack echoes back, then he slithers home instead of blending piece by piece. **Crack 0.60 -> 0.68 s** (the hit lands 0.08 s later). Damage unchanged.
+- Backup: ServerStorage.Backups.Yuki_v5. Renders: `Assets/Animation/renders/yuki_v6/`.
+- Tested on the dummy: kick 12, lash 22, gravity 8 + 2 ticks; no leftover effect parts; console clean. Not tested: victim view, knockback (needs a 2nd player), phone performance. **Not published.**
+
 ### 2026-12-13 — Yuki: kick no longer "dancing", Blender gravity needles + glyph ring, v251
 - **Cannon kicks v3** (yuki_moves.py): v2 read as dancing because the body tilted one way loading and flipped the other at contact, both arms flailed and she stepped forward then slid back. Now a grounded front thrust kick: one lean direction the whole move (back + away from the kicking leg), support foot planted, hips square (small yaw), left fist guards the chest, right arm back for balance, leg retracts into stance. Same timing (contact 0.75 / 0.40). Renders: `Assets/Animation/renders/yuki_v4/`.
 - **Gravity streaks made in Blender** (`Assets/GravityFX/gravity_fx.py`): GravityShard (dark twisted needle, falls tip-first) + GravityShardGlow (neon sheath). They now fall from ~30 studs up at 55-85 studs/s, spinning, with a thin purple trail (cleared on respawn), and land with a small glyph splash + sparks.

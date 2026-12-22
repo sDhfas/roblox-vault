@@ -1,11 +1,11 @@
-# yuki_moves.py -- Yuki Tsukumo move clips v6 (2026-12-21: flow pass on kicks + whip). Blender R6 rig, Rule 14.
+# yuki_moves.py -- Yuki Tsukumo move clips v7 (2026-12-21: rubber-band kick, faster whip). Blender R6 rig, Rule 14.
 # Same pose language as combos4/5 + mai_anims (r6_ik): root=(pitch -fwd, yaw +left, roll), p=(x, y up, z back),
 # rf/lf=(x, lift, z) IK feet (z- = forward), ra/la=W(fwd, right, up) world arm dirs, head=(pitch +up, yaw).
 # Every strike = LOAD (a moving hold that keeps creeping) -> release -> 2-frame 'sharp' contact -> overshoot ->
 # hold -> settle, like the M1 v8 rework.
 #   YukiCannonKick   right leg COCKED back for a long, trembling charge, then fired straight through (contact 0.75)
-#   YukiCannonKick2  the quicker left-leg cannon for the recast (contact 0.40)
-#   YukiWhipLash     whip arm cocked back over the shoulder, whole body throws it DOWN the aim line (crack 0.68)
+#   YukiCannonKick2  the same kick mirrored + faster for the recast (contact 0.40, see kick2_clock)
+#   YukiWhipLash     whip arm cocked back over the shoulder, whole body throws it DOWN the aim line (baked at 0.68, played at 0.42, see whip_clock)
 #   YukiGravitySlam  hands up gathering mass, SLAM down into a deep crouch, pinned there 1 s (slam 0.32)
 #   YukiConstriction sends Garuda with a thrust, then clenches and pulls to squeeze (grip 0.40)
 import math, json
@@ -83,40 +83,38 @@ def flow_rows(track, length, flow, key_rig):
 def kf(side, root, p, d):
     return kick_foot(side, root, p, d)
 
-# ------------------------------------------------------------------ 1+2. cannon kick v4 (flow)
-# One unbroken pendulum: the leg dips forward a touch, swings down and back (the load), then whips through the target and
-# keeps travelling - up, across and down into the landing. No "sharp"/"stop" keys, so nothing parks: the game's HitStop
-# supplies the impact beat. Kept from v3 (never dance again): one lean side, planted support foot, no step-and-slide.
-# Arms work in opposition to the legs on springs, so they trail the hips and settle after them.
-def _kick(name, T, side):
-    c = Clip(name, flow={"ra": (21, 0.55), "la": (21, 0.55), "head": (17, 0.75)})
-    s = side
-    def key(t, root, p, leg, sup, near, far, head, ev=None, hip=0.85):
-        r = (root[0], root[1] * s, root[2] * s); q = (p[0] * s, p[1], p[2])
-        foot = kf(s, r, q, W(leg[0], leg[1] * s, leg[2])) if len(leg) == 3 else (leg[0] * s, leg[1], leg[2])
-        near = W(near[0], near[1] * s, near[2]); far = W(far[0], far[1] * s, far[2])
-        ch = dict(root=r, p=q, head=(head[0], head[1] * s), hip=(hip,))
-        ch["rf" if s > 0 else "lf"] = foot; ch["lf" if s > 0 else "rf"] = (sup[0] * s, sup[1], sup[2])
-        ch["ra" if s > 0 else "la"] = near; ch["la" if s > 0 else "ra"] = far
-        c.k(t, "auto", ev=ev, **ch)
-    # near = arm on the kicking side, far = the other one
-    if T[0]: key(T[0], (2, 7, 1), (0.03, -0.14, -0.05), (0.28, 0.1, -0.95), (-0.5, 0, -0.05), (-0.2, 0.35, -0.9), (0.35, -0.3, -0.85), (0, 0))
-    key(T[1], (-12, -14, 5), (0.10, -0.42, 0.14), (-0.72, 0.1, -0.68), (-0.5, 0, -0.12), (0.55, 0.3, -0.6), (-0.3, -0.5, -0.8), (5, 0))
-    key(T[2], (-20, -25, 8), (0.14, -0.62, 0.28), (-0.94, 0.12, -0.2), (-0.5, 0, -0.15), (0.8, 0.25, -0.15), (-0.6, -0.55, -0.55), (9, 0))
-    # she RISES over the straight support leg as the hips pass it (inverted pendulum) - crouching here made the leg snap
-    key(T[3], (-7, 0, 9), (0.11, -0.04, -0.12), (-0.05, 0.08, -1.0), (-0.5, 0, -0.16), (0.5, 0.45, -0.5), (-0.1, -0.5, -0.7), (4, 0))
-    key(T[4], (17, 13, 12), (0.06, -0.3, -0.5), (1.0, 0.02, 0.1), (-0.5, 0, -0.22), (-0.6, 0.6, -0.4), (0.65, -0.3, 0.05), (-5, 0), ev="kick")
-    key(T[5], (25, 21, 14), (0.05, -0.27, -0.68), (0.93, -0.1, 0.38), (-0.5, 0, -0.24), (-0.8, 0.5, -0.2), (0.75, -0.2, 0.2), (-8, 0))
-    key(T[6], (15, 22, 10), (0.05, -0.3, -0.52), (0.86, -0.24, -0.12), (-0.5, 0, -0.24), (-0.55, 0.45, -0.7), (0.6, -0.25, 0.0), (-4, 0))
-    key(T[7], (-5, 10, 4), (0.04, -0.4, -0.3), (0.5, 0, -0.62), (-0.5, 0, -0.2), (0.05, 0.4, -0.9), (0.45, -0.25, -0.55), (1, 0))
-    key(T[8], (-3, 2, 1), (0.01, -0.14, -0.12), (0.5, 0, -0.22), (-0.5, 0, -0.08), (0.12, 0.2, -1), (0.2, -0.2, -0.9), (0, 0), hip=0.7)
-    c.k(T[9], "stop", **NEUTRAL)
+# ------------------------------------------------------------------ 1+2. cannon kick v5 (rubber band + flow)
+# Built from TRAIN - Animation Lessons: "pull back whilst the body follows, loaded = as far back as it will go, then let go
+# of all that tension and release it forward like a cannon with the body following suit; the other hand is the momentum".
+#   heavy timing 15:2:11 -> load + creep 0-0.655 | release 0.655-0.75 (3 frames at 30 fps) | overshoot 0.79 | MOVING hold to
+#   1.12 (keeps sinking, never parks) | leg folds, heavy landing 1.42 (body squashes over it) | settle
+# Kept: one lean side, planted support foot, springs on the arms + head (flow bake), hips lead.
+def cannon_kick():
+    c = Clip("YukiCannonKick", flow={"ra": (24, 0.5), "la": (24, 0.5), "head": (18, 0.7)})
+    def key(t, root, p, leg, near, far, head, mode="auto", ev=None, sup=-0.12, hip=0.85):
+        foot = leg if len(leg) == 4 else kf(1, root, p, W(*leg))
+        c.k(t, mode, ev=ev, root=root, p=p, rf=foot[:3], lf=(-0.5, 0, sup), ra=W(*near), la=W(*far), head=head, hip=(hip,))
+    key(0.11, (2, 6, 1), (0.03, -0.12, -0.05), (0.25, 0.1, -0.96), (-0.2, 0.35, -0.9), (0.35, -0.3, -0.85), (0, 0))
+    key(0.34, (-13, -18, 6), (0.10, -0.40, 0.20), (-0.72, 0.1, -0.66), (0.6, 0.3, -0.5), (-0.4, -0.5, -0.75), (6, 0))
+    key(0.52, (-24, -34, 10), (0.16, -0.66, 0.42), (-0.95, 0.12, -0.12), (0.85, 0.2, 0.1), (-0.7, -0.6, -0.3), (11, 2))
+    key(0.655, (-28, -39, 12), (0.18, -0.73, 0.50), (-0.96, 0.12, 0.08), (0.9, 0.15, 0.25), (-0.8, -0.55, -0.05), (13, 3), mode="stop")
+    key(0.70, (-6, -4, 11), (0.12, -0.04, -0.12), (0.05, 0.06, -1.0), (0.3, 0.55, -0.4), (0.0, -0.6, -0.5), (4, 0))
+    key(0.75, (24, 16, 13), (0.06, -0.22, -0.72), (1.0, 0.0, 0.12), (-0.75, 0.55, -0.2), (0.6, -0.35, 0.1), (-6, 0), ev="kick")
+    key(0.79, (34, 25, 17), (0.05, -0.20, -0.95), (0.93, -0.06, 0.40), (-0.85, 0.5, 0.0), (0.75, -0.25, 0.25), (-11, 0))
+    key(0.90, (29, 22, 15), (0.05, -0.24, -0.86), (0.97, -0.05, 0.26), (-0.8, 0.5, -0.15), (0.72, -0.25, 0.15), (-9, 0))
+    key(1.12, (25, 20, 13), (0.05, -0.29, -0.78), (0.985, -0.06, 0.15), (-0.7, 0.5, -0.35), (0.65, -0.28, 0.02), (-7, 0))
+    key(1.28, (6, 14, 8), (0.04, -0.30, -0.50), (0.62, -0.04, -0.78), (-0.25, 0.45, -0.85), (0.55, -0.3, -0.35), (-2, 0))
+    key(1.42, (-10, 8, 3), (0.03, -0.48, -0.36), (0.52, 0, -0.72, 0), (0.25, 0.4, -0.85), (0.3, -0.35, -0.8), (3, 0))
+    key(1.64, (-3, 2, 1), (0.01, -0.15, -0.12), (0.5, 0, -0.22, 0), (0.12, 0.2, -1), (0.15, -0.2, -0.95), (0, 0), sup=-0.06, hip=0.7)
+    c.k(1.92, "stop", **NEUTRAL)
     return c
 
-def cannon_kick():
-    return _kick("YukiCannonKick", (0.14, 0.42, 0.62, 0.695, 0.75, 0.83, 1.0, 1.2, 1.45, 1.75), 1)
-def cannon_kick2():
-    return _kick("YukiCannonKick2", (None, 0.17, 0.29, 0.355, 0.40, 0.48, 0.64, 0.82, 1.04, 1.3), -1)
+# The recast is the same kick mirrored onto the left leg and played on a faster clock (contact 0.40). BlenderYuki builds it
+# from the first clip with this same mirror + clock, so the two can never drift apart.
+def kick2_clock(t):
+    if t <= 0.655: return t * 0.505
+    if t <= 0.75: return 0.331 + (t - 0.655) * 0.726
+    return 0.40 + (t - 0.75) * 0.8
 
 # ------------------------------------------------------------------ 3. whip LASH v3 (flow)
 # One continuous circle of the whip hand: gather in front -> out past the hip -> up behind the head -> over the top ->
@@ -137,6 +135,13 @@ def whip_lash():
     c.k(1.32, root=(-3, 4, -1), p=(0, -0.13, -0.2), ra=W(0.12, 0.05, -1), la=W(0.12, -0.18, -1), rf=(0.52, 0, -0.18), lf=(-0.52, 0, -0.32), head=(0, 0))
     c.k(1.60, "stop", **NEUTRAL)
     return c
+
+# v4 (user: "make the whip faster"): same performance on a faster clock - the wind-up takes half the time, the crack is at
+# 0.42 s instead of 0.68. BlenderYuki retimes the baked rows with this function.
+def whip_clock(t):
+    if t <= 0.41: return t * 0.537
+    if t <= 0.68: return 0.22 + (t - 0.41) * 0.741
+    return 0.42 + (t - 0.68) * 0.72
 
 # Garuda as the whip, same math as YukiData.LashDir / GarudaFollower POSES.lash (kept here so Blender can preview it).
 LASH_KEYS = [(0.00, (0.85, -0.10, 0.25)), (0.16, (0.55, 0.80, 0.18)), (0.29, (-0.45, 0.88, 0.22)), (0.41, (-0.95, 0.35, 0.40)),
@@ -196,7 +201,7 @@ def constriction():
     c.k(2.30, "stop", **NEUTRAL)
     return c
 
-CLIPS = [cannon_kick, cannon_kick2, whip_lash, gravity_slam, constriction]
+CLIPS = [cannon_kick, whip_lash, gravity_slam, constriction]
 
 def export(path):
     out = {}
