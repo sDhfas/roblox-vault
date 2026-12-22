@@ -142,11 +142,12 @@ def knives():
     grip(a, prof, "7A4A27", "Wood", y0=lambda z: .05 * (z + .1) ** 2 * (1 if z < -.1 else 0))
     for z in (-.42, -.12, .14): cyl(a.bm("Brass", *BRASS), (-.103, 0.01, z), (.103, 0.01, z), .035, n=8)
     # 5 serrated knife: saw teeth on the edge, hooked spine, cord-wrapped handle
-    a = Asset("Knife5_Serrated"); st = []; n = 11
-    for i in range(n * 2 + 1):
-        z = .36 + i * .06; u = i / (n * 2); deep = i % 2; ed = .2 + .05 * sin(u * 2.6) - (.085 if deep else 0) - .2 * max(0, u - .8) * 4.2 * (u - .8) * 5
-        sp = -.13 - .05 * sin(u * 3.1) + (.33 * max(0, u - .72) / .28 if u > .72 else 0); ed = max(ed, sp + .02)
-        st.append(((sp, z - (.03 if deep else 0)), (sp + (max(ed, .06) - sp) * .55 if u < .85 else sp + (ed - sp) * .5, z), (ed, z), 1 - .6 * max(0, u - .7) / .3))
+    a = Asset("Knife5_Serrated"); st = []
+    for i in range(18):          # straight saw-toothed run
+        z = .36 + i * .06; ed = .2 + .035 * sin(i * .18) - (.085 if i % 2 else 0); sp = -.13 - .05 * sin(i * .17)
+        st.append(((sp, z), (.03, z), (ed, z), 1))
+    for z, sp, ed, k in ((1.42, -.13, .2, 1), (1.52, -.05, .19, .9), (1.6, .0, .165, .75), (1.67, .035, .125, .5), (1.72, .062, .085, .3)):
+        st.append(((sp, z), (sp + (ed - sp) * .5, z), (ed, z), k))
     blade(a, st, .08)
     for z in (.62, .8): loft(a.bm("Blade"), [[(x, -.17, z - .07), (x, -.28, z + .05), (x, -.17, z + .06)] for x in (-.03, .03)])
     box(a.bm("Guard", "2C2F36", "Metal"), (0, .03, .32), (.16, .46, .08), .025); loft(a.bm("Guard"), [[(x, .2, .28), (x, .3, .28), (x, .33, .16), (x, .24, .24)] for x in (-.05, .05)])
@@ -178,11 +179,11 @@ def receipt():
         for A, B in zip(g, g[1:]):
             for i in range(nx * 2): f = (A[i], A[i + 1], B[i + 1], B[i]); P.faces.new(f if side < 0 else f[::-1])
     def mark(x, z, w, h, bm=K):
-        o = .012; c = [(x - w / 2, z - h / 2), (x + w / 2, z - h / 2), (x + w / 2, z + h / 2), (x - w / 2, z + h / 2)]
+        o = .024; c = [(x - w / 2, z - h / 2), (x + w / 2, z - h / 2), (x + w / 2, z + h / 2), (x - w / 2, z + h / 2)]
         bm.faces.new([bm.verts.new((px, surf(px, pz) + o, pz)) for px, pz in c][::-1])
     def word(s, size, x, z, bm=K, rot=0):
         t = bmesh.new(); text(t, s, size, Matrix.Rotation(rot, 4, 'Z'), 0, 1)
-        for v in t.verts: px, pz = -v.co.x + x, v.co.y + z; v.co = V((px, surf(px, pz) + .013, pz))
+        for v in t.verts: px, pz = -v.co.x + x, v.co.y + z; v.co = V((px, surf(px, pz) + .026, pz))
         me = bpy.data.meshes.new("w"); t.to_mesh(me); t.free(); bm.from_mesh(me); bpy.data.meshes.remove(me)
     word("RECEIPT", .19, 0, .93); mark(0, .79, .8, .012); mark(0, .765, .8, .012)
     z = .67
@@ -195,6 +196,27 @@ def receipt():
     while x > -.36: w = R.choice([.012, .02, .035]); mark(x - w / 2, z - .1, w, .19); x -= w + R.choice([.014, .025])
     word("PAID", .26, -.12, .28, S, .35)
     for sx in (-1, 1): pass
+
+def receipt_burn():   # the same sheet cut into irregular scraps, so a burn can eat across it piece by piece
+    a = Asset("ReceiptBurn"); R = random.Random(9); Hh, Wd = 2.3, 1.0; nx, ny = 3, 7
+    def surf(x, z):
+        u = z / Hh; y = .045 * sin(u * 9.5) + .16 * u * u + .03 * sin(x * 5 + u * 4)
+        for f in (-.33, .02, .36): y -= .05 * max(0, 1 - abs(u - f) / .05)
+        return y + .10 * max(0, x / Wd + .2) * max(0, -u - .3) * 4
+    G = [[(-Wd / 2 + Wd * i / nx + (R.uniform(-.09, .09) if 0 < i < nx else R.uniform(-.015, .015)), -Hh / 2 + Hh * j / ny + (R.uniform(-.09, .09) if 0 < j < ny else 0)) for i in range(nx + 1)] for j in range(ny + 1)]
+    edge = {}
+    def mid(p, q):  # ragged shared edge
+        k = tuple(sorted((p, q)))
+        if k not in edge: edge[k] = ((p[0] + q[0]) / 2 + R.uniform(-.05, .05), (p[1] + q[1]) / 2 + R.uniform(-.05, .05))
+        return edge[k]
+    for j in range(ny):
+        for i in range(nx):
+            c = [G[j][i], G[j][i + 1], G[j + 1][i + 1], G[j + 1][i]]; ring = []
+            for k in range(4): ring += [c[k], mid(c[k], c[(k + 1) % 4])]
+            ce = (sum(p[0] for p in c) / 4, sum(p[1] for p in c) / 4); bm = a.bm("P%02d" % (j * nx + i), "EFE6CF", "SmoothPlastic")
+            for off, fl in ((.007, 1), (-.007, 0)):
+                vs = [bm.verts.new((x, surf(x, z) + off, z)) for x, z in ring]; m = bm.verts.new((ce[0], surf(*ce) + off, ce[1]))
+                for k in range(8): t = (m, vs[k], vs[(k + 1) % 8]); bm.faces.new(t[::-1] if fl else t)
 
 # ------------------------------------------------------------ vehicles
 def car(name, paint, body, cab, wheels, r, arch=1.17, rim="C9CED6", spokes=5, tint="1B2530", trim="1A1C20", walls=None, door=(), belt=None):
@@ -214,9 +236,9 @@ def car(name, paint, body, cab, wheels, r, arch=1.17, rim="C9CED6", spokes=5, ti
     for y in wheels:
         for s in (-1, 1):
             xo = s * (hw - .02); xi = s * (hw - .82); c = lambda x: (x, y, r)
-            cyl(K, c(xi), c(xo), r, n=20, bev=.13)
+            cyl(K, c(xi), c(xo), r, n=16, bev=.13)
             cyl(T, c(xi + s * .05), c(xi - s * .12), r * arch * .97, n=14)   # dark inner arch
-            cyl(M, c(xo - s * .05), c(xo + s * .03), r * .66, r * .62, 16); cyl(T, c(xo), c(xo + s * .035), r * .54, n=16)
+            cyl(M, c(xo - s * .05), c(xo + s * .03), r * .66, r * .62, 14); cyl(T, c(xo), c(xo + s * .035), r * .54, n=16)
             for k in range(spokes):
                 an = 2 * pi * k / spokes; d = V((0, cos(an), sin(an)))
                 loft(M, [[V(c(xo + s * e)) + d * rr + V((0, -d.z, d.y)) * w for rr, w in ((.08, -.1), (r * .58, -.07), (r * .58, .07), (.08, .1))] for e in (.0, .085)])
@@ -262,6 +284,7 @@ def vehicles():
     for s in (-1, 1): tube(T, [(s * 1.5, 7.7, 1.6), (s * 1.5, 8.02, 2), (s * 1.45, 8, 3.25), (0, 8, 3.4)], .11, 6); box(T, (s * 3.2, .9, 1.25), (.5, 3.6, .14), .04)
     tube(T, [(-2.35, -1.55, 3.6), (-2.1, -1.55, 5.9), (2.1, -1.55, 5.9), (2.35, -1.55, 3.6)], .13, 6)
     lamp(a, "Head", "FFF3D6", [(x, -1.4, 6.15) for x in (-1.35, -.45, .45, 1.35)], (.55, .3, .4))
+    for s in (-1, 1): box(P, (s * 2.3, -4.7, 2.72), (.95, 3.4, .85), .12)
     for i in range(6): box(T, (-2.1 + i * .84, -4.4, 2.42), (.16, 5.9, .07))
     # C: low wedge sports car with a wing
     B = [(-6.7, 2.5, 1.15, 2.5, 2.6), (-6.45, 2.85, .8, 2.72, 2.88), (-4.2, 3.05, .6, 2.78, 2.98), (-1.6, 2.9, .5, 2.45, 2.75), (1.6, 2.92, .5, 2.36, 2.62), (4.2, 3, .55, 2.3, 2.42), (6.1, 2.72, .6, 1.62, 1.76), (6.8, 2.2, .72, 1.2, 1.32)]
@@ -308,8 +331,8 @@ def heavy():
     for s in (-1, 1):
         cyl(S, (s * 5.2, 0, z), (s * 9.3, 0, z), .46, n=14, bev=.08); cyl(S, (s * 5, 0, z), (s * 5.35, 0, z), .75, n=14, bev=.08); cyl(S, (s * 8.55, 0, z), (s * 8.95, 0, z), .72, n=8, bev=.08); box(S, (s * 8.75, 0, z + .85), (.28, .24, .6), .05)
         for x, r, w, bm in ((5.75, 3.3, .7, Rd), (6.6, 3.3, .7, Pl), (7.4, 2.5, .6, Pl), (8.1, 1.8, .5, Rd)):
-            x0, x1 = s * (x - w / 2), s * (x + w / 2); d = V((s, 0, 0)); cc = lambda q, rr: circle((q, 0, z), d, rr, 28)
-            loft(bm, [cc(x0, .4), cc(x0, .75), cc(x0 + s * .12, .85), cc(x0 + s * .12, r * .8), cc(x0, r * .86), cc(x0, r - .1), cc(x0 + s * .1, r), cc(x1 - s * .1, r), cc(x1, r - .1), cc(x1, r * .86), cc(x1 - s * .12, r * .8), cc(x1 - s * .12, .85), cc(x1, .75), cc(x1, .4)])
+            x0, x1 = s * (x - w / 2), s * (x + w / 2); d = V((s, 0, 0)); cc = lambda q, rr: circle((q, 0, z), d, rr, 20)
+            loft(bm, [cc(x0, .4), cc(x0, .8), cc(x0 + s * .12, .85), cc(x0 + s * .12, r * .8), cc(x0, r * .86), cc(x0, r - .1), cc(x0 + s * .1, r), cc(x1 - s * .1, r), cc(x1, r - .1), cc(x1, .4)])
         for k in range(5): cyl(a.bm("Grip", "6B7078", "DiamondPlate"), (s * (1.2 + k * .62), 0, z), (s * (1.6 + k * .62), 0, z), .335, n=12)
         text(a.bm("White", "EDEBE3", "SmoothPlastic"), "500", 1.05, Matrix.Translation((s * 7.72, 0, z + 1.62)) @ Matrix.Rotation(s * pi / 2, 4, 'Z') @ Matrix.Rotation(pi / 2, 4, 'X'), .03) if False else None
 
@@ -326,11 +349,10 @@ def baseball():
     for i in range(13):
         u = -1 + i / 6; az = u * .95; b = P(az, 1, .97); o = V((b.x * 1.02, b.y + .52 * (1 - u * u) ** .6 + .02, b.z - .1 * (1 - u * u))); br.append([b + V((0, 0, .045)), o + V((0, 0, .03)), o - V((0, 0, .02)), b - V((0, 0, .02))])
     loft(H, br); revolve(a.bm("Button", "123A8A", "SmoothPlastic"), [(.0, .90), (.075, .89), (.085, .85), (.08, .8)], 10)
-    for s in (-1, 1): cyl(a.bm("Dark", "0E1B38", "SmoothPlastic"), (s * .66, -.02, -.32), (s * .715, -.02, -.32), .11, n=10)
-    for k in range(5):
-        an = (k - 2) * .42; d = V((sin(an) * .62, .28 + cos(an) * .1, 0)); cyl(a.parts["Dark"], (d.x * .5, d.y, .755 - abs(k - 2) * .025), (d.x * .5, d.y, .80 - abs(k - 2) * .03), .032, n=6)
-    text(a.bm("Logo", "F4F1E8", "SmoothPlastic"), "R", .4, Matrix.Translation((0, .735, .33)) @ Matrix.Rotation(-.42, 4, 'X') @ Matrix.Rotation(pi, 4, 'Z') @ Matrix.Rotation(pi / 2, 4, 'X'), .04, 2)
-    box(a.bm("Pad", "2A2C31", "Fabric"), (0, -.62, -.3), (.6, .08, .3), .03)
+    for s in (-1, 1): cyl(a.bm("Dark", "0E1B38", "SmoothPlastic"), (s * .66, 0, -.12), (s * .712, 0, -.12), .1, n=12)
+    for k in range(-2, 3):   # vents, set into the shell
+        th = .62; az = k * .5; q = V((R0.x * sin(th) * sin(az), R0.y * sin(th) * cos(az), .1 + R0.z * cos(th))); d = V((q.x, q.y, q.z - .1)).normalized(); cyl(a.parts["Dark"], q - d * .03, q + d * .006, .04, n=8)
+    text(a.bm("Logo", "F4F1E8", "SmoothPlastic"), "R", .36, Matrix.Translation((0, .70, .37)) @ Matrix.Rotation(.36, 4, 'X') @ Matrix.Rotation(pi, 4, 'Z') @ Matrix.Rotation(pi / 2, 4, 'X'), .04, 2)
     a = Asset("Bat")      # pivot = the hands
     revolve(a.bm("Wood", "C08A4E", "Wood"), [(.075, .28), (.085, .7), (.11, 1.2), (.155, 1.75), (.2, 2.3), (.215, 2.75), (.21, 3.0), (.17, 3.1), (.1, 3.12), (.06, 3.06)], 18)
     revolve(a.bm("Knob", "A87440", "Wood"), [(.05, -.56), (.13, -.54), (.145, -.49), (.12, -.43), (.075, -.4)], 14)
@@ -395,14 +417,14 @@ def build_all():
             for o in list(sc.objects): bpy.data.objects.remove(o)
             bpy.data.scenes.remove(sc)
     sc = bpy.data.scenes.new("Reggie"); bpy.context.window.scene = sc
-    knives(); receipt(); vehicles(); heavy(); baseball(); house()
+    knives(); receipt(); receipt_burn(); vehicles(); heavy(); baseball(); house()
     x = 0; rep = {}; info = {}
     for nm, a in ASSETS.items():
         lo, hi = V((1e9,) * 3), V((-1e9,) * 3); tris = 0; obs = []
         for pn, bm in a.parts.items():
             bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=.0004)
             bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=.0004)
-            if nm != "Receipt": bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+            if not nm.startswith("Receipt"): bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
             bmesh.ops.triangulate(bm, faces=bm.faces[:])
             for f in bm.faces: f.smooth = True
             for e in bm.edges: e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(3) < math.radians(38)
@@ -414,3 +436,16 @@ def build_all():
         pm = bpy.data.meshes.new(nm + "__PIVOT"); t = bmesh.new(); bmesh.ops.create_cube(t, size=.02); t.to_mesh(pm); t.free(); o = bpy.data.objects.new(nm + "__PIVOT", pm); o.location = a.pivot; sc.collection.objects.link(o); obs.append(o); o.hide_render = True
         rep[nm] = {"tris": tris, "parts": len(a.parts), "size": [round(v, 2) for v in hi - lo], "lo": [round(v, 2) for v in lo]}; info[nm] = (lo, hi, obs)
     return rep, info
+
+
+def export(path, step=40):
+    sc = bpy.context.scene
+    for o in sc.objects: o.select_set(False)
+    names = list(ASSETS); keep = []
+    for i, nm in enumerate(names):
+        for o in sc.objects:
+            if o.name.startswith(nm + "__") and "~" not in o.name: o.location = V((i % 4 * step, i // 4 * step, 0)) + (ASSETS[nm].pivot if o.name.endswith("PIVOT") else V((0, 0, 0))); o.select_set(True); keep.append(o)
+    bpy.context.view_layer.objects.active = keep[0]
+    bpy.ops.export_scene.fbx(filepath=path, use_selection=True, object_types={'MESH'}, global_scale=.01, apply_unit_scale=True, bake_space_transform=True, axis_forward='-Z', axis_up='Y', mesh_smooth_type='OFF', use_tspace=False, bake_anim=False, use_triangles=True)
+    for o in keep: o.location = ASSETS[o.name.split("__")[0]].pivot if o.name.endswith("PIVOT") else V((0, 0, 0))
+    return len(keep), {k: v for k, v in MATS.items()}
