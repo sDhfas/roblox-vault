@@ -6,6 +6,21 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Combat animation v5: stances, punches, Kamo, Sukuna, Garuda's motion, v319
+- **Why** (user): Kamo looked like he was dancing, punches were robotic, Sukuna should feel dominant. Full note: [[Combat Animation v5]].
+- **Kamo:** archer stance, feet planted, the string hand draws in a straight line. All four M1s, all four moves and the blood reload are new. The bow stays in his hand for 6 s after a fight.
+- **M1s:** Yuki = jab, cross, hook, uppercut (was: hand-plant kick). Sukuna = lead, cross, hook, front kick. Reggie = overhand, sidearm, from the hip, step-in throw. Mai's gun shots were not touched.
+- **Sukuna:** own relaxed idle, new Dismantle, Lunge and Cleave. Flame Arrow and World Cutting Slash keep their animations.
+- **Damage, cooldowns, attack speed: unchanged.** One timing change: Sukuna's FIRST hit lands at 0.24 s (was 0.30), so his opener is a real jab.
+- **Flow:** hits run into each other without stopping, a hit that is not followed up goes back to the stance, attacks while walking keep the walking legs.
+- **Sounds and trails** of a punch start when the fist shoots out, not on the click.
+- **Garuda** (model unchanged): looks round, gathers and surges, swishes his tail; winds himself up into the ball head first and unwinds again; the kick really hits the ball; solid body in the whip.
+- **Voxel Garuda not made:** he is a character from the show, a voxel version would still be him. Offered an original voxel serpent instead; the user said not to swap him, so he stays.
+- **Fixed on the way:** Bugs #47 to #51.
+- **Tested solo, twice:** damage of every M1 and move the same as before (Yuki 5 x 4, Kamo 6/6/7/13, Reggie 5/5/6/12, Sukuna 9/9/11/18, Dismantle 6+6, Cleave 8 x 3 + 10, kick 12 + 16, whip 22, constriction 4 x 5, gravity 8 + 2s). Planted feet move 0.00 in Blender, lowest sole corner 0.00 in a real round at 1.4x size. Stun, death and class change recover. Console clean.
+- **Not tested:** a second player's view, a real phone. Watched as stills, not at full speed. **Not published.**
+- Backup: `ServerStorage.Backups.BeforeCombatV5` (14 modules). `GarudaV2Loaded` (a forgotten import lying in Workspace) was moved to `ServerStorage.Backups`.
+
 ### 2026-12-21 — Noritoshi Kamo rework, real sound effects, balance pass, v308
 - **Kamo** (user's "Project 2", phases 5-6): new bow, arrows, blades and trap from Blender, four new bow M1s, four server-run moves. Full note: [[Noritoshi Kamo]]. "Crimson Binding" is now **Crimson Snare**.
 - **Sounds** (user: "they are bad" about the generated ones): every generated combat sound is now Creator Store audio, trimmed and levelled, with several takes that never repeat twice in a row. How it works and how to swap one: [[SFX Library]].

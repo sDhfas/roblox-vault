@@ -57,6 +57,13 @@ Back to [[00 Start Here]] · [[Blender Animation Pipeline]] · [[Changelog]]
 - Moves are server-driven: `Services/YukiService` + `Shared.YukiData` (numbers) + `Shared.YukiFX` (visuals). See [[Changelog]] 2026-12-10.
 - Old `Away` moves (Crushing Strike, Binding Assault) were removed from the kit.
 
+## v3 motion (2026-12-21, v319, model unchanged)
+- **Alive while he circles** (`alive` in GarudaFollower): hovers, looks at the nearest fighter / where Yuki faces / Yuki (head first, neck follows), every 5 to 11 s slows down, draws in and surges on, tail swishes.
+- **Ball:** `GarudaFollower.Ball(character, params, foldSeconds)`. He flinches back, dives round Yuki and winds himself up behind his own head. Blades lie down, head tucks into the middle (`applyShape`). Leaves the ball by unwinding.
+- **Kick:** the ball slides to her foot while she winds up, is squeezed, wound against the kick, flattened by the foot, shoots out stretched, rolls the way it flies, comes back in an arc.
+- **Whip / constriction:** plates grow as long as the gaps, so he is one solid body.
+- **Voxel version:** not made (he is a character from the show). An original voxel serpent was offered.
+
 ## To change it
 1. Edit `garuda.py`.
 2. In Blender, run `build_scene()`, `player_dummy()` and `animate()`, then render to check.

@@ -29,7 +29,8 @@ Contractual Recreation: he burns receipts and the goods appear. All numbers are 
 - Server: `Services.ReggieService` (moves), `CombatService` (knives), `Shared.Projectile` (flight, used by server and clients).
 - Client: `Controllers.ReggieAim` (hold to aim, batting camera), `Controllers.ReggieController`, `Shared.ReggieFX`, `Shared.TargetCircle` (reusable: `new` and `Warn`).
 - Models: `ReplicatedStorage.ReggieAssets` (17, Blender). Source `Assets/ReggieStar/reggie_models.py`, asset 123673655010230.
-- Animations: `Shared.BlenderReggie`. Source `Assets/Animation/reggie_anims.py`, asset 108549668752581 (arms untwisted, v308).
+- **M1 animations and stance: `Shared.CombatClips` since v319** ([[Combat Animation v5]]).
+- Move animations: `Shared.BlenderReggie`. Source `Assets/Animation/reggie_anims.py`, asset 108549668752581 (arms untwisted, v308).
 
 ## Notes
 - New hold-to-aim move: `Hold = true` in ClassData, `MaxHold` / `Range` / `Radius` in the data, a runner in `ReggieService.HELD`.

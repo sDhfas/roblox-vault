@@ -14,3 +14,4 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Reggie Star]] | Waiting for review | ReggieService, ReggieAim, ReggieController, Shared.ReggieData / ReggieFX / Projectile / TargetCircle | class that replaced Aoi Todo |
 | [[Noritoshi Kamo]] | Waiting for review | KamoService, CasterKit, KamoController, Shared.KamoData / KamoBow / KamoFX / BlenderKamo | blood archer class |
 | [[SFX Library]] | Waiting for a listen | Shared.SFX, CutsceneFX.Sounds | all combat sounds, how to swap one |
+| [[Combat Animation v5]] | Waiting for review | Shared.CombatClips, RigAnimator, AnimClips, BlenderBossCasts, CombatController | stances, M1s, Kamo + Sukuna clips |

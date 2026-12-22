@@ -17,6 +17,11 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 51 | Garuda circled Sukuna when the boss player's class was Yuki | GarudaController checks Role / DevKit, same rule as Kamo's bow | 2026-12-21 |
+| 50 | Garuda's ball rolled the wrong way on the way back | `YukiFX.SPIN.return` is negative | 2026-12-21 |
+| 49 | Yuki's kick hit the air: the ball hung 1.2 studs beside and 1.3 above her foot | The ball slides to where the foot lands (`MEET` in YukiFX), then joins the server's line | 2026-12-21 |
+| 48 | Punches: both feet hopped 0.2 studs on the click, feet skated while attacking and walking | The shove comes with the strike (`stepIn`), planted feet, walking legs under an attack | 2026-12-21 |
+| 47 | The body stopped dead for a moment between two M1s (each clip faded in over a frozen pose) | The old pose now fades away on top of the running clip (RigAnimator, `bodyScale` clips) | 2026-12-21 |
 | 45 | Kamo's hips / legs flipped up to 98 degrees in one frame when a clip ended (feet crossed under the body) | `kamo_anims.plant` keeps each foot on its own side of the hips, plus recovery keys | 2026-12-21 |
 | 44 | Arms rolled up to 176 degrees in one frame in Reggie's and Kamo's clips (IK picks either roll) | `Assets/Animation/arm_twist.py` untwists the baked arm before export; use it for every new clip | 2026-12-21 |
 | 43 | Start menu intro stuttered on first load: it started at 1.2 s while the rest of the game was still loading (10 stalls, up to 250 ms) | ShrineMenu waits for smooth frames before the intro (`settle()`) | 2026-12-21 |

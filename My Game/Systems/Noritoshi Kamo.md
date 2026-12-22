@@ -24,7 +24,8 @@ All move numbers are in `ReplicatedStorage.Shared.KamoData`, bow M1 numbers in `
 - Server: `Services.KamoService`, built on `Services.CasterKit` (reusable skeleton: cooldowns, interruption, cleanup). Use CasterKit for the next class.
 - Client: `Controllers.KamoController` (aim while charging), `Shared.KamoFX`, `Shared.KamoBow` (string and nocked arrow).
 - Models: `ReplicatedStorage.KamoAssets` (7, Blender). Source `Assets/KamoBow/kamo_models.py`, asset 132536291229079.
-- Animations: `Shared.BlenderKamo`. Source `Assets/Animation/kamo_anims.py` + `arm_twist.py`, asset 126127842521826.
+- **Animations: `Shared.CombatClips` since v319**, source `Assets/Animation/combat_clips.py` ([[Combat Animation v5]]). `Shared.BlenderKamo` (the version the user called dancing) is only the fallback.
+- **Stance:** side-on, bow in hand, as long as he is in a fight (6 s after his last attack). Bow tilt per shot: `KamoData.Cant`.
 
 ## Notes
 - Event times in the clips equal the wind-ups in KamoData. Change both together.

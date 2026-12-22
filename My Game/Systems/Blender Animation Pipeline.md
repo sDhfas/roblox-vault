@@ -6,6 +6,8 @@ Back to [[00 Start Here]] · Rule 14: always animate with Blender unless the use
 
 Files are in `Assets/Animation/`.
 
+> [!tip] New combat clips: use `fight_core.py` (planted feet, sliding arms, hands placed on points), see [[Combat Animation v5]]. The text below is the older pipeline.
+
 ## How it works
 1. **`r6_anim.py`**: `build()` makes the "R6Anim" scene, an R6 rig of empties (J_root, J_neck, J_rarm, J_larm, J_rleg, J_lleg) with coloured parts, at 30 fps.
    - Poses use the **same convention as RigAnimator**: parent-space degrees, plus a root position `p`. Legs are relative to the upright body.

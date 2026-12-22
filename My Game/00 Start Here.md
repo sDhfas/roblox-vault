@@ -14,6 +14,7 @@ updated: 2026-12-21
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Combat animation v5** (v319, user's "Master prompt: animation overhaul"): new M1s for Yuki, Kamo, Reggie and Sukuna, all of Kamo's moves, Sukuna's idle / Dismantle / Cleave, combat stances, planted feet. Garuda moves better (same model). See [[Combat Animation v5]]. Waiting for the user's review; needs a 2-player test and a phone test. The prompt was cut off at "4.2 Sukuna": ask for the rest.
 - [x] **Noritoshi Kamo rework + real sounds + balance** (v308, "Project 2" phases 5-7): new Blender bow, four bow M1s, Piercing Blood / Blood Edge / Crimson Snare / Flowing Red Scale, all damage on the server. All generated combat SFX replaced with Creator Store audio + the user's own picks. Sukuna's Cleave waits for the grab sound. See [[Noritoshi Kamo]] and [[SFX Library]]. Waiting for the user's review; needs a 2-player test, a phone test and a listen.
 - [x] **Reggie Star replaces Aoi Todo** (v301): thrown-knife M1s, Rental Agreement, Collateral, Pinch Hitter, Final Invoice, all damage on the server. See [[Reggie Star]]. Waiting for the user's review; needs a 2-player test and a phone test.
 - [x] **Game title in the start menu** (v301), above Play / Credits. Mai's pistol charges are back to the original round look; Rejuvenation icon = voxel six-shooter chamber.
