@@ -128,17 +128,8 @@ The scripts that made the originals (`Assets/VFX/Flame`) are not in this vault, 
 4. Put it in `MoveFX.Fire.<NewSet>` named 1, 2, 3... with the attributes **`S`** (size as drawn) and **`C`** (centre as drawn). `FireMesh` needs both.
 5. Play it with `Fire.New("NewSet")` + `h:Show(...)`, or `K.shot` for a one-off. Always `h:Destroy()`.
 
-## 8. Checklist: not done until all are yes
-- [ ] The main shape is **drawn meshes**, not particles or stretched neon balls
-- [ ] Flat colours in about five steps, cream highlight, dark rim
-- [ ] Drawings swap at 12 to 26 a second and never show an empty frame
-- [ ] It has a wind-up, a hush or hold, a contact frame, a big shape and an aftermath (small moves: at least anticipation, contact, leftover)
-- [ ] Nothing important only fades out
-- [ ] Light, ground and sound react on the same beat
-- [ ] Readable from behind, from the side, from far away, and against a night sky
-- [ ] The damage area is still readable
-- [ ] Reduced Motion, distance detail and cancel (stun) all work
-- [ ] Compared side by side with Fuga in a screenshot
+## 8. Checklist
+Moved to [[VFX_QUALITY_CHECKLIST]] (2026-12-22). Timing of the beats, impact frames and the pixel look: [[VFX_PRINCIPLES]].
 
 **Avoid:** round soft particles as the main effect, smooth gradients, plain neon cylinders or balls, one mesh that only grows and fades, one flat colour for the whole effect.
 

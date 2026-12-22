@@ -10,6 +10,7 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Open
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
+| 55 | Sukuna's and Yuki's M1s spin the chest 113 to 189 degrees per hit, contact pose only visible for 0 to 1 frame | Play their M1 combo | `Shared.CombatClips` (v6) | Medium: fix is ready as v7, waits for the user's go | 2026-12-22 |
 | 46 | Yuki's and Sukuna's cooldowns clear when the player changes class (Reggie's and Kamo's don't) | Use a move, change class and back | YukiService, SukunaService | Low (ask the user first) | 2026-12-21 |
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
 | 11 | MCP screen_capture / video_capture time out (plugin version changed warning) | Any screenshot in Play or Edit | Studio Assistant plugin | Low (tooling) | 2026-12-08 |

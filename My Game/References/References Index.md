@@ -28,3 +28,7 @@ Files live in `References/Media/`.
 
 ## VFX
 - [[VFX Standard (Fuga style)]]: the user's minimum bar and art style for every effect (Rule 18, 2026-12-22)
+
+## Library (2026-12-22)
+- [[REFERENCE_BREAKDOWNS]]: eight videos, the timing of each one and five techniques per video. **New videos are added there.**
+- [[PROMPT - Animation Engine (2026-12-22)]] and [[PROMPT - Reference Learning (2026-12-22)]]: the user's own texts

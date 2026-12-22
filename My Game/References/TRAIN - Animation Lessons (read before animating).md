@@ -5,6 +5,8 @@ date: 2026-12-09
 # TRAIN - Animation Lessons (read before animating)
 Back to [[00 Start Here]] · [[References Index]] · [[Tips and Tricks]] · [[Blender Animation Pipeline]]
 
+> [!tip] The central note is now [[ANIMATION_PRINCIPLES]] (2026-12-22). New lessons go there. This note keeps the older videos and stays valid.
+
 > [!important] Claude: read this before making or changing ANY animation.
 > The user put these training videos together on 2026-12-09 because the Todo/Yuki M1s were stiff and arm-only. See [[REF - Video M1 Copies 2 (Todo cyan, Yuki purple)]].
 

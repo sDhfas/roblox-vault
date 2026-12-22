@@ -6,6 +6,18 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 — Library from eight training videos (Rule 20)
+- Studied: R6 Movement System, Atomic Explosion, Comet Slash (silent), Beam, Fire Guy, Purple Orb, Excalibur Morgan, Astra 6.3. Frame by frame, cuts and loudness measured. Videos are in `References/Media/Training/` (the 50 MB movement one as a smaller copy).
+- New: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
+- Open question: Rule 18 says Fuga style, the new prompt says retro pixelated. Proposal: Fuga for big shapes, cubes and bars for small ones.
+- Nothing in the game was changed.
+
+### 2026-12-22 — Animation engine v7 (Rule 19), not in the game yet
+- Three problems in the old pipeline found and fixed: whole-body snapshots, Blender only used as a dump (89,040 linear keys), no real checking. See [[Blender Animation Pipeline]].
+- New control rig on the default Roblox R6 with the regular smile. Hands and feet are points, every part has its own Bezier keys, the `.blend` is the original.
+- New M1 combos: Sukuna 31 of 31 checks (old 16 of 30), Yuki 29 of 31 (old 16 of 30, the two misses are 0.01 studs). Her hand-plant back kick stays.
+- `CombatClips_v7.lua` matches Blender within 0.7 degrees. **Not played in Roblox yet.** The game still runs v6.
+
 ### 2026-12-22 — Spiral in the sky removed
 - `Workspace.YukiMassDisk` (386 studs wide, leftover from Yuki's gravity field, unused by any script) moved to `ServerStorage.Backups`. Checked from above and from the lobby floor: sky is clean. See [[Bugs]] #54. Needs a Publish.
 

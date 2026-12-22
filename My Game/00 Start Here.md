@@ -14,6 +14,8 @@ updated: 2026-12-22
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
+- [~] **Animation engine v7** (2026-12-22, Rule 19): new Blender rig with real curves, 31 checks, new M1 combos for Sukuna and Yuki. **Finished in Blender, NOT in the game:** the user said to wait for his go. See [[Blender Animation Pipeline]].
 - [x] Spiral in the lobby sky removed (2026-12-22, Bug #54)
 - [x] **VFX standard set** (2026-12-22, Rule 18): [[VFX Standard (Fuga style)]]. Fuga is the minimum bar and the art style for all effects. Older effects (M1 hits, Yuki, Kamo, Reggie, Mai, Dismantle, Cleave) are below it; redo them only when the user asks.
 - [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files are still with the user's friend (`Ac3sz`), not in this vault.
@@ -70,6 +72,10 @@ updated: 2026-12-22
 - [x] **Phase 3 — Sukuna assets + role reveal (2026-12-12, v157):** user-provided Roblox assets (head, shirt, pants, floating Mahoraga wheel) applied to the Sukuna player on round start. RoleRevealUI: darken/vignette/flash/shake for Sukuna, blue card for Sorcerers, red world FX on boss. Wheel uses spring-follow with bob and spin. Rule 14 deviation: SukunaReveal clip is keyframed, not Blender-baked.
 
 ## What's next
+000. **Waiting for the user's go (2026-12-22):**
+    - put the v7 M1 combos (Sukuna, Yuki) into the game,
+    - start using the lessons from the videos on effects (first idea: M1 hit effects),
+    - his answer on the look: Fuga shapes for the big things plus pixels for the small ones?
 00. **Shibuya Sukuna event:** Phases 1-3 done. **Waiting on the user** for:
     - approval before Phase 4 (arena build + teleportation).
     - turning on Game Settings > Security > Enable Studio Access to API Services, so real saving can be tested.
@@ -96,6 +102,7 @@ updated: 2026-12-22
 - [[Systems Index]] — one note per game system (in `Systems/`)
 - [[Scripts Index]] — one note per script (in `Scripts/`)
 - [[References Index]] — reference images, videos and links (in `References/`)
+- **`Library/`** — the central rules for animation and effects: [[ANIMATION_PRINCIPLES]] · [[VFX_PRINCIPLES]] · [[REFERENCE_BREAKDOWNS]] · [[ANIMATION_QUALITY_CHECKLIST]] · [[VFX_QUALITY_CHECKLIST]]
 - [[TRAIN - Animation Lessons (read before animating)]] — what the user's training videos teach (in `References/`)
 - [[Assets Index]]: 3D models and art (in `Assets/`)
 - [[Inbox]] — quick ideas, sort later
@@ -138,6 +145,8 @@ updated: 2026-12-22
 16. **Write to the vault without being asked** (user, 2026-12-09: "do i have to say to write it for you to write it?"). Rule 3 notes are part of every task, not an extra step. **Every video file the user sends goes into `References/Media/`**, with a note.
 17. **PUNCHES ARE RUBBER BANDS, NOT SWINGS** (user, 2026-12-09, "a very important lesson"): start down, tilt, pull back with the body following, load to the limit, then release like a cannon with the body following. The other hand is the momentum: forward on the load, yanked back on the release. Full lesson: [[TRAIN - Animation Lessons (read before animating)]] (lesson 0).
 18. **EVERY EFFECT AT LEAST AS GOOD AS FUGA, IN THE SAME ART STYLE** (user, 2026-12-22): "i always want that to be the minimum bar of vfx quality", "always use that weird art style of the vfx i like it a lot unless said otherwise". Drawn cel-shaded meshes played like a flipbook, flat colours, cream highlight, dark rim, impact frames. **Read [[VFX Standard (Fuga style)]] before making or changing any effect** and go through its checklist.
+19. **ANIMATION ENGINE** (user's master prompt, 2026-12-22, full text: [[PROMPT - Animation Engine (2026-12-22)]]): never animate with whole-body snapshots. Every body part gets its own keys, with real curves in Blender. Look at rendered frames before calling anything good, score only with proof. **The preview rig is always the default Roblox R6 with the regular smile** (user, said twice). How: [[Blender Animation Pipeline]].
+20. **LIBRARY** (user's reference prompt, 2026-12-22, full text: [[PROMPT - Reference Learning (2026-12-22)]]): read [[ANIMATION_PRINCIPLES]] before any animation and [[VFX_PRINCIPLES]] before any effect, and finish with the matching checklist. Every new video: study it frame by frame, add it to [[REFERENCE_BREAKDOWNS]], merge the lessons (no new notes), give the user the five best techniques. **Do not put these improvements into the game until the user says go.**
 10. **Never write a loop that can run forever in execute_luau** (Studio freezes and must be force-closed). Check every loop count first, cap it (e.g. `math.min(n, 50)`), and add `task.wait()` in big loops.
 
 **Shikigami:** [[Garuda]], Yuki's circling bone serpent (Blender model and loop, `Shared.GarudaFollower`).

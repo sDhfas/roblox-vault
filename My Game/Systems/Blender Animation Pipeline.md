@@ -1,29 +1,63 @@
 ---
 tags: [system, animation]
+status: v7 ready, NOT in the game yet
+updated: 2026-12-22
 ---
 # Blender Animation Pipeline
-Back to [[00 Start Here]] · Rule 14: always animate with Blender unless the user says otherwise.
+Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLES]] · checks: [[ANIMATION_QUALITY_CHECKLIST]] · the user's text: [[PROMPT - Animation Engine (2026-12-22)]]
 
-Files are in `Assets/Animation/`.
+> [!warning] The v7 combos are finished in Blender but **not in the game**. The user said: do not modify the game until he says go.
 
-> [!tip] New combat clips: use `fight_core.py` (planted feet, sliding arms, hands placed on points), see [[Combat Animation v5]]. The text below is the older pipeline.
+## The three problems that were found and fixed (2026-12-22)
+| Problem | Proof | Fix |
+|---|---|---|
+| **1. Whole-body snapshots.** About 30 poses, every part keyed on the same frame, then smoothed by a formula | chest turned 113 to 189 degrees per hit, contact visible for 0 to 1 frame | every control has its own keys on its own frames |
+| **2. Blender was only a dump.** One linear key per frame | 89,040 keys, all linear, nothing to edit by hand | real Bezier curves, the `.blend` is the original and gets read back |
+| **3. Nobody was looking.** The old checks only knew floor and foot sliding | the old combos fail 14 of 30 checks each | 31 checks, picture sheets, real Blender renders |
 
-## How it works
-1. **`r6_anim.py`**: `build()` makes the "R6Anim" scene, an R6 rig of empties (J_root, J_neck, J_rarm, J_larm, J_rleg, J_lleg) with coloured parts, at 30 fps.
-   - Poses use the **same convention as RigAnimator**: parent-space degrees, plus a root position `p`. Legs are relative to the upright body.
-   - Conversion: Roblox (x,y,z) maps to Blender (x,-z,y). Roblox `CFrame.Angles` is the same as Blender Euler `ZYX`.
-   - `key(frame, pose, ease)` sets the easing per key: `snap` (expo out), `drift` (sine out), `bounce` (back out), `smooth`, `in`, `out`, `lin`.
-   - `sample(frame)` reads any frame back as a Roblox pose. `render_strip()` renders the preview frames.
-2. **`combos.py`**: one function per class (`todo()`, `yuki()`, `mech()`). Each builds the whole 4-hit chain as ONE action and returns `cuts` (the clip boundaries) and `hits` (the impact frames).
-   - Per hit: wind-up, then SNAP (2 frames) to impact, then HOLD + DRIFT (5 frames), then bounce into the guard. Then the next wind-up.
-   - The finisher goes: charge, then the beat of stillness, then the chamber, then the kick.
-3. **Bake**: every frame is sampled and written to `baked.json`. The JSON becomes the Luau module `ReplicatedStorage.Shared.BlenderClips` (a copy is in `BlenderClips.lua`).
-   - Clip k runs from `cuts[k]` to `cuts[k+1]`. The hit event fires at `hits[k]`. Keys are linear, every frame.
-4. `AnimClips` puts these clips in place for every class except NoritoshiKamo.
+![[m1v7_sukuna_blender.jpg]]
+![[m1v7_yuki_blender.jpg]]
+*Before and after as a video: `Assets/Animation/v7/M1_before_after.mp4`*
 
-## To change an animation
-Edit the poses in `combos.py`, then rebuild the action in Blender, check the render strip, re-bake, and paste the result into `BlenderClips`. Never hand-edit BlenderClips.
+## Where everything is: `Assets/Animation/v7/`
+| File | What it does |
+|---|---|
+| `clips/SukunaM1.blend`, `clips/YukiM1.blend` | **the originals.** Open, move the controls, save |
+| `clips/_NEW_CLIP_start_here.blend` | empty clip with the rig ready |
+| `r6lib.py` | builds the rig, writes the curves, reads the rig back |
+| `rig_skin.py` | look of the rig: `default` (plain Roblox R6, regular smile, always use this) or `letters` (FRONT / R / L) |
+| `sukuna7.py`, `yuki7.py` | key lists the clips were first made from |
+| `look7.py` | checks plus picture sheet of a clip |
+| `inspect7.py`, `rig_view.py` | the checks and the fast pictures |
+| `render7.py` | real Blender renders of chosen frames |
+| `versus.py` | old against new as a video |
+| `export7.py` | reads the `.blend` files, writes `CombatClips_v7.lua` |
+| `CombatClips_v7.lua` | ready for Roblox, all other clips unchanged |
 
-## Notes
-- The arm `p` offsets from M1 v5 aren't in the rig yet (rotations plus root position only).
+Needs `pip install bpy opencv-python-headless numpy` outside of Blender. The `.blend` files open in normal Blender 5.3.
+
+## The rig
+- Looks like the default Roblox R6 with the regular smile (user, 2026-12-22, said twice). The original six joints (`J_root`, `J_neck`, `J_rarm`, `J_larm`, `J_rleg`, `J_lleg`) are unchanged and hang on the controls.
+- Controls: `C_hips`, `C_handR`, `C_handL`, `C_footR`, `C_footL`, `C_head`.
+- Hands and feet are points in the room. The arm or leg aims at its point and slides in the joint. A planted foot stays planted by itself.
+- Blender axes: x right, y towards the enemy, z up, floor = 0, 60 fps.
+
+## Making a clip
+1. Plan: what is the action, who starts, what stays quiet, which picture is the strongest.
+2. Key in this order: `foot`, `chest`, `hips`, `foot` again (legs in the air), `hand`, `head`.
+3. `python look7.py <clip> sheet.jpg`. Read the checks, then LOOK at the sheet.
+4. Name the three worst things, fix them, look again.
+5. `python build7.py <clip>` makes the `.blend`. From now on edit only the `.blend`.
+6. `python export7.py` writes the Lua file. It compares file and Blender: stay under 1 degree.
+7. **Only when the user says go:** put it into `Shared.CombatClips`, set the hit times in the same step, test in Play.
+
+## Still open
+- [ ] v7 combos into the game (hit frames moved by up to 0.007 s, exits are new)
+- [ ] Reggie, Kamo, Sukuna's casts and the stances are still v5 / v6 clips
+- [ ] A small double peak in arm speed on the way to the hit
+- [ ] Clips for landing, stopping and starting (see [[REFERENCE_BREAKDOWNS]] 1)
+
+## Older pipelines (history)
+- **v5 and v6:** `fight_core.py`, `combat_clips.py`, `export_clips.py`, see [[Combat Animation v5]]. Still what the game plays today.
+- **v1 to v4:** `r6_anim.py`, `combos*.py`, `r6_ik.py`, baked to `Shared.BlenderClips`. The angle conversion is the same: Roblox (x, y, z) is Blender (x, -z, y), `CFrame.Angles` is Euler `ZYX`.
 - Reference: [[REF - JJS R6 M1 Animation Tutorial]].
