@@ -1,4 +1,4 @@
-<roblox version="4"><Item class="Folder" referent="F"><Properties><string name="Name">ReggieAnims</string></Properties><Item class="ModuleScript" referent="M"><Properties><string name="Name">BlenderReggie</string><ProtectedString name="Source">-- BlenderReggie (GENERATED from Blender: Assets/Animation/reggie_anims.py on the R6 rig, Rule 14). Do not hand-edit.
+-- BlenderReggie (GENERATED from Blender: Assets/Animation/reggie_anims.py on the R6 rig, Rule 14). Do not hand-edit.
 -- row = frame (60 fps), root x,y,z,px,py,pz | neck | rarm | larm | rleg | lleg. ReggieM1 is one action, cut into 4 throws below.
 local RAW = {
 	ReggieM1 = { events = { { t = 0.2, name = "hit1" }, { t = 0.66, name = "hit2" }, { t = 1.13, name = "hit3" }, { t = 1.76, name = "hit4" } }, frames = {
@@ -77,7 +77,7 @@ for name, raw in RAW do
 		for i = 1, 4 do
 			local a, b, list = CUTS[i], CUTS[i + 1], {}
 			for _, k in keys do
-				if k.t &gt;= a - 1e-3 and k.t &lt;= b + 1e-3 then
+				if k.t >= a - 1e-3 and k.t <= b + 1e-3 then
 					table.insert(list, { t = math.max(k.t - a, 0), ease = "linear", pose = k.pose })
 				end
 			end
@@ -90,4 +90,3 @@ for name, raw in RAW do
 	end
 end
 return Clips
-</ProtectedString></Properties></Item></Item></roblox>
