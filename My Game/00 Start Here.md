@@ -14,6 +14,8 @@ updated: 2026-12-22
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] Spiral in the lobby sky removed (2026-12-22, Bug #54)
+- [x] **VFX standard set** (2026-12-22, Rule 18): [[VFX Standard (Fuga style)]]. Fuga is the minimum bar and the art style for all effects. Older effects (M1 hits, Yuki, Kamo, Reggie, Mai, Dismantle, Cleave) are below it; redo them only when the user asks.
 - [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files are still with the user's friend (`Ac3sz`), not in this vault.
 - [x] **Combat animation v6** (place version 346): Yuki's hand-plant back kick is the finisher again, new low stance, looser Sukuna punches, smooth stance to walk. See [[Combat Animation v5]]. Waiting for the user's review.
 - [x] **Combat animation v5** (v319, user's "Master prompt: animation overhaul"): new M1s for Yuki, Kamo, Reggie and Sukuna, all of Kamo's moves, Sukuna's idle / Dismantle / Cleave, combat stances, planted feet. Garuda moves better (same model). See [[Combat Animation v5]]. Waiting for the user's review; needs a 2-player test and a phone test. The prompt was cut off at "4.2 Sukuna": ask for the rest.
@@ -135,6 +137,7 @@ updated: 2026-12-22
    - Spins (back kicks etc.) turn the **whole body**, legs included.
 16. **Write to the vault without being asked** (user, 2026-12-09: "do i have to say to write it for you to write it?"). Rule 3 notes are part of every task, not an extra step. **Every video file the user sends goes into `References/Media/`**, with a note.
 17. **PUNCHES ARE RUBBER BANDS, NOT SWINGS** (user, 2026-12-09, "a very important lesson"): start down, tilt, pull back with the body following, load to the limit, then release like a cannon with the body following. The other hand is the momentum: forward on the load, yanked back on the release. Full lesson: [[TRAIN - Animation Lessons (read before animating)]] (lesson 0).
+18. **EVERY EFFECT AT LEAST AS GOOD AS FUGA, IN THE SAME ART STYLE** (user, 2026-12-22): "i always want that to be the minimum bar of vfx quality", "always use that weird art style of the vfx i like it a lot unless said otherwise". Drawn cel-shaded meshes played like a flipbook, flat colours, cream highlight, dark rim, impact frames. **Read [[VFX Standard (Fuga style)]] before making or changing any effect** and go through its checklist.
 10. **Never write a loop that can run forever in execute_luau** (Studio freezes and must be force-closed). Check every loop count first, cap it (e.g. `math.min(n, 50)`), and add `task.wait()` in big loops.
 
 **Shikigami:** [[Garuda]], Yuki's circling bone serpent (Blender model and loop, `Shared.GarudaFollower`).

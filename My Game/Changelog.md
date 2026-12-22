@@ -6,6 +6,14 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 — Spiral in the sky removed
+- `Workspace.YukiMassDisk` (386 studs wide, leftover from Yuki's gravity field, unused by any script) moved to `ServerStorage.Backups`. Checked from above and from the lobby floor: sky is clean. See [[Bugs]] #54. Needs a Publish.
+
+### 2026-12-22 — VFX standard: Fuga is the minimum bar (Rule 18)
+- New note [[VFX Standard (Fuga style)]]: how the look is made, all drawing sets, timing of a hit, performance, how to do it for other characters, and a checklist.
+- Found: the fire drawings can't be recoloured in code (colours are painted in), only the white ones can. Each character needs his own set.
+- Measured on this PC: the explosion adds about 121,000 triangles and no frame time. Not measured on a phone. Nothing in the game was changed.
+
 ### 2026-12-22 — Flame Arrow written down
 - New note [[Flame Arrow]]: what it does, how it looks beat by beat, where every part lives. Taken from the live game. Nothing in the game was changed.
 - `flame_core.py`, `choreo.py`, the `.blend` and `Assets/VFX/Flame` were never pushed to the shared repo. Listed in the note.

@@ -12,6 +12,8 @@ Sukuna's move 3. Written down from the live game (scripts + test casts, place ve
 ![[flame_arrow_draw.jpg]]
 ![[flame_arrow_pillar.jpg]]
 
+> [!tip] This move is the quality bar for every effect: [[VFX Standard (Fuga style)]]
+
 ## What it does
 | | |
 |---|---|

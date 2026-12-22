@@ -17,6 +17,7 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 54 | Big pale spiral hanging in the sky over the lobby | `YukiMassDisk`, a leftover upload from the gravity field, sat loose in Workspace. No script used it. Moved to `ServerStorage.Backups` | 2026-12-22 |
 | 53 | Feet went up to 0.95 studs through the floor when stunned in the middle of a kick | Floor guard in RigAnimator lifts the hips by that much | 2026-12-21 |
 | 52 | The combat stance popped out in two frames when starting to walk | RigAnimator `stLeg` / `stTop`: legs change over first, chest and arms follow | 2026-12-21 |
 | 51 | Garuda circled Sukuna when the boss player's class was Yuki | GarudaController checks Role / DevKit, same rule as Kamo's bow | 2026-12-21 |

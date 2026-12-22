@@ -25,3 +25,6 @@ Files live in `References/Media/`.
 - [[REF - Sukuna Arrives title card]] — phase 1 arrival title card (8:31 P.M. / RYOMEN SUKUNA ARRIVES), 2026-12-12
 - [[REF - Red Hour rooftop]] — scrapped rooftop cinematic + videoplayback (6) inspiration, 2026-12-12
 - [[REF - Yuki Gravity Field]] — user screenshots: slab ring + dark streaks + flares for Yuki's gravity field (v249)
+
+## VFX
+- [[VFX Standard (Fuga style)]]: the user's minimum bar and art style for every effect (Rule 18, 2026-12-22)
