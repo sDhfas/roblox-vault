@@ -14,7 +14,10 @@ from mathutils import Matrix, Vector, Quaternion
 FPS = 60
 def R(x, y, z): return Matrix.Rotation(math.radians(x), 3, 'X') @ Matrix.Rotation(math.radians(y), 3, 'Y') @ Matrix.Rotation(math.radians(z), 3, 'Z')
 def eul(M): e = M.to_euler('ZYX'); return (math.degrees(e.x), math.degrees(e.y), math.degrees(e.z))
-CH = ("root", "p", "rf", "lf", "ry", "ly", "ra", "la", "head")
+CH = ("root", "p", "rf", "lf", "ry", "ly", "ra", "la", "head", "nk", "nw", "rt", "lt", "au", "cr")
+REST = dict(nk=(0, 0, 0), nw=0, rt=0, lt=0, au=0, cr=0)      # neck angles relative to the chest + their weight | twist of the arms about their own axis
+# au = 1: p[1] is ignored, the hips ride as high as the legs reach (minus cr = crouch). Low comes from a WIDE stance, not from legs that
+# disappear into the body: those stick out through the clothes (Sukuna's coat).
 DOWN = Vector((0, -1, 0)); FIST = 1.42; OUT_MAX = .14
 def wv(a): return Vector((a[1], a[2], -a[0])).normalized()
 def shoulder(side, root, p): return Vector(p) + R(*root) @ Vector((side, .5, 0))
@@ -30,14 +33,41 @@ def hand_at(side, root, p, tgt):
         off = Rr @ (swing(d, Rr) @ Vector((side * .5, 0, 0))); v = T - S - off; d = v.normalized(); s = v.length - FIST
     return (-d.z, d.x, d.y, round(s, 3))
 
+def foot_at(side, root, p, d, n=2.1, fy=0):
+    """rf / lf channel for a leg in the air: sole n studs from the hip in the direction d = (fwd, right, up); fy = that foot's yaw"""
+    Rr = R(*root); v = wv(d); h = Vector(p) + Rr @ Vector((side, -1, 0)) + DOWN.rotation_difference(v).to_matrix() @ R(0, fy, 0) @ Vector((-side * .5, 0, 0))
+    q = h + v * n; return (round(q.x, 3), round(q.y + 3, 3), round(q.z, 3))
+# LIFE (v6, user: "too blocky, add some life"): flow = {"ra": (w, z), "la": (w, z), "head": (w, z), "p": (w, z)}
+#   those parts are not glued to their keys: they are damped springs chasing them (w = stiffness rad/s, z = damping), so they
+#   drag behind the body, swing past and settle. tight = {"ra": [(t0, t1), ...]}: there the limb is on its key exactly (a strike).
+#   The hips turn first, the lean comes a hair later, the side tilt last.
+TIGHT = (200.0, 1.0); LEAD = (.006, -.012, .030)      # delay of pitch, yaw (early), roll
 class Clip:
-    def __init__(self, name, base, loop=False, lag=(.0, .03), free=()):
+    def __init__(self, name, base, loop=False, lag=(.0, .03), free=(), flow=None, tight=None):
+        self.flow, self.tight = flow, tight or {}
         self.name, self.loop, self.lag, self.free = name, loop, lag, dict(free)   # lag = arms, head; free = arms that drag: {"la": .03}
-        self.keys = [(0.0, dict(base), "auto" if loop else "stop")]; self.events = []
+        self.keys = [(0.0, {**REST, **base}, "auto" if loop else "stop")]; self.events = []
     def k(self, t, mode="auto", ev=None, **ch):
         q = dict(self.keys[-1][1]); q.update(ch); self.keys.append((t, q, mode))
         if ev: self.events.append((t, ev))
         return self
+    def _sim(self, n):
+        """spring states per frame for the loose channels"""
+        SUB = 10; dt = 1 / (FPS * SUB); T = self.keys[-1][0]; out = {c: [] for c in self.flow}
+        for c, (w0, z0) in self.flow.items():
+            x = list(self.at(c, 0)); v = [0.0] * len(x)
+            for f in range((n * 4 if self.loop else n) + 1):
+                if f:
+                    for i in range(SUB):
+                        t = (f - 1) / FPS + (i + 1) * dt; g = 0
+                        for a, b in self.tight.get(c, ()):
+                            u = min(1, max(0, (t - (a - .035)) / .035)) * min(1, max(0, 1 - (t - b) / .05)); g = max(g, u * u * (3 - 2 * u))
+                        w = w0 + (TIGHT[0] - w0) * g; z = z0 + (TIGHT[1] - z0) * g
+                        e = 0 if self.loop else max(0, 1 - (T - t) / .28); w *= 1 + 2.2 * e; z = z + (1 - z) * e          # really ends in the last pose
+                        tg = self.at(c, t + g * 2 / TIGHT[0])      # (looks ahead by exactly the lag of the stiff spring: on the key at the hit)
+                        for j in range(len(x)): v[j] += (w * w * (tg[j] - x[j]) - 2 * z * w * v[j]) * dt; x[j] += v[j] * dt
+                if not self.loop or f >= n * 3: out[c].append(tuple(x))
+        return out
     def track(self):
         ts = [k[0] for k in self.keys]; md = [k[2] for k in self.keys]; n = len(ts); tr = {}
         for c in CH:
@@ -65,12 +95,45 @@ class Clip:
         while ts[i + 1] < t: i += 1
         h = ts[i + 1] - ts[i]; u = (t - ts[i]) / h; u2, u3 = u * u, u ** 3
         return tuple((2*u3-3*u2+1)*a + (u3-2*u2+u)*h*ma + (3*u2-2*u3)*b + (u3-u2)*h*mb for a, ma, b, mb in zip(vs[i], to[i], vs[i+1], ti[i+1]))
+    def lead(self, t):
+        """the turn of the hips a hair early, the side tilt a hair late (only clips with flow)"""
+        if not self.flow: return self.at("root", t)
+        T = self.keys[-1][0]; return tuple(self.at("root", (t - LEAD[i]) % T if self.loop else max(0, min(T, t - LEAD[i])))[i] for i in range(3))
+    def leg(self, side, ft, fy, P, Rr, dd=None, low=0, n=80):
+        """a straight leg from the hip to its spot on the floor: orientation, axis, slide"""
+        piv = P + Rr @ Vector((side, -1, 0)); tgt = Vector((ft[0], -3 + max(ft[1], 0), ft[2])); Y = R(0, fy, 0)
+        M = Y; dd = DOWN.copy() if dd is None else dd; lw = min(1, max(0, 1.5 - ft[1]))        # (a leg in the air does not care about its lowest corner)
+        for _ in range(n):                                              # leg axis runs hip -> sole (the leg hangs .5 inside of the hip joint)
+            off = M @ Vector((-side * .5, 0, 0)); d = tgt - Vector((0, min(low * lw, ft[1] + low), 0)) - piv - off; dd = (dd * .6 + d.normalized() * .4).normalized(); M = DOWN.rotation_difference(dd).to_matrix() @ Y
+            low += .4 * (min((M @ Vector((x, 0, z))).y for x in (-.5, .5) for z in (-.5, .5)) - low)   # tilted sole: its lowest corner touches the floor
+        return M, d, d.length - 2, dd, low
+    def ride(self, sim, n):
+        """hip height per frame for au = 1: the highest the planted legs allow (a lifted foot lets go gradually)"""
+        out = []; st = {1: (None, 0), -1: (None, 0)}; y = self.at("p", 0)[1]
+        for f in range(n + 1):
+            t = f / FPS; g = lambda c: sim[c][f] if c in sim else self.at(c, t); p = g("p")
+            root = self.lead(t); Rr = R(*root)
+            for it in range(40 if f == 0 else 10):
+                e = 9
+                for side, c, cy in ((1, "rf", "ry"), (-1, "lf", "ly")):
+                    ft = g(c); M, d, s, dd, low = self.leg(side, ft, g(cy)[0], Vector((p[0], y, p[2])), Rr, st[side][0], st[side][1], 8); st[side] = (dd, low)
+                    e = min(e, (.04 + 4 * max(0, ft[1]) - s) / max(.4, -dd.y))
+                y += .7 * max(-.4, min(.4, e))
+            out.append(y)
+        k = [1, 3, 5, 6, 5, 3, 1]; w = len(k) // 2
+        return [sum(k[j + w] * (out[(f + j) % n] if self.loop else out[min(n, max(0, f + j))]) for j in range(-w, w + 1)) / sum(k) for f in range(n + 1)]
     def bake(self):
         self.track(); n = int(round(self.keys[-1][0] * FPS)); rows = []; prev = {}; self.over = (-9, 0, '')
+        sim = self._sim(n) if self.flow else {}; hips = self.ride(sim, n) if any(k[1]["au"] for k in self.keys) else None
         for f in range(n + 1):
-            t = f / FPS; g = lambda c, l=0: self.at(c, t - l if (self.loop or t - l > 0) else 0)
-            root, p = g("root"), g("p"); Rr = R(*root); RT = Rr.transposed(); P = Vector(p); row = [*root, *p]
-            hd = g("head", self.lag[1]); row += eul(RT @ R(hd[0], hd[1], 0))
+            t = f / FPS; g = lambda c, l=0: sim[c][f] if c in sim else self.at(c, t - l if (self.loop or t - l > 0) else 0)
+            root = self.lead(t)
+            p = g("p"); Rr = R(*root); RT = Rr.transposed()
+            if hips: au = min(1, max(0, g("au")[0])); p = (p[0], p[1] + (hips[f] - g("cr")[0] - p[1]) * au, p[2])
+            P = Vector(p); row = [*root, *p]
+            hd = g("head", self.lag[1]); HM = RT @ R(hd[0], hd[1], hd[2] if len(hd) > 2 else 0); nw = min(1, max(0, g("nw")[0]))
+            if nw > 0: HM = HM.to_quaternion().slerp(R(*g("nk")).to_quaternion(), nw).to_matrix()
+            row += eul(HM)
             ap = []
             for side, c in ((1, "ra"), (-1, "la")):
                 a = g(c, self.lag[0] + self.free.get(c, 0)); d = (RT @ wv(a)).normalized(); q0 = DOWN.rotation_difference(d)
@@ -78,15 +141,11 @@ class Clip:
                     pq = prev[c]; q = (pq @ DOWN).rotation_difference(d) @ pq; ax, an = (q0 @ q.inverted()).to_axis_angle(); an = (an + math.pi) % (2 * math.pi) - math.pi
                     left = (n - f) / FPS; k = 1 - math.exp(-5 / FPS); k = max(k, 1 / max(1, left * FPS + 1)) if left < .3 and not self.loop else k
                     q0 = Quaternion(ax, an * k) @ q
-                prev[c] = q0.copy(); row += eul(q0.to_matrix()); ap.append(d * a[3])
+                prev[c] = q0.copy(); tw = g("rt" if side > 0 else "lt")[0]
+                row += eul((q0 @ Quaternion((0, 1, 0), math.radians(tw))).to_matrix()); ap.append(d * a[3])
             lp = []
             for side, c, cy in ((1, "rf", "ry"), (-1, "lf", "ly")):
-                ft, fy = g(c), g(cy)[0]; piv = P + Rr @ Vector((side, -1, 0)); tgt = Vector((ft[0], -3 + max(ft[1], 0), ft[2])); Y = R(0, fy, 0)
-                M = Y; low = 0; dd = DOWN.copy()
-                for _ in range(80):                                              # leg axis runs hip -> sole (the leg hangs .5 inside of the hip joint)
-                    off = M @ Vector((-side * .5, 0, 0)); d = tgt - Vector((0, low, 0)) - piv - off; dd = (dd * .6 + d.normalized() * .4).normalized(); M = DOWN.rotation_difference(dd).to_matrix() @ Y
-                    low += .4 * (min((M @ Vector((x, 0, z))).y for x in (-.5, .5) for z in (-.5, .5)) - low)   # tilted sole: its lowest corner touches the floor
-                s = d.length - 2; self.over = max(self.over, (round(s, 2), round(t, 2), c))         # + = has to reach further, - = bends (slides up into the body)
+                M, d, s, _, _ = self.leg(side, g(c), g(cy)[0], P, Rr); self.over = max(self.over, (round(s, 2), round(t, 2), c))         # + = has to reach further, - = bends (slides up into the body)
                 s = min(s, OUT_MAX); row += eul(M); lp.append(RT @ (d.normalized() * s))
             row += [*ap[0], *ap[1], *lp[0], *lp[1]]; rows.append(row)
         return rows

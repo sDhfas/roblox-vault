@@ -1,13 +1,21 @@
 ---
 tags: [system, animation, combat]
 status: waiting for review
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # Combat Animation v5
 Back to [[Systems Index]] · [[Blender Animation Pipeline]] · [[TRAIN - Animation Lessons (read before animating)]] · since v319
 
 ![[combat_v5_m1.jpg]]
 ![[combat_v5_moves.jpg]]
+
+> [!important] v6 (2026-12-21, place version 346) replaced Yuki's and Sukuna's combos
+> - **Yuki** (`yuki_m1.py`): straight .20, straight .20, hook .23, **hand-plant back kick** .23. Never give her a raised guard: an R6 arm has no elbow, so it looks like a plank.
+> - **Sukuna** (`sukuna_m1.py`): straight .24, overhand .23, rising hook .27, front kick .40.
+> - **Life:** `flow` = arms, head and body are springs chasing their keys (they drag and swing past); `tight` = exactly on the key at the hit.
+> - **`au` = 1:** the hips ride on the legs. Get low with a wide stance, not by sliding the legs up into the body: they stick out through clothes. `poke.py` measures it, `film.py` draws film strips.
+> - `clip.stepLead`: how long before the hit the shove comes (back kick 0.2 s, so her hands don't slide).
+> - Blender file: `Combat_v6.blend`. The table below is v5 for those two.
 
 ## What uses it
 | Who | M1 (hit times) | Other clips | Stance |

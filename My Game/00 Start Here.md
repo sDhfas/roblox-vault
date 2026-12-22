@@ -1,7 +1,7 @@
 ---
 tags: [home]
 game: "Cursed Throne: Jujutsu Showdown"
-updated: 2026-12-21
+updated: 2026-12-22
 ---
 # 00 Start Here — Cursed Throne: Jujutsu Showdown
 
@@ -14,6 +14,8 @@ updated: 2026-12-21
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files are still with the user's friend (`Ac3sz`), not in this vault.
+- [x] **Combat animation v6** (place version 346): Yuki's hand-plant back kick is the finisher again, new low stance, looser Sukuna punches, smooth stance to walk. See [[Combat Animation v5]]. Waiting for the user's review.
 - [x] **Combat animation v5** (v319, user's "Master prompt: animation overhaul"): new M1s for Yuki, Kamo, Reggie and Sukuna, all of Kamo's moves, Sukuna's idle / Dismantle / Cleave, combat stances, planted feet. Garuda moves better (same model). See [[Combat Animation v5]]. Waiting for the user's review; needs a 2-player test and a phone test. The prompt was cut off at "4.2 Sukuna": ask for the rest.
 - [x] **Noritoshi Kamo rework + real sounds + balance** (v308, "Project 2" phases 5-7): new Blender bow, four bow M1s, Piercing Blood / Blood Edge / Crimson Snare / Flowing Red Scale, all damage on the server. All generated combat SFX replaced with Creator Store audio + the user's own picks. Sukuna's Cleave waits for the grab sound. See [[Noritoshi Kamo]] and [[SFX Library]]. Waiting for the user's review; needs a 2-player test, a phone test and a listen.
 - [x] **Reggie Star replaces Aoi Todo** (v301): thrown-knife M1s, Rental Agreement, Collateral, Pinch Hitter, Final Invoice, all damage on the server. See [[Reggie Star]]. Waiting for the user's review; needs a 2-player test and a phone test.

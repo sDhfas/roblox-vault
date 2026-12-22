@@ -1,7 +1,6 @@
 # export_clips.py -- keys every clip on the Blender R6 rig (one long take, a marker per clip) and writes Shared.CombatClips.
 import sys, os; from combat_clips import *
 EXITS = {"YukiM1": (.33, .35, .36), "KamoM1": (.32, .32, .34), "SukunaM1": (.40, .40, .42), "ReggieM1": (.34, .34, .35)}   # hit not followed up: back to the stance from here
-FULL = {"root": 1, "neck": 1, "rarm": 1, "larm": 1, "rleg": 1, "lleg": 1}
 COMBO = {"YukiM1": (yuki_m1.CUTS, yuki_m1.HITS), "KamoM1": (KCUTS, KHITS), "SukunaM1": (SCUTS, SHITS), "ReggieM1": (GCUTS, GHITS)}
 ANG = (0, 6, 9, 12, 15, 18); POS = (3, 21, 24, 27, 30)
 def reduce(rows, must, deg=.7, stud=.012, longest=10):
@@ -26,7 +25,7 @@ def num(v, d):
     s = "%.*f" % (d, v); s = s.rstrip("0").rstrip(".") if "." in s else s; s = "0" if s in ("-0", "") else s; return s.replace("0.", ".", 1) if s.startswith(("0.", "-0.")) else s
 def lua(clips):
     out = ["-- ReplicatedStorage/Shared/CombatClips (ModuleScript, GENERATED - do not hand-edit). Blender R6 rig, Rule 14:",
-      "-- Assets/Animation/fight_core.py + combat_clips.py + yuki_m1.py -> export_clips.py (2026-12-21).",
+      "-- Assets/Animation/fight_core.py + combat_clips.py + yuki_m1.py + sukuna_m1.py -> export_clips.py (v6, 2026-12-21).",
       "-- M1 combos are one continuous action each, cut at the hits (Rule 13). Feet are planted (legs slide in the hip), arms slide.",
       "-- row = frame (60 fps) | root r3 p3 | neck | rarm | larm | rleg | lleg (upright) | rarm p | larm p | rleg p | lleg p (torso axes, scale 1)", "local RAW = {"]
     info = {}
@@ -86,7 +85,7 @@ return Clips
 '''); return "\n".join(out), info
 def blend(clips, path):
     import bpy, r6_anim as A
-    objs = A.build("Combat v5"); sc = bpy.context.scene; sc.render.fps = 60; base = 0; q0 = {}
+    objs = A.build("Combat v6"); sc = bpy.context.scene; sc.render.fps = 60; base = 0; q0 = {}
     for n in A.ORDER: objs[n].rotation_mode = 'QUATERNION'
     data = {n: {"l": [[], [], []], "q": [[], [], [], []]} for n in A.ORDER}; fr = []
     for c, rows in clips:
@@ -119,4 +118,4 @@ if __name__ == "__main__":
     clips = []
     for fn in ALL: c = fn(); clips.append((c, c.bake()))
     s, info = lua(clips); open("CombatClips.lua", "w").write(s); print(len(s), info)
-    if "--blend" in sys.argv: print("Blender rig vs export, worst distance:", blend(clips, os.path.abspath("Combat_v5.blend")))
+    if "--blend" in sys.argv: print("Blender rig vs export, worst distance:", blend(clips, os.path.abspath("Combat_v6.blend")))

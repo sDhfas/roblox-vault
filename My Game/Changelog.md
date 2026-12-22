@@ -6,6 +6,20 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 — Flame Arrow written down
+- New note [[Flame Arrow]]: what it does, how it looks beat by beat, where every part lives. Taken from the live game. Nothing in the game was changed.
+- `flame_core.py`, `choreo.py`, the `.blend` and `Assets/VFX/Flame` were never pushed to the shared repo. Listed in the note.
+
+### 2026-12-21 (night) — Combat animation v6: Yuki's back kick is back, Sukuna loosened up, place version 346
+- **Why** (user): "i had yuki doing a back kick as her finisher", "i dont really like the pose she is doing none of them transfer well", "Sukuna punches like to blocky add some life to it".
+- **Yuki:** low loose hands instead of the raised guard. Straight, straight, hook, then the hook's turn becomes the spin: both hands on the floor, mule kick, pushes off and comes round into her stance.
+- **Sukuna:** straight from the hip, overhand, rising hook, front kick. Hips lead, arms drag and swing past, he leans and rolls. His legs stay under him, so they no longer stick out of his trousers as slabs. New stance; Dismantle and the end of Cleave fitted to it.
+- **Stance to walk and back** changes over from the feet up instead of popping in two frames (every class).
+- **Floor guard** in RigAnimator: feet can't go through the floor while one pose turns into another.
+- **Same as before:** damage (Yuki 5 x 4, Sukuna 9/9/11/18 on the dummy), hit times, cooldowns.
+- **Tested solo:** full combos, single hits, walking while punching, stun in the kick, class change in the spin, death in the kick. Console clean. **Not tested:** second player, phone, watching at full speed, a real round. **Not published.**
+- Backup: `ServerStorage.Backups.BeforeCombatV6` (5 modules).
+
 ### 2026-12-21 — Combat animation v5: stances, punches, Kamo, Sukuna, Garuda's motion, v319
 - **Why** (user): Kamo looked like he was dancing, punches were robotic, Sukuna should feel dominant. Full note: [[Combat Animation v5]].
 - **Kamo:** archer stance, feet planted, the string hand draws in a straight line. All four M1s, all four moves and the blood reload are new. The bow stays in his hand for 6 s after a fight.

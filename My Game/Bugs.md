@@ -17,6 +17,8 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 53 | Feet went up to 0.95 studs through the floor when stunned in the middle of a kick | Floor guard in RigAnimator lifts the hips by that much | 2026-12-21 |
+| 52 | The combat stance popped out in two frames when starting to walk | RigAnimator `stLeg` / `stTop`: legs change over first, chest and arms follow | 2026-12-21 |
 | 51 | Garuda circled Sukuna when the boss player's class was Yuki | GarudaController checks Role / DevKit, same rule as Kamo's bow | 2026-12-21 |
 | 50 | Garuda's ball rolled the wrong way on the way back | `YukiFX.SPIN.return` is negative | 2026-12-21 |
 | 49 | Yuki's kick hit the air: the ball hung 1.2 studs beside and 1.3 above her foot | The ball slides to where the foot lands (`MEET` in YukiFX), then joins the server's line | 2026-12-21 |
