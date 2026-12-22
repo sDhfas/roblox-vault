@@ -1,9 +1,9 @@
 ---
 tags: [home]
-game: "[GAME NAME]"
+game: "Cursed Throne: Jujutsu Showdown"
 updated: 2026-12-21
 ---
-# 00 Start Here — [GAME NAME]
+# 00 Start Here — Cursed Throne: Jujutsu Showdown
 
 > [!important] Claude: read this note first, every chat, before doing anything else.
 
@@ -14,6 +14,8 @@ updated: 2026-12-21
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Reggie Star replaces Aoi Todo** (v301): thrown-knife M1s, Rental Agreement, Collateral, Pinch Hitter, Final Invoice, all damage on the server. See [[Reggie Star]]. Waiting for the user's review; needs a 2-player test and a phone test.
+- [x] **Game title in the start menu** (v301), above Play / Credits. Mai's pistol charges are back to the original round look; Rejuvenation icon = voxel six-shooter chamber.
 - [x] **Pixel UI + smooth intro** (v294): `Shared.VoxelSkin` skins every game screen, 29 pixel icons. Waiting for the user's review; check phone, role reveal and event spin.
 - [x] **Start menu scenery** (v292): pixel shrine grounds fill the space round the shrine (`ShrineMenu.ShrineBackdrop`). Waiting for the user's review; check on a phone.
 - [x] **Yuki v9** (v290): gravity = violet spiritual pressure inside a dome, grey-violet view only inside it, whip cracks at 0.42 s, kick v5. Waiting for the user's review; needs a 2-player test.
@@ -99,7 +101,7 @@ updated: 2026-12-21
    - Create a note in `References/` from [[_Reference Template]], named `REF - <short name>`, and add it to [[References Index]].
    - **Describe** what's in it, **study** it, and **break down how it would work in Roblox**: mechanics, UI, layout, style and scripting ideas.
    - **Research** anything you don't recognise (the game it's from, how a feature is usually built) and add what you find **with sources**.
-   - Add a short **"Takeaways for [GAME NAME]"** section.
+   - Add a short **"Takeaways for Cursed Throne: Jujutsu Showdown"** section.
    - **Link** the note to any related [[Systems Index|Systems]] notes (and add a backlink in those notes).
 3. **After every session**, update:
    - this note (What's done / What's next),

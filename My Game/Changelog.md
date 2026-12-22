@@ -6,6 +6,15 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-21 — Reggie Star (was Aoi Todo), game title, pistol UI back, v301
+- **Aoi Todo -> Reggie Star** (user's "Project 2", phases 1-4 done in one go at the user's request). Full note: [[Reggie Star]]. Players who own Todo in an old save now own Reggie (`ClassService.RENAMED`).
+- **Start menu title:** CURSED THRONE / JUJUTSU SHOWDOWN in pixel letters above the list (own ScreenGui `ShrineMenuTitle`, letters are data in `ShrineMenu.GLYPHS`). The Play / Credits list moved down 54 px (`LIST`), the Play slashes follow it.
+- **Mai:** pistol charges UI is the original round chamber again (`MaiChamber` taken out of VoxelUI's SCREENS). Rejuvenation icon = 16x16 voxel six-shooter chamber.
+- **Fixed while re-checking:** Pinch Hitter turned toward the camera when the mouse was low on the screen (now only left / right counts); extra "Turn" messages could turn him faster than the limit (now a time budget); the house's warning circle could vanish early if he was stunned in his next move; the ball stopped visually at teammates.
+- **Tested on the dummy (solo):** knives 5/5/6/12, truck 18, Collateral 3 x 8, ball 26, house 55. Stun, knockback, death, class change, auto-release and bad requests all cancel and clean up. Kamo, Yuki and Sukuna M1s and Mai's sniper still work. On-screen button hold / release works with the mouse. Console clean.
+- **Not tested:** a second player's view, a real match, a real phone, roll screen by eye, leaving mid-move. **Not published.**
+- Backups: `ServerStorage.Backups.BeforeReggie` (13 scripts), `ShrineMenu_v2`.
+
 ### 2026-12-21 — Pixel UI everywhere + smooth start menu intro, v294
 - **Intro lag fixed** (Bug #43). Measured on the PC: worst intro frame 250 ms -> 21 ms. ShrineMenu now stays black with a few embers (`settle()`) until the art is built, the sound is loaded and the last 0.6 s ran smoothly (gives up after 12 s), so the intro starts about 2 s later. The shrine moves in 40 steps/s, and the menu is destroyed in small pieces (was a 90 ms freeze).
 - **Pixel UI** (user: "update the ui to be mostly voxel style", start menu stays): new `Shared.VoxelSkin` + `StarterPlayerScripts.VoxelUI`. One skin turns UICorner / UIStroke / UIGradient into square bodies, notched pixel borders (light top, dark bottom), 4 colour bands and Press Start 2P text. Screens still set colours on their own strokes and gradients; the skin copies them.

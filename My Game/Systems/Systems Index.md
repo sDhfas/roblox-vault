@@ -11,3 +11,4 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Save System and Match Progression]] | Done (Phase 1) | DataService, MatchProgressService, MatchService, ClassService, Shared.EventConfig | saves + event points |
 | [[Shibuya Sukuna Event - Phase 0 Inspection]] | Inspection | n/a | architecture report for the event |
 | [[Event Roll and Boss Spin]] | Done (Phase 2) | EventService, EventController, EventSpinUI, Shared.EventConfig | event chance + server roll + spin UI |
+| [[Reggie Star]] | Waiting for review | ReggieService, ReggieAim, ReggieController, Shared.ReggieData / ReggieFX / Projectile / TargetCircle | class that replaced Aoi Todo |

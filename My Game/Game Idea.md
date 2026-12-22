@@ -1,7 +1,7 @@
 ---
 tags: [design]
 ---
-# Game Idea — [GAME NAME]
+# Game Idea — Cursed Throne: Jujutsu Showdown
 Back to [[00 Start Here]]
 
 ## Pitch (one sentence)
