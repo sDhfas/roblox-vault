@@ -26,7 +26,7 @@ Back to [[00 Start Here]] · checks: [[ANIMATION_QUALITY_CHECKLIST]] · where it
 | Move | Load | Drive to contact | Contact visible | Back to ready | From |
 |---|---|---|---|---|---|
 | Fast M1 (Sukuna) | 7 to 9 | 6 to 7 | 7 to 13 | next hit after 14 to 16 | own clips v7 |
-| Heavy M1 (Yuki) | 6 to 7 | 5 to 7 | 6 to 9 | next hit after 15 to 16 | own clips v7 |
+| Heavy M1 (Yuki) | 6 to 7 | 5 to 7 | 5 to 9 | next hit after 15 to 16 | own clips v7 |
 | Finisher kick | 9 to 14 | 4 to 9 | 9 to 13 | about 38 | own clips v7 |
 | Start running | lean 6, first leg 4 later | - | - | full stride after about 24 | Movement System 17.3 s |
 | Stop running | brake step | - | - | 24 to settle | Movement System 16.5 s |
@@ -44,10 +44,11 @@ These are starting points. Damage times in the game stay where they are.
 - **Straight up is a bad angle for an arm** (it spins round itself). Go round the side.
 
 ## 4. Curves
-`Take` in `r6lib.py` has five kinds of key. Pick one on purpose:
+`Take` in `r6lib.py` has six kinds of key. Pick one on purpose:
 | Key | What the curve does | Use |
 |---|---|---|
 | `load` | comes to rest, leaves slowly, speeds up | last frame of a wind-up |
+| `drive` | the speed climbs steadily from the load, through this key, to the contact | the ONE key between load and hit |
 | `hit` | arrives at full speed, then drifts | contact |
 | `hold` | rests on both sides | follow-through, planted foot |
 | `go` | passes through fast | a point on the way |
@@ -55,14 +56,17 @@ These are starting points. Damage times in the game stay where they are.
 
 - Overshoot is keyed on purpose, never left to a formula.
 - `lead=(lean, turn, tilt)` shifts one axis by a frame or two: turn early, tilt late.
-- Few keys. Sukuna's whole combo is 376 keys, before it was about 6,400.
+- **The key between load and hit sits early on the path** (about a third of the way, two or three frames before contact). In the middle it makes the arm stutter: fast, slow, fast.
+- **A block that spins round its own length** looks broken although the hand is right. The arm has a twist control for it.
+- Few keys. Sukuna's whole combo is 385 keys, before it was about 6,400.
 
 ## 5. Mistakes we made, and the fix
 | Mistake | How it looked | Fix |
 |---|---|---|
 | 30 whole-body snapshots smoothed by a formula (v5, v6) | robotic, dance-like | every part has its own keys |
 | Chest turned 113 to 189 degrees per hit | spinning | 40 to 72 now |
-| Contact visible for 0 or 1 frame | punches without impact | 6 to 13 frames |
+| Contact visible for 0 or 1 frame | punches without impact | 5 to 13 frames |
+| Arm speed went 38, 21, 30, 39 degrees per frame into the hit | a tiny stutter | 15, 18, 35, 45, 45 with a `drive` key |
 | Blender got one linear key per frame | nothing to edit | real curves, the .blend is the original |
 | Only floor and sliding were checked | nobody noticed the above | 31 checks plus picture sheets |
 | Hips pushed too low in Yuki's spin | legs through the body | height follows the legs |

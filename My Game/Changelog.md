@@ -15,7 +15,7 @@ Newest first.
 ### 2026-12-22 — Animation engine v7 (Rule 19), not in the game yet
 - Three problems in the old pipeline found and fixed: whole-body snapshots, Blender only used as a dump (89,040 linear keys), no real checking. See [[Blender Animation Pipeline]].
 - New control rig on the default Roblox R6 with the regular smile. Hands and feet are points, every part has its own Bezier keys, the `.blend` is the original.
-- New M1 combos: Sukuna 31 of 31 checks (old 16 of 30), Yuki 29 of 31 (old 16 of 30, the two misses are 0.01 studs). Her hand-plant back kick stays.
+- New M1 combos: Sukuna 31 of 31 checks (old 16 of 30), Yuki 29 of 31 (old 16 of 30, the two misses are 0.02 studs at most). Her hand-plant back kick stays.
 - `CombatClips_v7.lua` matches Blender within 0.7 degrees. **Not played in Roblox yet.** The game still runs v6.
 
 ### 2026-12-22 — Spiral in the sky removed

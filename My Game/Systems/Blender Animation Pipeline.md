@@ -29,6 +29,7 @@ Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLE
 | `sukuna7.py`, `yuki7.py` | key lists the clips were first made from |
 | `look7.py` | checks plus picture sheet of a clip |
 | `inspect7.py`, `rig_view.py` | the checks and the fast pictures |
+| `tune7.py` | finds the smoothest key between load and hit, without changing the punch |
 | `render7.py` | real Blender renders of chosen frames |
 | `versus.py` | old against new as a video |
 | `export7.py` | reads the `.blend` files, writes `CombatClips_v7.lua` |
@@ -39,6 +40,7 @@ Needs `pip install bpy opencv-python-headless numpy` outside of Blender. The `.b
 ## The rig
 - Looks like the default Roblox R6 with the regular smile (user, 2026-12-22, said twice). The original six joints (`J_root`, `J_neck`, `J_rarm`, `J_larm`, `J_rleg`, `J_lleg`) are unchanged and hang on the controls.
 - Controls: `C_hips`, `C_handR`, `C_handL`, `C_footR`, `C_footL`, `C_head`.
+- Z rotation of a hand control twists that arm round its own length.
 - Hands and feet are points in the room. The arm or leg aims at its point and slides in the joint. A planted foot stays planted by itself.
 - Blender axes: x right, y towards the enemy, z up, floor = 0, 60 fps.
 
@@ -54,7 +56,6 @@ Needs `pip install bpy opencv-python-headless numpy` outside of Blender. The `.b
 ## Still open
 - [ ] v7 combos into the game (hit frames moved by up to 0.007 s, exits are new)
 - [ ] Reggie, Kamo, Sukuna's casts and the stances are still v5 / v6 clips
-- [ ] A small double peak in arm speed on the way to the hit
 - [ ] Clips for landing, stopping and starting (see [[REFERENCE_BREAKDOWNS]] 1)
 
 ## Older pipelines (history)

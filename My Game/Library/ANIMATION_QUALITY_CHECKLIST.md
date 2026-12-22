@@ -49,12 +49,12 @@ Every score needs a reason. Not looked at = "not checked", never a guess.
 | | Target | Sukuna | Yuki | Why |
 |---|---|---|---|---|
 | Pose readability | 9 | 8 | 8 | limb clear of the body in every contact silhouette; from behind, straight punches are half hidden |
-| Timing and spacing | 9 | 8 | 8 | contact at 75 to 100 % of top speed, visible 6 to 13 frames |
+| Timing and spacing | 9 | 9 | 8 | contact at 99 to 100 % (Sukuna) and 80 to 100 % (Yuki) of top speed, visible 5 to 13 frames |
 | Weight and balance | 9 | 7 | 8 | he stays upright on purpose; she sinks and steps into it |
 | Impact | 9 | 7 | 8 | poses only, hit-stop and effects not seen together |
-| Motion continuity | 9 | 8 | 8 | no jump above 48 degrees; the arms still have a small double peak on the way to the hit |
+| Motion continuity | 9 | 9 | 8 | one steady climb into every hit, no jump above 46 degrees; her get-up after the kick is still the busiest part |
 | R6 compatibility | 10 | not checked | not checked | file matches Blender within 0.7 degrees, never played in Roblox |
 | Personality | 9 | 8 | 8 | he barely loads, she throws her weight |
 | Transitions | 9 | not checked | not checked | starts 5 and 10 degrees from the game's stance; blending only happens in the game |
 
-Checks passed: Sukuna 31 of 31 (old combo 16 of 30), Yuki 29 of 31 (old 16 of 30). Yuki's two misses are 0.01 studs over the limit.
+Checks passed: Sukuna 31 of 31 (old combo 16 of 30), Yuki 29 of 31 (old 16 of 30). Yuki's two misses are at most 0.02 studs over the limit.

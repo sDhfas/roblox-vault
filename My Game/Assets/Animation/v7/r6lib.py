@@ -82,7 +82,7 @@ def build(name="R6", dummy=3.7):
     for k, n in CTRL.items():
         o = c[k] = _link(sc, n, None, hrp, show={"hips": 'CUBE', "head": 'CONE'}.get(k, 'SPHERE'), size={"hips": .75, "head": .5}.get(k, .32)); o.rotation_mode = ORDER.get(k, 'XYZ'); o.show_in_front = True
         o.lock_scale = (True,) * 3
-        if k.startswith("hand"): o.lock_rotation = (True,) * 3
+        if k.startswith("hand"): o.lock_rotation = (True, True, False)
         if k == "head": o.lock_location = (True,) * 3
     J = {}; J["root"] = _link(sc, "J_root", None, hrp); J["root"].constraints.new('COPY_TRANSFORMS').target = c["hips"]
     J["neck"] = _link(sc, "J_neck", None, J["root"], (0, 0, 1)); r = J["neck"].constraints.new('COPY_ROTATION'); r.target = c["head"]
@@ -93,6 +93,7 @@ def build(name="R6", dummy=3.7):
         sh = _link(sc, "S_" + S, None, J["root"], (1.5 * s, 0, .5)); a = J[l + "arm"] = _link(sc, "J_%sarm" % l, None, J["root"])
         q = a.constraints.new('COPY_LOCATION'); q.target = c["hand" + S]
         for md, d in (('LIMITDIST_OUTSIDE', FIST - ARM_IN), ('LIMITDIST_INSIDE', FIST + ARM_OUT)): q = a.constraints.new('LIMIT_DISTANCE'); q.target = sh; q.limit_mode = md; q.distance = d
+        q = a.constraints.new('COPY_ROTATION'); q.name = "Twist"; q.target = c["hand" + S]; q.use_x = q.use_y = False; q.target_space = q.owner_space = 'LOCAL'          # Z rotation of the hand control = twist of the arm
         q = a.constraints.new('DAMPED_TRACK'); q.target = sh; q.track_axis = 'TRACK_Z'
         _limb(sc, "M_%sarm" % l, a, (1, 1, 2), (0, 0, .92), "limb", skin)
         # leg: built from the sole up to the hip, its lowest corner on the floor
@@ -129,7 +130,8 @@ class Take:
        auto  eased, never swings past a key by itself
        load  the last frame of a wind-up: comes to rest, then leaves SLOWLY and speeds up
        hit   contact: arrives at full speed (no easing in), then keeps drifting towards the next key
-       hold  rest on both sides        go  passes through fast (vector)"""
+       hold  rest on both sides        go  passes through fast (vector)
+       drive between load and hit: the speed climbs steadily from the load, through this key, to the contact"""
     def __init__(self, name, end, loop=False):
         self.name, self.end, self.loop = name, end, loop; self.marks = {}; self.air = {}; self.act = bpy.data.actions.new(name); self.act.use_fake_user = True
         for k, n in CTRL.items():
@@ -144,10 +146,17 @@ class Take:
         c.update()
         for j, (f, v, h) in enumerate(keys):
             k = K[j]; dl, vl = (f - keys[j-1][0], v - keys[j-1][1]) if j else (1, 0); dr, vr = (keys[j+1][0] - f, keys[j+1][1] - v) if j < n - 1 else (1, 0)
+            hp = keys[j-1][2] if j else ""; hn = keys[j+1][2] if j < n - 1 else ""
+            def drive(i):          # speed at a "drive" key: twice the average so far = steady acceleration since the load; 0 where the direction turns round
+                a, b = (keys[i][1] - keys[i-1][1]) / (keys[i][0] - keys[i-1][0]), (keys[i+1][1] - keys[i][1]) / (keys[i+1][0] - keys[i][0]); return 0 if a * b <= 0 else math.copysign(min(2 * abs(a), 1.5 * abs(b)), a)
             if h == "auto": continue
+            if h == "drive":
+                w = drive(j); k.handle_left_type = k.handle_right_type = 'FREE'; k.handle_left = (f - dl / 3, v - w * dl / 3); k.handle_right = (f + dr / 3, v + w * dr / 3); continue
             k.handle_left_type = k.handle_right_type = 'FREE'
             L, Rr = {"hold": ((.42, 0), (.42, 0)), "load": ((.40, 0), (.62, .04)), "hit": ((.30, .52), (.30, .62)), "go": ((.33, .36), (.33, .36))}[h]
+            if h == "load" and hn == "drive": Rr = (.36, 0)
             k.handle_left = (f - L[0] * dl, v - L[1] * vl); k.handle_right = (f + Rr[0] * dr, v + Rr[1] * vr)
+            if h == "hit" and hp == "drive": k.handle_left = (f - dl / 3, v - (2 * vl / dl - drive(j - 1)) * dl / 3)          # keeps accelerating up to the contact
         c.update(); return c
     def track(self, ctrl, path, keys, lead=(0, 0, 0), conv=None):
         """keys = [(frame, (x, y, z)[, how])]; lead = how many frames each axis runs early (-) or late (+) between first and last key"""
@@ -203,6 +212,25 @@ class Take:
                 P = self.shoulder(S, f) + d * (FIST + v[3])
             out.append((f, P, how))
         self.track("hand" + S, "location", out)
+    def rolls(self, S, f0=0, f1=None):
+        """degrees per frame the arm spins round its own length (the block turns although the hand does not go anywhere)"""
+        sc = bpy.context.scene; o = bpy.data.objects["J_%sarm" % S.lower()]; out = []; p = None
+        for f in range(f0, (self.end if f1 is None else f1) + 1):
+            sc.frame_set(f); q = o.matrix_world.to_3x3().normalized()
+            if p is not None:
+                a, b = p @ Vector((0, 0, 1)), q @ Vector((0, 0, 1)); m = a.rotation_difference(b).to_matrix() @ p; x, y = m @ Vector((1, 0, 0)), q @ Vector((1, 0, 0)); out.append(deg(math.atan2(b.dot(x.cross(y)), x.dot(y))))
+            p = q
+        return out
+    def twist(self, S, keys):
+        """[(frame, degrees[, how])]: turn of the arm round its own length"""
+        self.put("hand" + S, "rotation_euler", 2, [(k[0], rad(k[1]), k[2] if len(k) > 2 else "auto") for k in keys])
+    def untwist(self, S, f0, f1, back):
+        """cancels the spin between f0 and f1 and lets it out slowly until `back`"""
+        r = self.rolls(S, f0, f1); acc, K = 0, [(f0, 0)]
+        for i, x in enumerate(r):
+            acc -= x
+            if (i + 1) % 2 == 0 or i == len(r) - 1: K.append((f0 + i + 1, acc))
+        self.twist(S, K + [(back, 0)]); return K
     def mark(self, **kw):
         for n, f in kw.items(): self.marks[n] = f; bpy.context.scene.timeline_markers.new(n, frame=f)
 def save(path, take, cuts, hits, exits, limbs):
@@ -210,7 +238,7 @@ def save(path, take, cuts, hits, exits, limbs):
     import os; sc = bpy.context.scene; sc["clip"], sc["cuts"], sc["hits"], sc["exits"], sc["limbs"] = take.name, list(cuts), list(hits), list(exits), ",".join(limbs)
     t = bpy.data.texts.get("READ ME") or bpy.data.texts.new("READ ME"); t.clear(); t.write("""R6 clip, 60 fps. Move the CONTROLS, not the body:
   C_hips    place, lean, turn and tilt of the body
-  C_handR / C_handL   where the fist is (the arm aims at it and slides in the shoulder)
+  C_handR / C_handL   where the fist is (the arm aims at it and slides in the shoulder), Z rotation = twist of the arm
   C_footR / C_footL   where the foot stands, Z rotation = where it points
   C_head    where he looks
 Skin: Shading tab, material R6_skin, image "R6_default" (plain) or "R6_letters" (FRONT / R / L on the sides).
@@ -225,11 +253,11 @@ def load(path):
 # ------------------------------------------------------------------ read the rig back (this is what the game gets)
 G = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))         # blender vector -> roblox vector (x, z, -y)
 def _eul(M): e = M.to_euler('ZYX'); return [deg(e.x), deg(e.y), deg(e.z)]
-def rows(end=None):
+def rows(end=None, start=0):
     """one row per frame, the format of CombatClips / fight_core.parts()"""
     sc = bpy.context.scene; end = sc.frame_end if end is None else end; out = []
     ob = {k: bpy.data.objects["J_" + k] for k in ("root", "neck", "rarm", "larm", "rleg", "lleg")}
-    for f in range(end + 1):
+    for f in range(start, end + 1):
         sc.frame_set(f); W = {k: o.matrix_world.copy() for k, o in ob.items()}; M = {k: G @ w.to_3x3().normalized() @ G.transposed() for k, w in W.items()}; Rr = M["root"]; RT = Rr.transposed()
         P = G @ W["root"].translation - Vector((0, 3, 0)); row = _eul(Rr) + list(P) + _eul(RT @ M["neck"]); ps = []
         for k, s in (("rarm", 1), ("larm", -1)):
