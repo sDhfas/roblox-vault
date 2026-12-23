@@ -1,6 +1,6 @@
 # Audit, 2026-12-23 (night)
 
-Read completely: all of `ServerScriptService` (22 services). Client: started. Measured in Studio with one player, lowest graphics, 60 FPS cap, on the user's PC.
+Read completely: all of `ServerScriptService` (22 services). Client: every loop and every render step checked, the controllers read except the menu art and the roll cutscene. Measured in Studio with one player, lowest graphics, 60 FPS cap, on the user's PC.
 Severity: CRITICAL / HIGH / MEDIUM / LOW. Status: fixed (batch) / open / needs the user.
 
 ## Server
@@ -14,6 +14,7 @@ Severity: CRITICAL / HIGH / MEDIUM / LOW. Status: fixed (batch) / open / needs t
 | A6 | LOW | Lists of credited / paid rounds grew forever | fixed, batch 1 |
 | A7 | MEDIUM | Cloning the arena (6200 objects) is a 50-80 ms hitch, and it happened before the screen went black | moved behind the black screen, batch 1 |
 | A8 | LOW | Sukuna's costume was only downloaded when the first Sukuna appeared: he got dressed on camera | fixed, batch 1 (preloaded) |
+| A10 | MEDIUM | A fallen sorcerer was still counted as alive: "N sorcerers left" and the HUD number were one too high (the death reached EncounterService before MatchService) | fixed, batch 2 (`publishCounts(fallen)`) |
 | A9 | note | Damage, cooldowns, hits, roles, rewards and saves are decided by the server only. Session-locked saves, duplicate-reward protection and movement checks were already there and are fine | ok |
 
 ## Client
