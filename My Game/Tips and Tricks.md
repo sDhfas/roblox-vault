@@ -105,7 +105,19 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 ## Robux products (2026-12-23)
 - **Making one without the website:** Studio's `open_cloud_invoke`, POST `/developer-products/v2/universes/10782017786/developer-products`, form fields name, description, isForSale, price, isManagedPricingEnabled and the file `imageFile` (512 x 512). Needs `developer-product:write` in the Assistant's MCP permissions, which only a person can switch on. It works from Godzill0102's account although the game belongs to inthecenterofsolace.
 - **Test purchase:** in Studio the BUY button opens the real Roblox window, with the line "This is a test purchase. Your account will not be charged." Screenshots don't show that window. Its texts and buttons are in `CoreGui.FoundationOverlay`, readable with `execute_luau` on the client.
+- **A gamepass** the same way: POST `/game-passes/v1/universes/10782017786/game-passes`, form fields name, description, price, isForSale and the file `imageFile`, needs `game-pass:write`. Gamepasses and products can **never be deleted**, only taken off sale. Ask the user for names and prices first.
+- **In a Studio playtest you own every gamepass of the game** (whoever may edit it). To see the shop like a normal player: `ShopDebug:Invoke("pass", userId, "License", false)` from `ServerStorage.DevTools`.
+- **Never save that somebody owns a gamepass**, and don't save what it gives. Ask Roblox live. Only things that stay (Cash) may be saved, and only if `GetPassOwnershipAsync` says Owned. A free trial says yes to the other question.
+- **Chances of anything random that costs Robux** (or money that can be bought): every outcome in percent before paying. Round numbers, or at least four decimals and a note that they are rounded. `Shared.Shop.Luck.Text` writes them the right way.
 - Every product goes through `PurchaseService.Register`. Never set `ProcessReceipt` anywhere else.
+
+## Shop, menus, emotes (2026-12-23)
+- **An avatar in a ViewportFrame falls apart:** nothing is welded there, so hair and hats stay behind when the body moves. Store the offset of every accessory once and move it along (`ShopFX.Body` / `ShopFX.Place`).
+- **Emotes without Blender:** `Shared.Emotes` computes the pose from the time, and a small solver puts the feet and hands where they belong (on the ground, on the watch). Nothing to upload, always the same length, the same picture for everybody who comes later.
+- **Signs that leave the screen's surroundings and come back** (streaming) are new copies without the pixel font. `VoxelSkin.Again` skins them again.
+- **ScrollingFrame.CanvasPosition is in real pixels**, also inside a frame with a UIScale. Multiply with the scale before jumping to a section.
+- **A shop for a phone:** the attribute `ShopTestView` on Workspace (Studio only, a Vector2 like 844, 390) lays the shop out for that screen without the emulator.
+- **Colours of moving names:** nothing darker than about 8C1020, or letters vanish on dark cards.
 
 ## Energy round a body
 - **Let every face look inwards.** Roblox doesn't draw the back of a face, so only the half behind the body is visible, from every side. It looks like the auras in the anime and never covers the character.

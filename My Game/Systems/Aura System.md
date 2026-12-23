@@ -61,6 +61,7 @@ Always -> while it is on.
 - **One free Zenin crate for every player** (user: "Every player should get 1 free tier 1 crate"), once per account, also for players who were here before. The lobby shows 1 FREE CRATE next to the AURAS button until it is opened. Switch: `Crates.Starter`.
 - Crates go into the inventory and are opened there whenever the player likes. The result is decided and saved on the server first, then the reel runs.
 - A duplicate raises the aura's level (up to 5, +4% meter gain each). An aura at level 5 leaves the crate and the others share its chance. When nothing is left to win, the crate can't be bought or opened.
+- **2x luck:** the gamepass "2x Luck: Aura Crates" ([[Shop System]]) doubles the two rarest auras of every crate, the other three share the rest in whole numbers (Special Grade: 29 / 22 / 15 / 26 / 8%). The shop shows every player his own chances.
 - All chances are shown before buying and before opening. Players in countries where Roblox forbids paid random items can't buy crates or open bought ones. Free ones they can open.
 - **Leave the four products unlisted** in Creator Hub > Monetization > Shop (they are, that is Roblox's default for new ones). Listed products are also sold outside the game, where our region check and the player's real chances are missing.
 - If an id in `Shared.Aura.Crates` is 0, the server looks for a product with exactly the crate's name.

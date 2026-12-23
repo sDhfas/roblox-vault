@@ -6,6 +6,19 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (16:16) — The shop: 12 gamepasses, 6 Cash packs, 5 release bundles, promo codes. Place version 439, not published
+- **What** (user's prompt "Complete Premium Shop, Gamepasses, Release Bundles & Code Redemption System"): the old shop screen was a picture, its buttons did nothing. It is a real shop now. Full note with all prices, ids and how to change things: [[Shop System]].
+- **Changed on his word** (15:07): the footsteps went out ("something less clutterlike"), **Calling Card** came in. Six Cash packs instead of five, five bundles instead of three (the two new ones hold spins, crates and a title), two 2x luck passes.
+- **All 23 products are on Roblox** with his prices and drawn pictures. They can't be deleted any more, only taken off sale. The Robux go to inthecenterofsolace, like the crates.
+- **New things players see:** titles and moving name colors over the head and in chat, 6 finishers when you take somebody down, 9 calling cards on the defeat screen, 8 emotes on a wheel (B), a locker to try and wear everything, class switch in the lobby (V, gamepass), auto roll at the roll station (gamepass). Everything is looks only, except 2x Cash, 2x luck, the double chance to be Sukuna and the daily Cash.
+- **Promo codes** at the very bottom of the shop. The list is one file on the server, `ServerScriptService.PromoCodes`: one line per code.
+- **The titles that were won in the Shibuya Incident** (Sukuna Slayer, King of Curses, Black Flash) could not be seen anywhere before. They can be worn now.
+- **Roll station:** every class shows its own chance, not only the rarity. Roblox wants that for everything that can be paid with Robux.
+- **Money:** normal rounds still pay no Cash, only the Shibuya Incident does (his phase 8 text). One switch changes it: `EventConfig.Rewards.PayInNormalRounds`.
+- **Also fixed:** signs in the lobby that lost the pixel font ([[Bugs]] #98).
+- **Tested:** see [[Shop System]]. Two test purchases went through Roblox's own window (500 Cash and Throne of Curses, free in Studio), everything arrived. **Not tested:** real Robux, a live server, a real phone, how the sounds sound.
+- Backup of the touched scripts: `ServerStorage.Backups.BeforeShop_20261223`.
+
 ### 2026-12-23 (14:14) — G turns the auras on again. Place version 420, not published
 - **What was wrong** (user: "when i click G now the auras dont activate as they should"): the G key was stored in the player's `PlayerGui`. Roblox empties that every time a character spawns, so the key was deleted at every round start, round end and death, often already in the lobby ([[Bugs]] #97). It was like that since the first version of the auras (390), not because of today's changes.
 - **Why nobody noticed:** the earlier tests turned auras on with a test tool, not with the key. The sign AURA READY, the round picture beside the bar and the dev menu don't need the key, they always worked.

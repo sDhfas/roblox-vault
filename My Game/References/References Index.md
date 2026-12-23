@@ -37,3 +37,4 @@ Files live in `References/Media/`.
 ## Library (2026-12-22)
 - [[REFERENCE_BREAKDOWNS]]: eight videos, the timing of each one and five techniques per video. **New videos are added there.**
 - [[PROMPT - Animation Engine (2026-12-22)]] and [[PROMPT - Reference Learning (2026-12-22)]]: the user's own texts
+- [[PROMPT - Premium Shop (2026-12-23)]]: the user's text for the [[Shop System]]

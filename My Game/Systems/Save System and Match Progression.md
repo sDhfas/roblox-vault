@@ -28,6 +28,7 @@ Progress = { MatchesCompleted, MatchesLeft, EventPoints, LastPointAt, RecentMatc
              EventsPlayed, LastEventAt, TimesSukuna }
 Stats    = { FirstJoin, LastJoin, Sessions }
 Lock     = { Session, JobId, Time }   -- only in the stored record, never in the live table
+Shop     = { Items, New, Bundles, Codes, Equip, Custom, Tribute }   -- since 2026-12-23, see Shop System. Gamepasses are never in the save
 ```
 - **New fields:** add them to `defaults()` in DataService. Old saves get them automatically (reconcile).
 - **Breaking changes:** bump `SCHEMA_VERSION` and add a step in `migrate()`.

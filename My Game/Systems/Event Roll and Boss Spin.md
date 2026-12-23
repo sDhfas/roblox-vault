@@ -6,7 +6,7 @@ status: done
 
 > [!important] v2 (2026-12-12, user)
 > The spin is now a reel of the **players** every round, landing on who becomes **Sukuna**; everyone else is a Sorcerer.
-> - **Odds:** weight = 1 + 0.5 × completed matches **in this server** without being Sukuna (cap 20). This counter is in-memory per server: not saved, and it resets when the player is picked. Last round's Sukuna sits out when others are present.
+> - **Odds:** weight = 1 + 0.5 × completed matches **in this server** without being Sukuna (cap 20). This counter is in-memory per server: not saved, and it resets when the player is picked. Last round's Sukuna sits out when others are present. Since 2026-12-23 the gamepass King's Candidate ([[Shop System]]) counts double here (`EventService.WeightBonus`).
 > - **Shibuya roll:** the Shibuya Incident chance below is rolled at the same moment and only changes the ending: "THE SHIBUYA INCIDENT HAS BEGUN".
 > - **Confirmation:** the client names the Sukuna only if `NextBossUserId` matches.
 > - **Tests:** weighted draw 100k OK; spun player becomes the Boss.
