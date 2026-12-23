@@ -1,9 +1,10 @@
-# SukunaWalk_R6.py (v2) - Sukuna's R6 animations, built and animated in Blender.
+# SukunaWalk_R6.py (v4) - Sukuna's R6 animations, built and animated in Blender.
 # Run it from Blender (Scripting tab, or the Python console). It builds a plain R6 mannequin rig and keys three actions:
 #   SukunaWalk_R6 (36-frame loop, walks forward on the grid: feet stay planted)
 #   SukunaRun_R6  (20-frame sprint loop)
 #   SukunaM1_R6   (77-frame 4-hit M1 combo, one continuous action cut at the hits)
 #   SukunaWorldCut_R6 (65-frame World Cutting Slash cast: chant gestures, cut at frame 42 = 1.40 s) [v3]
+#   SukunaFlameArrow_R6 (160-frame 60 fps Flame Arrow cast: ignition, bow draw, release at frame 126 = 2.10 s) [v4]
 # then saves SukunaWalk_R6.blend and exports SukunaWalkCycle.lua (walk + run) and SukunaM1.lua (the combo) next to
 # this script, reading the animation BACK out of Blender. The motion is defined in walk_core.py (walk + solver),
 # run_style.py (sprint) and m1_core.py (combo) in the same folder.
@@ -20,7 +21,9 @@ import run_style
 import m1_core
 import wcs_core
 import wcs_export
-for _m in (walk_core, run_style, m1_core, wcs_core, wcs_export):
+import flame_core
+import flame_export
+for _m in (walk_core, run_style, m1_core, wcs_core, wcs_export, flame_core, flame_export):
     importlib.reload(_m)
 from walk_core import *  # noqa: maths, rig geometry, build()
 
@@ -39,6 +42,8 @@ RUN_ACTION = "SukunaRun_R6"
 M1_ACTION = "SukunaM1_R6"
 WC_ACTION = "SukunaWorldCut_R6"   # v3: World Cutting Slash cast (wcs_core.py)
 WC_LUA_PATH = os.path.join(OUT_DIR, "SukunaWorldCut.lua")
+FL_ACTION = "SukunaFlameArrow_R6"   # v4: Flame Arrow cast (flame_core.py), 60 fps
+FL_LUA_PATH = os.path.join(OUT_DIR, "SukunaFlameArrow.lua")
 GAME_RUN_STRIDE = 13.0  # in-game studs per sprint stride (x character scale)
 SCENE_NAME = "SukunaWalk_R6"
 ARM_NAME = "SukunaWalk_R6_Rig"
@@ -441,6 +446,7 @@ def run_blender():
         key_action(RUN_ACTION, run_frames, True)
         key_action(M1_ACTION, m1_core.build(), False)
         key_action(WC_ACTION, wcs_core.build(), False)
+        key_action(FL_ACTION, flame_core.build(), False)
         key_action(ACTION_NAME, frames, True)          # the walk stays the rig's active action
 
         # root motion: STRIDE studs forward (-Y) per cycle, linear, repeating with offset
@@ -489,6 +495,7 @@ def run_blender():
     run_out = read_action(RUN_ACTION, run_style.RUN["CYCLE_FRAMES"])
     m1_out = read_action(M1_ACTION, m1_core.CUTS[-1] - m1_core.CUTS[0] + 1)
     wc_out = read_action(WC_ACTION, wcs_core.LENGTH + 1)
+    fl_out = read_action(FL_ACTION, flame_core.LENGTH + 1)
     arm.animation_data.action = bpy.data.actions[ACTION_NAME]
     scene.frame_set(1)
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -500,9 +507,11 @@ def run_blender():
         fh.write(m1_text)
     with open(WC_LUA_PATH, "w", encoding="utf-8") as fh:
         fh.write(wcs_export.module(wc_out, os.path.basename(BLEND_PATH), "action '%s'" % WC_ACTION))
+    with open(FL_LUA_PATH, "w", encoding="utf-8") as fh:
+        fh.write(flame_export.module(fl_out, os.path.basename(BLEND_PATH), "action '%s'" % FL_ACTION))
     bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)
-    msg = "SukunaWalk_R6 v3: walk %d + run %d frames -> %s; M1 combo %d frames -> %s; World Cutting Slash %d frames -> %s; blend: %s" % (
-        len(walk_out), len(run_out), LUA_PATH, len(m1_out), M1_LUA_PATH, len(wc_out), WC_LUA_PATH, bpy.data.filepath)
+    msg = "SukunaWalk_R6 v4: walk %d + run %d frames -> %s; M1 combo %d frames -> %s; World Cutting Slash %d frames -> %s; Flame Arrow %d frames -> %s; blend: %s" % (
+        len(walk_out), len(run_out), LUA_PATH, len(m1_out), M1_LUA_PATH, len(wc_out), WC_LUA_PATH, len(fl_out), FL_LUA_PATH, bpy.data.filepath)
     print(msg)
     readme = bpy.data.texts.get("SukunaWalk_README") or bpy.data.texts.new("SukunaWalk_README")
     readme.clear()

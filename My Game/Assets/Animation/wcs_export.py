@@ -1,69 +1,51 @@
-# wcs_export.py - turns RigAnimator joint frames (from Blender, or wcs_core.build() directly) into the Luau module
-# ReplicatedStorage.Shared.SukunaWorldCut. Used by SukunaWalk_R6.py (Blender) and for dry runs.
-import datetime
+# wcs_export.py - turns RigAnimator joint frames (from Blender, or wcs_core.build() directly) into the ModuleScript
+# ReplicatedStorage.Shared.SukunaWorldCut. Used by SukunaWalk_R6.py; without Blender: python wcs_export.py
+# Rows are 60 fps. Only the frames a straight line cannot stand in for are kept (0.14 degrees / 0.004 studs). The Lua around them
+# (wcs_module_template.lua) adds the breathing and the trembling hold live and stretches the clip to SukunaData.World.
+import os
+import numpy as np
 import walk_core as W
 import wcs_core
 
-
-def _fmt_rows(rows):
-    def num(x):
-        if abs(x) < 5e-6:
-            return "0"
-        return ("%.5f" % x).rstrip("0").rstrip(".")
-    return ",\n".join("\t{" + ",".join(num(x) for x in r) + "}" for r in rows)
+HERE = os.path.dirname(os.path.abspath(__file__))
+STUDS = [3, 4, 5, 21, 22, 23, 24, 25, 26]  # position columns, the rest are degrees
 
 
-def module(joint_frames, blend_name, source):
-    rows = W.luau_rows(joint_frames)
-    return """-- ReplicatedStorage/Shared/SukunaWorldCut (ModuleScript, GENERATED - do not hand-edit)
--- Blender: %(blend)s, action SukunaWorldCut_R6 (wcs_core.py), exported %(when)s from %(source)s.
--- Ryomen Sukuna's World Cutting Slash cast, R6, %(fps)d fps, ONE continuous action (vault rules 11-17).
--- t = 0 is the server's WorldWindup; the cut lands at frame %(cut)d = %(cutt).2f s (= SukunaData.World.Windup).
--- Chant beats (frames): %(beats)s -> "Scale of the Dragon", "Recoil", "Twin Meteors".
--- Columns: root r(3) p(3), neck r, rarm r, larm r, rleg r, lleg r, rleg p, lleg p (RigAnimator space, unscaled).
-local FPS = %(fps)d
-local CUT = %(cut)d
-local BEATS = { %(beats)s }
-local FRAMES = {
-%(body)s,
-}
-
-local V3 = Vector3.new
-local cache = {}
--- returns a baked RigAnimator clip for a character of the given scale
-return function(scale)
-	scale = scale or 1
-	if cache[scale] then
-		return cache[scale]
-	end
-	local keys = {}
-	for i, f in FRAMES do
-		keys[i] = { t = (i - 1) / FPS, ease = "linear", pose = {
-			root = { f[1], f[2], f[3], p = V3(f[4], f[5], f[6]) * scale },
-			neck = { f[7], f[8], f[9] }, rarm = { f[10], f[11], f[12] }, larm = { f[13], f[14], f[15] },
-			rleg = { f[16], f[17], f[18], p = V3(f[22], f[23], f[24]) * scale },
-			lleg = { f[19], f[20], f[21], p = V3(f[25], f[26], f[27]) * scale },
-		} }
-	end
-	local events = { { t = CUT / FPS, name = "cut" } }
-	for k, b in BEATS do
-		table.insert(events, { t = b / FPS, name = "chant" .. k })
-	end
-	local clip = {
-		baked = true, keys = keys, events = events, length = (#FRAMES - 1) / FPS, fadeIn = 0.08, fadeOut = 0.22,
-		mask = { root = 1, neck = 1, rarm = 1, larm = 1, rleg = 1, lleg = 1 },
-		cut = CUT / FPS, beats = { BEATS[1] / FPS, BEATS[2] / FPS, BEATS[3] / FPS },
-	}
-	cache[scale] = clip
-	return clip
-end
-""" % {"blend": blend_name, "when": datetime.date.today().isoformat(), "source": source, "fps": wcs_core.FPS,
-       "cut": wcs_core.CUT, "cutt": wcs_core.CUT / wcs_core.FPS, "beats": ", ".join(str(b) for b in wcs_core.BEATS),
-       "body": _fmt_rows(rows)}
+def _keep(A):
+    tol = np.full(27, 0.14)
+    tol[STUDS] = 0.004
+    keep, i = [0], 0
+    while i < len(A) - 1:
+        j = i + 1
+        while j + 1 < len(A):
+            k = j + 1
+            u = (np.arange(i, k + 1) - i) / (k - i)
+            if (np.abs(A[i] + (A[k] - A[i]) * u[:, None] - A[i:k + 1]) > tol).any():
+                break
+            j = k
+        keep.append(j)
+        i = j
+    return keep
 
 
-if __name__ == "__main__":   # dry run (no Blender): same maths, straight from wcs_core
+def _num(v, c):
+    s = ("%.4f" if c in STUDS else "%.2f") % v
+    s = s.rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def module(joint_frames, blend_name=None, source=None):
+    A = np.array(W.luau_rows(joint_frames))
+    body = "\n".join("\t{" + ",".join([str(k)] + [_num(v, c) for c, v in enumerate(A[k])]) + "}," for k in _keep(A))
+    text = open(os.path.join(HERE, "wcs_module_template.lua"), encoding="utf-8").read().replace("--ROWS--", body)
+    if blend_name:  # say so when the rows came back out of Blender
+        text = text.replace("wcs_core.py v3, 2026-12-21)", "wcs_core.py v3 through %s, %s)" % (blend_name, source), 1)
+    return text
+
+
+if __name__ == "__main__":
     import sys
-    text = module(wcs_core.build(), "SukunaWalk_R6.blend", "wcs_core.build() (dry run)")
-    open(sys.argv[1] if len(sys.argv) > 1 else "out/SukunaWorldCut.lua", "w", encoding="utf-8").write(text)
-    print(len(text), "chars")
+    text = module(wcs_core.build())
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "SukunaWorldCut.lua")
+    open(out, "w", encoding="utf-8", newline="\n").write(text)
+    print(out, len(text.encode()), "bytes")

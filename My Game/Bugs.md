@@ -11,16 +11,44 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
+| 85 | The 108 fire / ink meshes (v345) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio for the uploader, and the pictures in [[Flame Arrow]] (version 346) show them on sDhfas's PC too. Not checked: other players in a live server | Join the published game with an account that is neither of the two and cast Fuga. No fire = no permission: paste `Assets/VFX/Flame/fire_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions. Also still open: a real two-client test of both moves | MoveFX.Fire | Medium until checked live | 2026-12-21 |
 
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
-| 39 | WCS sound atlas wouldn't load: uploaded by account 1371724734, the place is owned by 3350812505, so the game had no permission | The user added the experience (universe 10782017786) in the audio's Creator Hub Permissions; Atlas set to rbxassetid://136066101241765, all 9 cues play (v257). Lesson: audio for this game must be uploaded by the owner or shared with the experience | 2026-12-13 |
-| 37 | WCS white impact frame came out garish, hue-inverted (red turned cyan) | Two ColorCorrections at Saturation −1 add up to −2 = inverted hue. The WCS grade is parked at Saturation 0 during the frames (see [[Tips and Tricks]]) | 2026-12-13 |
-| 38 | WCS chant caption overlapped the HUD class bar | Caption moved up to Y 0.66 of the screen | 2026-12-13 |
+| 39 | Yuki's cannon kick looked like dancing: torso roll flipped sides between load and contact, both arms flung wide, step forward + slide back on landing | Kick v3: one lean direction, planted support foot, guard + balance arms, leg retracts in place | 2026-12-13 |
+| 38 | Yuki's Constriction: Garuda fell apart and re-assembled round the target (each piece blended on its own from the idle loop to the coil) | GarudaFollower.Slither: the body follows the head's trail and wraps | 2026-12-13 |
+| 67 | Parts of the pillar could be missing for a frame for someone who had not seen him draw the arrow (freshly made mesh parts miss their first frame) | The explosion's drawings are made ready again when the arrow lands (`Fire.Warm(BLAST)` in `FugaFX.Gather`) | 2026-12-22 |
+| 66 | A Fuga that went off right next to the camera blanked the whole screen yellow | Pillar and burst fade to see-through when the camera is inside or close | 2026-12-22 |
+| 65 | Drawn flames looked flat, like stickers | The place's Bloom is off; a temporary glow is added while Fuga burns | 2026-12-22 |
+| 64 | Fuga's pillar was hidden behind a crown of tall flames and did not read as a cylinder | Pillar and foot redrawn from the reference: straight streaks, white core, low burst | 2026-12-22 |
+| 63 | Black / white impact frames came out in bright cyan and green | Every other ColorCorrection is switched off for those frames: at that contrast the slightest tint of another grade turns into colour (`CastKit.ink`) | 2026-12-21 |
+| 62 | Fuga's voice and explosion clipped | Voice 1.6 to 1.3 with the fire ducked further, explosion layers lowered; measured on a capture | 2026-12-21 |
+| 61 | Moving the camera over his shoulder during a cast moved the aim (the arrow passed next to the dummy) | The shifted view is turned so the spot under the cursor stays under the cursor | 2026-12-21 |
+| 60 | View slowly tipped over during a cast: Roblox's camera script reads the current camera each frame, so any rotation added after it piles up | The player's own camera is put back just before that script runs (`CastCameraUndo`) | 2026-12-21 |
+| 87 | A flame vanished mid-cast when an earlier clean-up timer fired | The mesh pool is only thrown away while nothing burns (`FireMesh.trim`) | 2026-12-21 |
+| 86 | Fuga v3 copied Jogo's fireball between the palms | Removed; formation redrawn from Sukuna's shots only | 2026-12-21 |
+| 73 | Flame Arrow could be aimed into the sky / ground (server used the 3D click point) | Horizontal-only aim: SukunaAim + flat unit vectors on the server | 2026-12-13 |
+| 74 | Flame Arrow snapped ~15° at release when the mouse moved in the last instant (server's last aim lagged) | AimLock: aim commits 0.12 s before the release and the final direction is sent once | 2026-12-13 |
+| 75 | "Heat haze" Glass ball rendered as a visible dark bubble | Removed; heat is sold by flicker, embers, scorch ring, firelight | 2026-12-13 |
+| 84 | Glass "bent air" sphere hid the World Cutting Slash blade: Roblox Glass does not draw beams, particles or highlights that are behind it | Removed the glass; the warp is done with the camera (push-in + field of view) | 2026-12-21 |
+| 83 | Replacing a code block can drop helpers defined inside it: `tube`/`tubeSet` lived in the old pillar block → "attempt to call a nil value" in fugaColumn | Restored from the backup. Before splicing, grep for every function the new code calls | 2026-12-13 |
+| 82 | Playtests now open on the ShrineMenu title screen (Play/Credits, DisplayOrder 5000). It covers the view and recordings until Play is clicked | Click `ShrineMenu.Black.Layout.Choices.Play` first | 2026-12-13 |
+| 81 | The dev Sukuna kit (DevKit attribute) can lag or reset after the title screen; hotbar clicks do nothing until it settles | Click the SUKUNA (BOSS) dev switcher, wait about 2 s, verify the cast fires | 2026-12-13 |
+| 80 | Fuga test blasts landed off-camera: the horizontal aim follows the mouse, so a parked cursor steers the arrow | For filming, jump the camera to FlameGather's `d.pos`, or fire the FX directly (FX-only test) | 2026-12-13 |
+| 79 | New Cel* textures showed as fallback fire right after upload ("Asset content representation is being generated"); FurnaceMaps drops ids that fail its one-time preload | Wait about a minute after uploading, then restart Play | 2026-12-13 |
+| 78 | Fuga subtitle never visible: `AlwaysOnTop=true` BillboardGuis don't render in this place (even a plain test frame) | Subtitle uses AlwaysOnTop=false; it floats above his head anyway. Avoid AlwaysOnTop on billboards here | 2026-12-13 |
+| 77 | Fuga subtitle invisible: CanvasGroup inside a BillboardGui doesn't draw | One NumberValue alpha drives every element's transparency | 2026-12-13 |
+| 76 | Flame Arrow recoil smoke went backward into a camera behind Sukuna (screen went dark) | Smoke goes up / out, fewer puffs | 2026-12-13 |
+| 72 | WCS sound atlas wouldn't load: uploaded by account 1371724734, the place is owned by 3350812505, so the game had no permission | The user added the experience (universe 10782017786) in the audio's Creator Hub Permissions; Atlas set to rbxassetid://136066101241765, all 9 cues play (v257). Lesson: audio for this game must be uploaded by the owner or shared with the experience | 2026-12-13 |
+| 70 | WCS white impact frame came out garish, hue-inverted (red turned cyan) | Two ColorCorrections at Saturation −1 add up to −2 = inverted hue. The WCS grade is parked at Saturation 0 during the frames (see [[Tips and Tricks]]) | 2026-12-13 |
+| 71 | WCS chant caption overlapped the HUD class bar | Caption moved up to Y 0.66 of the screen | 2026-12-13 |
 | 11 | MCP screen_capture / video_capture timed out | Both work again (2026-12-13). Recordings land in `AppData/Local/Roblox/tmp-capture-storage/mcp` (15 fps) | 2026-12-13 |
-| 36 | The 1.4x Sukuna was always in the jump pose and his walk never played: RigAnimator's ground ray was a fixed 3.7 studs, his root stands 4.2 up | Ray length 3.7 x character scale | 2026-12-13 |
-| 35 | Sukuna showed the player's Korblox leg (R6 CharacterMesh survives the costume) | RoleService strips CharacterMesh on transform and when one is added later | 2026-12-13 |
+| 69 | The 1.4x Sukuna was always in the jump pose and his walk never played: RigAnimator's ground ray was a fixed 3.7 studs, his root stands 4.2 up | Ray length 3.7 x character scale | 2026-12-13 |
+| 68 | Sukuna showed the player's Korblox leg (R6 CharacterMesh survives the costume) | RoleService strips CharacterMesh on transform and when one is added later | 2026-12-13 |
+| 37 | No movement anti-cheat: client teleport / speed / fly were accepted by the server | AntiCheatService + ACGraceUntil on every server move | 2026-12-13 |
+| 35 | Sukuna regenerated 1%/s (Roblox default Health script), undoing sorcerer damage | BossPhaseService removes it from the boss during the round | 2026-12-13 |
+| 36 | False phase 2 at round start (MaxHealth 100 -> 2000 read as 5% HP) | Phase checked from DamageService damage only | 2026-12-13 |
 | 34 | Dizzy stars around Sukuna's head (and everyone's) during the arrival: the intro freeze is a StunnedUntil stun | QuietStunUntil marks intro freezes; CombatController skips the stars / stun pose for them | 2026-12-13 |
 | 33 | Meguna V2 set didn't fit the 1.4x boss: body pieces double-scaled, head pieces snapped back to 1x (detaching resets to OriginalSize) | fitCostume sizes from stored BaseSize, updates OriginalSize, fixes the weld in place | 2026-12-12 |
 | 32 | Meguna V2 head/ears/hair stayed 1x on the 1.4x boss (loaded after the grow) | Costume pieces are scaled to the character's current scale before attaching | 2026-12-12 |

@@ -6,6 +6,173 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-13 — Yuki: kick no longer "dancing", Blender gravity needles + glyph ring, v251
+- **Cannon kicks v3** (yuki_moves.py): v2 read as dancing because the body tilted one way loading and flipped the other at contact, both arms flailed and she stepped forward then slid back. Now a grounded front thrust kick: one lean direction the whole move (back + away from the kicking leg), support foot planted, hips square (small yaw), left fist guards the chest, right arm back for balance, leg retracts into stance. Same timing (contact 0.75 / 0.40). Renders: `Assets/Animation/renders/yuki_v4/`.
+- **Gravity streaks made in Blender** (`Assets/GravityFX/gravity_fx.py`): GravityShard (dark twisted needle, falls tip-first) + GravityShardGlow (neon sheath). They now fall from ~30 studs up at 55-85 studs/s, spinning, with a thin purple trail (cleared on respawn), and land with a small glyph splash + sparks.
+- **Giant purple ring revamped in Blender:** GravityRing = thin broken glyph ring (9 tapered blades, hairline inner circle, 36 ticks). Replaces the thick neon shockwave for the slam rings, the inward pulses and the field rim (faint, slowly turning).
+- Uploaded via Open Cloud (user approved Assets/GravityFX for uploads): GravityShard 118602228544096, GravityShardGlow 139174933363735, GravityRing 121269722167037 -> `ReplicatedStorage.YukiFXKit` (MeshParts; YukiFX falls back to plain shapes if the kit is missing). GravityFlecks.fbx exported but not uploaded (unused).
+- Tested: field with needles / trails / splashes / glyph rings, kick load pose; console clean. **Not published.**
+
+### 2026-12-22 — Sukuna overhaul: Fuga + World Cutting Slash redrawn from the references, v345
+Request: "complete visual remodel" of both, anime accuracy first, supporting sounds only from the Roblox library. Notes and images: [[REF - Fuga and WCS overhaul (2 videos)]]. How the art is made: `Assets/VFX/Flame/fire_meshes/README.md`.
+- **New way of drawing effects:** every flame and ink shape is a solid cel-shaded mesh (108 drawings, `ReplicatedStorage.MoveFX.Fire`), played like a flipbook by `Shared.FireMesh`. No flat cards, no fire particles.
+- **Correction to v3:** the fireball between his palms came from a shot of **Jogo**, not Sukuna. Removed. The fire is on his **left** fist, as in the clip.
+- **Fuga** (`Shared.FugaFX`): fist catches fire → burning arm sweeps across his waist, a ribbon of fire loops round him → hands pull it into a braided rope → the right hand hooks it off his fingertips → it swells and snaps into the arrow → release → everything rushes into one point → star, white burst, ink frames → **one straight-sided pillar of vertical streaks with a white core**, a low burst at its foot, ring of ground fire out to the real damage radius → it pinches, closes to a red line → dark smoke.
+  - The pillar is 8 drawings (4 bright, 4 dark and inked) that swap 15 times a second in a fixed order (`SHOW` in `FugaFX`). Its painted side always faces the viewer; from inside there is a wall of fire all round. Right next to it, it turns see-through so it never blanks the screen.
+  - `PillarRadius` 17 to 21: looks only, the damage radius is still 26.
+- **Glow** (`CastKit.glow`): a stronger bloom only while Fuga burns. The place's own Bloom is switched off, which is why the flames looked like stickers at first.
+- **World Cutting Slash** (`Shared.WorldCutFX`, third version):
+  - Chant: a black-hearted star in his hand per line (white, red, then a burst of colours with two splinters falling into the hand), red flush, wind, red arcs. In the hush his arm glows and hair-thin cuts flicker through him.
+  - Release: inverted, white and black frames, then the horizon is cut: black line, torn white spires, the big diagonal stroke.
+  - The travelling line is a slit held open by two black crescents, exactly as wide as the hit line. It leaves a corridor of closing arches, a glowing split in the ground and slabs with hot edges.
+  - **Posts and blocks in the line are cut through:** the top half slips, light in the gap, then it closes (client only, collision untouched). Walls get a wound.
+  - Whoever is hit: white flash, black silhouette, red strokes. Read from the server's own health change, never guessed.
+- **Animation:** both clips re-authored (`flame_core.py` v3, `wcs_core.py` v3), feet solved per frame. WCS is now lunge → recoil → fold over the hip → whole-body draw. **The .blend file still holds the old actions:** re-run `SukunaWalk_R6.py` in Blender to refresh it.
+- **Captions:** small strip beside his head, one line at a time, fades; the last one is sliced by the cut.
+- **Camera** (`Shared.CastKit`): drifts over the shoulder, but whatever is under the cursor stays under the cursor, so aiming is unchanged (checked: 0.0 degrees drift through both casts). One line changed in `MoveController`: the cast aim runs after this camera.
+- **Sound:** all original recordings and ids untouched. "Fuga" now starts at 1.33 s so it lands on the release; the fire ducks further under it. Added from Pro Sound Effects: Fuga bed, sweep, rope, release, quake, wave, burn; WCS coil, stars, strain, shatter, crack, hit, rip. Swap or silence any of them in `SukunaData.*.Sound.Layers`.
+- **Not changed:** `SukunaService`, damage, radius, width, range, cooldowns, windups, remotes.
+- **Tested solo with real input:** 38 and 55 damage on the dummy; views from behind, side, front; other character casting at boss size with phase 2 width; death mid-chant; a second cast after a 30 s break. Final run: console clean, nothing left over, 60 fps on average, slowest single frame 33 ms. The calm version for players with Reduced Motion on was run once with the setting faked, without errors. **Not tested with two real clients** ([[Bugs]] #85).
+- `SukunaFX` went from 3,084 to 1,439 lines (old Fuga / WCS code removed). Backup: `ServerStorage.Backups.SukunaPreOverhaulV4`. **Not published.**
+
+### 2026-12-21 — World Cutting Slash, second pass, v312
+- **Built on the version that was in the game**, not on the Dec 13 one. Since then it had been reworked and not logged here: 4.5 s aimed windup, recorded chant and cut, red warning box, one blade that shares its sweep with the hit detection. All of that is kept.
+- **Not changed:** `SukunaService` (identical), damage 55, cooldown 50, windup 4.5 s, range, width, stun, remotes, the four recordings and their volumes.
+- **New module `Shared.WorldCutFX`** (client, called by `SukunaFX.worldWindup` / `worldCut`):
+  - Windup: red contour + two soft lights so he isn't a black shape, thin letterbox (caster only), camera push-in with the lens widening, two meteors falling into his hand on "Twin Meteors", then thin cuts opening in the air and stones lifting until the release.
+  - Release: white frame, black frame, one huge arc overhead for ~0.25 s (a picture, not a hitbox), the travelling crescent exactly as wide as the hit line, a red plane behind it, ground crack, stone, ash. Gone in 2.7 s.
+  - Reduced Motion: no flash frames, no camera moves, no shake.
+- **SukunaChant:** more than twice the size, same lettering as the Fuga caption, Japanese line above, strains and turns red before the cut. Text is now "Scale of the Dragon" (was "Dragon Scales").
+- **SukunaWorldCut:** the Twin Meteors coil plays at its Blender speed (0.3 s, was stretched to about 1 s), then a hold that winds tighter. The hold and tremble are added in the module: **the Blender file does not have them.**
+- **Sound:** 8 layers in `SukunaData.World.Sound.Layers` (activate, bed, heart, riser, boom, travel, rubble, tail). To swap one, change its Id. Balanced by measuring the capture: build about -17 dB, cut about -8 dB, no clipping.
+- **Tested solo:** exactly 55 damage, cancel mid-chant, another character casting, phase 2 width: nothing left over, console clean, lowest 41 fps while recording, peak 201 objects. **Not tested with two real clients.**
+- Image: `References/Media/WCS_v3_result.jpg`. Backup: `ServerStorage.Backups.SukunaPreWCSV3`. **Not published.**
+
+### 2026-12-13 — Fuga v3: reference-accurate formation animation + Blender column, v284
+- **References:**
+  - **Ref 1 (Sukuna's formation, anime; Jogo ignored):** hand at chest ignites → arms whip low and spread with flame ribbons → palms cup a fireball → fire stretched between stacked hands → grip → archery draw → open-hand release.
+  - **Ref 2 (Roblox recreation):** low archer stance; distant flash + sunburst → black/white impact frame → one wide column of vertical streaks (white core, yellow foot) → collapse to a capsule → thin red line + glint → smoke.
+  - Notes: [[REF - Fuga v3 references]].
+- **Animation:** `Assets/Animation/flame_core.py` re-authored (v2 choreography: gather 0-16, ignite 20, whip 22-44, cup 54, stretch 64, grip 70, nock 76 into a LOW archer stance, draw, "Fuga" 90, release 126 with the bow hand left open). The audio-linked frames are unchanged. Exported into `BlenderBossCasts.Flame` (160 frames), and the Blender v4 run refreshed `SukunaWalk_R6.blend`.
+- **Blender meshes** (`Assets/VFX/Flame/fuga_meshes.py`, run in Blender 5.3, FBX → Open Cloud → `ReplicatedStorage.MoveFX`):
+  - **FugaPillarShell:** thick-walled fluted cylinder, 22 flutes, flared foot, ragged top (asset 94255825598617).
+  - **FugaGroundSkirt:** flared collar with flame tongues (111752153577318).
+  - **FugaCapsule** (111381534224235).
+- **Texture:** FugaStreaks 114907872382715 (`streakgen.py`): orange, deep-red and white-hot vertical streaks for the inner tubes.
+- **SukunaFX:**
+  - `fugaColumn` replaces the pillar: seed line; a fast swell of 4 nested fluted shells (white → gold → orange → red) + 2 streak tubes flowing up + white core streaks + yellow/orange skirt with light rays; hold about 1.5 s; capsule collapse; red line + glint; dark smoke + red ground ring.
+  - New `sunburst` and `fugaImpactFrame` (a 2-frame black/white streak frame; skipped with reduced motion).
+  - The explosion's visual section was rebuilt. Anime rivers, arcs, glitter and cel wash were removed (they don't match ref 2).
+  - **Arrow forge:** flame ribbons on both hands during the whip, a fireball between the palms, a fire column between the stacked hands, the ball shrinking into the fingertips. The arrow coil was removed (not in ref 1). The ignition fireball is smaller.
+- **SukunaData:** `Blast.PillarRadius` 28 → 34 (looks only).
+- **Audio is untouched:** every audio-related line in SukunaFX / SukunaData / SFX / MoveController / SukunaService is identical before and after (checked against `ServerStorage.Backups.SukunaPreFugaV2.AudioFingerprint`). The ignite / nock / Fuga / release timings are unchanged.
+- **Tested with real input:**
+  - 38 damage;
+  - timing unchanged;
+  - all cues fired;
+  - peak 378 FX objects → 0 left;
+  - lowest 43 fps.
+  - Images: `References/Media/Fuga_v3_vs_reference.png`, `Fuga_v3_formation.jpg`.
+- Backup of the previous state: `ServerStorage.Backups.SukunaPreFugaV2`. **Not published.**
+
+### 2026-12-13 — Fuga PILLAR + anime arrow formation + real Fuga voice, v277
+- **Inventory search** (search_asset across your inventory, the experience's shared inventory and groups; you're in no groups):
+  - **Voice:** "Sukuna - Fuga" 113491080251833 (public audio by Axellatic, 1.18 s). Now `SukunaData.Flame.Voice.Id`. Plays once from Sukuna's head on the "Fuga" beat (tested at +1.47 s).
+  - **Formation fire SFX:** "flame arrow fire sukuna sfx jjk" 75154004008813 (public, by Axellatic, 2.95 s). New `SukunaData.Flame.FormationSfx`. Plays from ignition, fades on release or cancel.
+  - **No dedicated "arrow formation" effect asset exists** in either inventory. Reused the project's own `ReplicatedStorage.MoveFX` meshes (Helix, AuraFlame, Shockwave) and the existing Flame textures.
+- **Arrow formation** (`SukunaFX` forge, layered on the existing palm/shaft fire):
+  - energy streaks converge into his palm, then into the arrowhead (more as the draw tightens);
+  - Shockwave rings snap shut around the arrow every beat (compression);
+  - AuraFlame crowns wrap the head and trail back, spinning;
+  - a Helix coil spins along the shaft;
+  - star glints at the nock and at full draw.
+- **Explosion → one continuous pillar** (`fugaPillar`, `flameBloom` rewritten). Sequence:
+  1. Impact: a ground ring of fire races out.
+  2. Red beat: a thin red seed line shoots up 300 studs.
+  3. Sun flash at the base.
+  4. The line swells into the column. It is made of a white-hot core cylinder and 3 nested tubes (rings of flat beams with fire textures flowing up: gold / cel fire / dark red crust), plus a bundle of vertical light streaks.
+  5. Around it: chaotic bulging and flaring walls, a ragged top, constant eruptions of cel fire and shards off random points, tilted rings, AuraFlame crowns at the base and sides, white arcs flung across the sky.
+  6. Peak shake when it reaches full size.
+  7. It holds about 1.7 s, then pinches out.
+  8. Ground rivers, a golden arc fountain and glitter stay at its foot.
+- **Sizes and reach:** `Blast.PillarRadius` 28 / `PillarHeight` 300 (looks only). The pillar is visible up to `ViewRange` 900 studs; past 420 a lite version is drawn.
+- **Per user feedback:** the spiral coils around the pillar and the orbiting arcs were removed; the column was made more chaotic.
+- **Unchanged:** damage 38/13, radius 26, cooldown 15, horizontal aim, subtitle, input.
+- **Tested with real input:**
+  - dummy took exactly 38;
+  - voice and SFX each played once;
+  - peak 347 FX objects → 0 left, no leftover grades or GUIs;
+  - lowest 41 fps.
+- Backup: `ServerStorage.Backups.SukunaPreFugaPillar`.
+- **Not published.** Publish, then do a 2-client test.
+
+### 2026-12-13 — Anime Fuga explosion (Shibuya reference), v271
+- **Reference:** the Shibuya Fuga clip, studied frame by frame (visual only; no audio or frames used in the game). Notes + key frames: [[REF - Fuga Shibuya explosion]].
+- **New cel-shaded textures** (`Assets/VFX/Flame/celgen.py`, all registered in `Shared.FurnaceMaps`; images load without extra permissions):
+  - CelBlast 136991639661800: 4x4 flipbook. A burst that cools white → red, with crust rims and burnt holes.
+  - CelRiver 111651302743584: a flame river that tiles along a beam.
+  - CelShard 91173254231839: a jagged flame feather.
+  - CelWash 139684144963094: the full-screen engulf.
+  - CelCrust 136643011241890: ember crust with glowing cracks.
+  - `maps.get(key)` was added for ImageLabels and Decals.
+- **`SukunaFX.flameBloom` rebuilt.** The old fireball, smoke column, fire wall, swirl, comets and debris are gone. The new stages after the fuse:
+  - 0.00 **Engulf:** a cel fire dome bursts out. Players within FlashRange get a full-screen cel fire wash (two sliding layers).
+  - 0.16 **Crust:** the core cools to deep red and an ember crust spreads on the floor. A red ring draws inward and the screen gets a short red beat.
+  - 0.42 **Sun:** a white-hot sun pops over the core with a whiteout, a star glint and a deeper second boom + shake. The core stays lit through the formation.
+  - 0.46 **Formation:**
+    - a white vertical spike plus 7 massive layered light pillars (red/orange/gold/white bands) that swell and then pinch out;
+    - a fountain of 24 golden arcs curving out and down;
+    - 3 white arcs sweeping across the sky;
+    - branching flame rivers racing out along the ground (flat CelRiver beams, 7 mains with 2 branches each, flowing outward);
+    - jagged flame shards fanning up, glitter spray, a boiling cel core, embers.
+  - 1.5+ **Aftermath:** the rivers cool white → orange → deep red and thin out, the small flames die, the crust fades (about 5 s). There is almost no smoke, as in the anime.
+- `SukunaData.Flame.Blast.VisualRadius` 46 → **56** (visual only). Damage radius 26, 38/13 damage, hit detection, cooldown, horizontal aim, the Fuga subtitle and the voice slot are all unchanged.
+- **Tested:**
+  - **Real input:** event timing unchanged; the dummy took exactly 38.
+  - **Cleanup:** peak 470 FX instances → 0 left, no leftover grades or GUIs.
+  - **Performance:** lowest 42 fps while recording.
+  - **Visual passes:** aerial and ground-level shots, compared against the reference.
+  - Result image: `References/Media/Fuga_anime_revamp_result.png`.
+- Backup of the previous effect: `ServerStorage.Backups.SukunaFX_PreAnimeFuga`.
+- **Not published.** Publish from Studio, then do a 2-client test.
+
+### 2026-12-13 — Fuga upgrade: voice slot, animated "Fuga" subtitle, cinematic explosion, v268
+- **Sequence** (server timing unchanged): prepare (draw) → at 1.5 s chin-up "Fuga" accent + subtitle (+ voice when set) → release 2.1 s → fuse → dark beat → detonation → flash + shockwave → smoke, embers, lingering flames.
+- **Voice:** `SukunaData.Flame.Voice` slot (`Id` EMPTY on purpose, Volume 1.6, ducks crackle/charge to 0.45, Start/Length trim). Plays once, from his head, synced with the subtitle. The anime Shibuya clip / its mp3 were NOT used (copyrighted); paste a clip you have rights to (your own recording), then allow the game in that audio's Creator Hub Permissions.
+- **Subtitle** (`SukunaFX.fugaSubtitle`): small BillboardGui over his head: dark band with faded ends, red hairlines, white italic "Fuga" with black stroke, red ghost layers, red 開 kanji. Pop-in (scale .72→1, Back), band wipe, float, fades after the voice/release. Once per activation; destroyed instantly on cancel/stun.
+- **Explosion** (`flameBloom` rewritten): `Blast.VisualRadius` 46 is visual only — damage radius stays 26 (38 centre / 13 edge), cooldown 15. Dark beat + desaturation grade → double deep boom → whiteout flash → layered fireball (core/ball/lick) → shock shells + pulse rings → racing fire wall, 5 swirl arms, ground rays, light pillars, comet arcs, burning debris, embers → 3-wave smoke column + cap → 9 lingering ground fires that die out over 2.4-4 s. Camera shake + grades local to each client within `ShakeRange` 190 / `FlashRange` 140.
+- **Animation:** neck accent patched into BlenderBossCasts "Flame" frames 85-112; `Assets/Animation/flame_core.py` updated (FUGA=90). **Re-run the Blender v4 one-liner** so the .blend matches.
+- **Tested (real input):** subtitle at +1.47 s, removed ~0.9 s after launch; damage exactly 38; aim flat (dirY 0); stun mid-draw cancels cleanly; peak 535 FX instances → 0 left, no leftover grades/sounds.
+- **Not published.** Publish from Studio, then do a 2-client test.
+
+### 2026-12-13 — Flame Arrow (Fuga) revamp: real fire, two-stage Blender cast, horizontal-only aim, v264
+- **Also this session:** the Git sync left merge-conflict markers in Changelog / Bugs / 00 Start Here. Resolved by keeping BOTH sides (newest first by version); my clashing bug numbers 35-39 became #40-#44 (now #68-#72).
+- **Animation (Blender, Rule 14):** `Assets/Animation/flame_core.py` + `flame_export.py`, keyed by `SukunaWalk_R6.py` **v4** as `SukunaFlameArrow_R6`.
+  - Lives in `Shared.BlenderBossCasts` "Flame" (same name and loader, 60 fps, legs included, fadeOut 0.3).
+  - Stage 1 (cocky ignition): weight onto the back leg, chin up, palm-up hand, fire at frame 20, slow admiring hold.
+  - Stage 2 (bow draw): turns side-on, bow arm points straight down the aim (solved to 0-1° off), the flame hand nocks at frame 76 and draws back to his cheek; tension tremble.
+  - Release at frame 126 = 2.10 s: snap, recoil, the bow arm kicks up, proud follow-through.
+  - Blender v4 run done on the user's desktop (`SukunaWalk_R6.blend` now has `SukunaFlameArrow_R6`). Its read-back matches the game clip except the right leg at frames 124-128 (yaw ≈ -90°, gimbal lock: up to 4.8° leg twist in Blender's Euler round trip). The game keeps the exact authored version.
+- **Longer draw:** `SukunaData.Flame.Windup` 1.67 → 2.10 s (EmberDraw lock = windup + 0.3). Damage, radius, fuse, speed, range and cooldown unchanged.
+- **Horizontal-only aim** (new `SukunaAim` remote):
+  - `MoveController.startFlameAim`: while drawing he turns smoothly to the mouse's flattened direction. Mouse height and camera pitch never matter.
+  - A faint ember guide line on the ground (caster only).
+  - The aim commits 0.12 s before the release (`AimLock`) so the server always has the final direction (no snap).
+  - `SukunaService.runFlame` keeps only flat unit vectors and fires parallel to the ground (was the 3D click point).
+  - Session ends on launch / cancel / death / failsafe; the server restores AutoRotate and movement.
+- **Real fire VFX** (`Shared.SukunaFX` flame section rewritten; `pulse`/`ribbon` kept for World Cutting Slash):
+  - New procedural textures (`Assets/VFX/Flame/texgen.py`): 4x4 flipbooks FlameLick 133743784818242, FlameBall 114775190882069, FlameSmoke 114058534774270; FireJet 118897593719761 (scrolling beam/trail); Ember 79649463698969. Registered in `Shared.FurnaceMaps` (`maps.flip`, built-in fallback).
+  - Every fire is layered: white core / orange body / red outer tongues / dark smoke / stretched embers / flickering light. Flames lean away from motion (turning the aim drags them).
+  - Stages: sparks pulled into the palm → ignition pop → palm fire → flame flows onto the bow hand and stretches into a white-hot shaft inside an orange sheath → grows and whitens through the draw, scorch ring, tremble → release: muzzle fireball, rings, recoil smoke, camera kick.
+  - Flight: streaming fire, trail, wake fire, ember shedding → fuse implosion → detonation: flash, rolling fireball, rising column, ember arcs, pressure rings, burning ground patches that die down, smoke, crater slabs, firelight grade.
+- **Sound:** new atlas FlameArrowSFX **71374256453469** (`Assets/Audio/flame_sfx_synth.py`): ignite, crackle, nock, charge (sucked in right before the release), launch, travel, gather, boom, tail. Late joiners skip to the right point; the old EmberCues slices are the fallback. The user allowed the game in the audio's Creator Hub Permissions.
+- **Tested (solo, real input path: hotbar click / key 3 + real mouse):**
+  - Events on time: draw → launch exactly +2.10 s → fuse → bloom.
+  - Turn follows the mouse smoothly (110° turn eased in about 0.3 s). Mouse moved into the sky after the lock: no change. Arrow direction Y = 0, body tilt 0.
+  - Dummy took exactly 38. Stun mid-draw: instant clean cancel.
+  - Peak 298 short-lived FX instances, 0 left after, no leftover grades/sounds. Console clean. Backups: `ServerStorage.Backups.SukunaPreFlameRevamp`.
+  - **Not tested with several clients yet. Not published.**
+
 ### 2026-12-13 — World Cutting Slash revamp (from the reference video), v253
 - Reference breakdown: [[REF - World Cutting Slash (video)]]. **Server untouched**: `SukunaService` was not edited, so damage (55), the hit line, the 1.4 s windup, cooldown, stun, root ("SukunaWorld") and the `SukunaFx` remote messages (`WorldWindup` / `WorldCut` / `SlashHit`) are all the same. Everything new is client presentation that plays off those messages. Backup: `ServerStorage.Backups.SukunaPreWCSRevamp`.
 - **Animation (Blender, Rule 14):** `Assets/Animation/wcs_core.py` + `wcs_export.py`, keyed by `SukunaWalk_R6.py` v3 as `SukunaWorldCut_R6`. The export is `Shared.SukunaWorldCut`: 65 frames at 30 fps, with a quick crouch, three hand signs (Scale of the Dragon, Recoil coil, Twin Meteors) and the release at frame 42 (= the server cut). Feet stay planted, the arms lead and the head lags. The animation plays from the elapsed time, so late clients stay in sync.
@@ -18,7 +185,7 @@ Newest first.
   - Aftermath: red seam cooling to black, ground slabs rising then sinking, ash and embers, red wash fading out. Everything is gone within about 3 s.
   - Reduced Motion: wash only, no strobe.
 - **Sound:** `SukunaData.World.Sound` has 9 cues (activate, drone, chant1-3, cut, boom, tear, after). Each cue has an atlas slice, a fallback to the existing SFX library, a volume and an optional `Id`. Paste any rbxassetid into `Atlas` (the whole sheet) or a cue's `Id` (overrides that one cue). The synthesized atlas is `Assets/Audio/WorldCutSFX.ogg` (+ slices json + `wcs_sfx_synth.py`). **It is not uploaded yet**: the Open Cloud upload needs the Audio folder approved. Until then the cues use the fallbacks.
-- **Follow-up (same day), v257:** sound atlas rbxassetid://136066101241765 is live in `SukunaData.World.Sound.Atlas`. It needed the experience added in the audio's Creator Hub Permissions, because it was uploaded by a different account than the place owner (Bugs #39). Playtest: all 9 cues play from the atlas with the right slices, console clean. Blender run done on the user's desktop: `SukunaWalk_R6.blend` now holds walk, run, M1 and `SukunaWorldCut_R6`, and Blender's export matches the game module (max diff 0.00007 deg).
+- **Follow-up (same day), v257:** sound atlas rbxassetid://136066101241765 is live in `SukunaData.World.Sound.Atlas`. It needed the experience added in the audio's Creator Hub Permissions, because it was uploaded by a different account than the place owner (Bugs #72). Playtest: all 9 cues play from the atlas with the right slices, console clean. Blender run done on the user's desktop: `SukunaWalk_R6.blend` now holds walk, run, M1 and `SukunaWorldCut_R6`, and Blender's export matches the game module (max diff 0.00007 deg).
 - Normal slash hits skip their own grey impact frame for 0.4 s after a WCS frame, so frames don't stack.
 - **Tested solo**:
   - Real server path: the dummy took exactly 55 after the windup; cooldown and stun set.
@@ -26,11 +193,60 @@ Newest first.
   - Effect peak 73 for one line, 156 for the X; console clean.
   - **Not tested with several clients yet.**
 
+### 2026-12-13 — Yuki: gravity field like the user's refs, field buffs, heavier kicks + whip, v249
+- **Gravity field visuals** (from [[REF - Yuki Gravity Field]]): the slam bursts a ring of 22 big broken floor slabs (the floor's own colour + material, tilted up, overshoot) round the edge + 10 smaller cracks inside; 18 dark gravity streaks rain through the field; pink-purple flares pulse out of the ground; Yuki gets a rising purple aura while she stands in it; subtle dark disc + faint rim (the bright magenta rim was toned down). Slabs sink back at the end.
+- **Bigger:** radius 20 -> 26.
+- **Victims:** enemies inside (GravityUntil) get a darker, purple-tinted screen (ColorCorrection) + slight camera shake (Humanoid.CameraOffset) on their own client; it fades out and cleans itself up. Still slowed (speed 6, no jump), pulled down if airborne.
+- **Yuki in her field** (MassHasteUntil, set each tick by YukiService): M1s x0.7 time (swing anims 1.43x, gaps shorter; client CombatController + server CombatService both use YukiData.HasteOf) and move cooldowns -15% (setCd x0.85). The M1 7-damage boost stays.
+- **Kicks re-animated in Blender** (yuki_moves.py v2, per the animation lessons): weight shifts onto the support leg, torso coils away and TILTS over it while the leg is drawn back (moving hold), hips fire first, she hops off the floor into the kick leaning back + tilting the other way (counterbalance), arms fling opposite, overshoot, long hold, heavy landing. Recast mirrors it with the left leg.
+- **Whip re-animated:** rises tall + leans back with the whip cocked behind her head and the free hand sighting, lead foot steps in, hips fire, crunches down over the front leg with a side tilt, free arm yanked back, overshoot + recoil, long hold.
+- **Hitstop** on the kick release and the whip crack (0.07-0.09 s) for weight.
+- Tested: field + slabs + streaks + flares, haste flag on Yuki, victim view (dark + shake, cleans up), kick contact; console clean. **Not published.**
+
+### 2026-12-13 — Yuki revamp: cannon kick, gravity, lash, slithering constriction, all purple, v247
+- **Blender (Rule 14 fixed for Yuki):** `Assets/Animation/yuki_moves.py` on the r6_ik rig -> 5 clips baked at 60 Hz (`baked_yuki_moves.json`, key-reduced) -> **Shared.BlenderYuki**: YukiCannonKick (cock + trembling charge, fires at 0.75), YukiCannonKick2 (0.40), YukiWhipLash (cock over the shoulder, crack 0.60), YukiGravitySlam (slam 0.32, pinned until ~1.3), YukiConstriction (send / grip). AnimClips' old hand-keyed Garuda* entries now point at them. Preview renders: `Assets/Animation/renders/yuki_v2/`.
+- **Constriction:** Garuda no longer breaks apart and re-forms. New `GarudaFollower.Slither`: the head slithers to the target (S-curve), enters low and spirals up round them; every vertebra follows the head's exact trail, the coil is anchored to the target and squeezes (pulses on each tick) and turns. Release unwinds it home the same way. Measured: neighbour gap never above 1.3x idle (= the planned stretch), all 36 pieces wrapped at 0.7 s.
+- **Returning Kick -> cannon:** Form 0.35 -> 0.75 charge (she's slowed to 3, no jump), ball spins up + glows, rings collapse into it; on release a muzzle blast (rings, flash, back-blast, shake), ball 78 -> 115 studs/s, range 32. Knockback 38 / 62. Recast is a quicker left-leg cannon (0.4).
+- **Star Rage: Mass -> Star Rage: Gravity:** slam (0.32) -> 5 s gravity well, radius 20: enemies inside crawl (speed 4, no jump), airborne ones are dragged down, 8 dmg on the slam + 2 per 0.5 s. Yuki is crushed by it herself: rooted 0.32 + 1.0 s (dragged down if airborne). M1 5 -> 7 kept while the well is up. Purple dark disc + rim, collapsing rings, falling streaks.
+- **Whip -> overhead lash:** cocks back over her shoulder, then the whole body throws it down the aim line; hit is a lane (22 long, 3.6 half-width) at the crack: 22 dmg, knockback 70 (+18 up), 0.6 s stun. Ground split + crack flash at the tip. New `GarudaFollower` pose "lash" (`YukiData.LashPitch`).
+- **Purple only:** YukiFX palette (no gold anywhere in Yuki's kit), ClassData Theme -> purple, move renamed "Star Rage: Gravity".
+- Tested vs the training dummy: kick 12 + recast 16, lash 22, gravity 8 + ticks, constriction wrap; console clean. **Not published.**
+
 ### 2026-12-13 — Sukuna slash VFX rework (from 2 reference videos), v246
 - Studied both videos frame by frame: [[REF - Sukuna Slash VFX (2 videos)]]. Kept the identity (black ink + white rim), rebuilt the look in `Shared.SukunaFX` (client visuals only; server, damage, hitboxes, cooldowns untouched). Old module backed up: `ServerStorage.Backups.SukunaPreRazorPass`.
 - New pieces: `blade()` razor needle (instant full length, white -> red -> ink flicker, hold, snap-collapse into the tip), echo hairline, `slit()` lingering red cut, `flare()` 1-frame starburst, `glint()` 4-point star, `bloodSparks()`, `gash()` floor scar, `impactFrame()`.
 - **Dismantle**: straight thinning needle instead of the wide crescent; floor scar instead of the big dust clouds; burst + glint at the hand; bite burst where a wall stops it. **Hits**: one clean cut + hairline + red slit + burst + glint + embers (the random 9-stroke scribble is gone); impact frame for the victim. **Cleave**: one cut per hit, slits build a web; finisher = full X, heavy burst, two glints, impact frame nearby.
 - Tested solo on the training dummy (near, wall-stopped, ~90 studs away): peak 33 effect anchors, 0 left after, console clean. Video capture works again (see Bugs #11).
+
+### 2026-12-13 — UI overhaul: DARK JJK / CURSED ENERGY, v243
+- **Shared.UITheme** (NEW): palette (ink black glass, cursed red, violet, ember, gold, jade), Oswald headings, kanji watermarks, helpers `glass / panel / glow / button (primary, gold, jade, ghost, danger) / label / cursedText / kanji / vignette / rule`. One shared Heartbeat turns every glow (only while its ScreenGui is on). Text-carrying buttons get a solid body (a UIGradient would tint their own text).
+- **RollUI rewritten** (same API): left YOUR TECHNIQUES (kanji crest per class, rarity strip, EQUIP) + SEAL TECHNIQUE (LOCK); centre INNATE TECHNIQUE (crest + big red-violet name + rarity), reel with ember->violet marker, LUCKY SPINS bar + big SPIN seal (封 印); right ODDS (NORMAL / LUCKY tabs, % bars), cash, BUY SPINS, SKIP ANIMATION.
+- **Skill hotbar** (MoveController build): black-glass seal slots glowing class colour -> violet, red diamond key seals, faint class kanji (血 銃 拍 星, Sukuna 呪), ink cooldown with a red edge, "<CLASS> · TECHNIQUES" tag; DEV switcher as seal chips.
+- Rethemed in place (helpers swapped, logic untouched): MatchHUD timer + announcements (UIController), ShopUI, EventSpinUI (Sukuna spin cards), EncounterController (defeated / results), MusicController button, LobbyWelcome hint, Kamo reload bar + mobile M1 button (CombatController).
+- Not changed (as asked): BossHUD, MatchTransition, DevForceStart. RoleRevealUI not restyled (its old reveal path is unused while the Arrival is on). Mobile run / shift-lock buttons are image buttons (untouched).
+- Old versions: ServerStorage.Backups.UI_Before_Overhaul. Tested: lobby, roll screen + reel, hotbar (Kamo + Sukuna kit), Sukuna spin, results; console clean. Kanji use Roblox's automatic CJK fallback (no Japanese font file loads in Studio).
+
+### 2026-12-13 — Worst-case / exploit testing + server anti-cheat, v238
+- **Remotes** (only 5 take client input: DevAction, RollAction, MoveCast, M1, GunShot): 460 junk fires (nil, NaN, inf, huge strings, deep tables, instances, other characters) + 700 spam fires -> 0 server errors, 60 FPS, no state change. Sukuna moves as a non-boss: refused. Dev actions: gated server-side by Config.Dev.UserIds (AllowInStudio only inside Studio).
+- **Purchases** (in-game only; no Robux products exist yet): roll actions off the pad ignored; 60x Buy spam stops at 0 cash; 60x Spin spam = 1 spin (cooldown); unowned / junk equips rejected. Spend + grant are atomic (no yield) on the saved record, saved on leave / 60 s / shutdown, so leaving mid-roll can't lose or duplicate anything.
+- **Movement**: before, a client could teleport 250 studs, run at 150 and fly - the server accepted it. NEW **AntiCheatService** (Main, before BossPhaseService): samples every 0.2 s; teleport (>45 studs/sample), speed (>34 studs/s + 60 burst per 1 s window; after a strike 5 s probation with no burst), fly (>3 s airborne not falling), noclip (through an anchored collidable part both ways). Snap back to the last safe calm grounded spot, strikes decay 1 / 15 s, 8 strikes = kick (Studio: logged). Server moves set `ACGraceUntil` first (MatchService, SpawnService, EncounterService, RoleService walk-out end, MoveService swap, SukunaService Cleave / knockback); roll cutscene + anchored are exempt.
+- Tested: legit sprint / jumps / M1 lunges / forced round (spawn, arrival, KO, lobby return) = 0 strikes. Teleport, fly, noclip (through Lobby BoardFace) caught + snapped back; speed 150 held to ~80 studs, 4 strikes in 4 s.
+- Note: Studio keeps re-entering Play a few seconds after every stop (something else is starting playtests).
+
+### 2026-12-13 — PROJECT 1 Phase 9: cleanup, performance, full testing, v233
+- Cleanup audit (before / after a full round incl. phase 2 + moves): fixed Sukuna move cooldowns carrying into the lobby (BossPhaseService clears CdEnd_* at round end), BossTelegraphs folder left on clients (BossHUD removes it), a MaxHealth listener leak in BossHUD. Re-run: server diff 0; client only empty SFX / VFX pools + SukunaFX's neutral colour grade.
+- Performance audit: arena 5,265 parts (4,475 in buildings, no meshes), 730 collidable, 0 emitters, 97 lights (0 with shadows), streaming on. No changes needed to lights; merging buildings needs Blender (listed as manual work).
+- Veil tested sealed (sideways / top / diagonal / ground). Spin maths measured. Full report: [[Shibuya Event - Final Report]].
+
+### 2026-12-13 — PROJECT 1 Phase 7 completed + Phase 8 audit, v231 (no Blender used: Codex had it)
+Audit first: SukunaService (kit), EncounterService / RewardService / DamageService / EncounterController (Phase 8) already existed from other sessions. Missing for Phase 7 and built now:
+- **BossPhaseService** (NEW, Main after SukunaService): every Sukuna starts in phase 1 (player attr BossPhase). Phase 2 at `EventConfig.Boss.PhaseThresholds[1]` (50%), checked from real damage only (DamageService.OnDamage). Beat 1.6 s: invulnerable (PhaseInvulnerableTime), quiet-frozen, current move cancelled, `BossPhase` remote. Then cooldowns x0.7, damage x1.15 (`EventConfig.Boss.Phase2`). Boss's default regen script removed during the round (it healed 1%/s).
+- **SukunaService** (edited): reads BossCdMult / BossDmgMult; red ground warnings (`BossTelegraph` remote) on every Dismantle line; phase 2: Dismantle = 3-way fan (16 deg), World Cutting Slash = an X (+-32 deg, one hit per victim). `SukunaData.Phase2`.
+- **BossHUDController** (NEW client, in Client's order): Sukuna health bar for everyone in the round (name, KING OF CURSES + player, PHASE I/II, HP numbers, white damage trail, gold 50% marker); intro beat after the arrival (red flash, bar slams in and fills, SFX); phase 2 beat (red wash, shake, low close camera, PHASE II); draws the ground warnings.
+- Health scaling: `Boss.Health.Exponent = 0.85` (diminishing per extra sorcerer, Min 3000 / Max 20000) and `Encounter.ScaleBossHealth` "Shibuya" -> "Always" (every Sukuna fight scales).
+- Remotes pre-created: BossPhase, BossTelegraph, MatchTransition.
+- Tested (solo): bar + intro; phase 2 at 45% HP (beat, invuln, multipliers); fan warnings (3 lanes); no false phase 2 at round start (fixed: MaxHealth 100->2000 looked like 5%); no regen; boss at 0 HP -> Ending -> Lobby; 30 s timeout -> Ending -> Lobby, role / scale / costume / anchor cleared; Sukuna leaving -> no contest -> Lobby; next round normal.
+- Open questions for the user: a timeout in a normal (non-Shibuya) round is a Sorcerer win (TimeoutWinner "Sukuna" only applies to Shibuya rounds). Rewards / sorcerer win / defeat screens need a multi-client test.
 
 ### 2026-12-13 — Phase 8 (Sorcerer gameplay, rewards, end conditions) + Sukuna walk / sprint / M1s in Blender, v225-v228
 - **Phase 8** (v225): DamageService (every hit goes through it: tallies, invulnerability, defeated players can't deal damage), EncounterService (Sukuna HP scales with sorcerers + rescales when they leave, defeat card + spectate, Sukuna disconnect = replacement or no contest, never a free win, victory sequence + results screen), RewardService (cash / spins / XP / titles / limited cosmetics, participation-gated, once per match id, saved in `data.Rewards`), EncounterController (client screens). `EventConfig.Rewards` / `EventConfig.Encounter`; `TimeoutWinner` = Sukuna. Sukuna's normal-character M1s, moves, Kamo bow and Mai guns are blocked while he is Sukuna.
@@ -40,6 +256,7 @@ Newest first.
 - **Bug fixes**: RigAnimator ground ray was a fixed 3.7 studs, so the 1.4x Sukuna (root 4.2 up) was always "airborne" (jump pose, walk switched off): now 3.7 x scale. Korblox / R6 body-part meshes (CharacterMesh) are stripped from Sukuna.
 - Tested solo: Sukuna's animator output = the Blender walk and sprint exactly (0.000 deg); his class M1 is refused; Sukuna combo on the training dummy: 9 / 9 / 11, finisher stunned; Sukuna win paid 400 cash / 1 spin / 390 XP + King of Curses + both cosmetics; idle Sukuna got nothing (anti-AFK). **Not tested yet with several clients** (sorcerer damage, sorcerer win, disconnect replacement, spectate).
 - Pending: the run + M1 actions are not in `SukunaWalk_R6.blend` yet (the PC was locked during the Blender run). The game modules came from the same code (exact round trip). Re-run `SukunaWalk_R6.py` in Blender to add them.
+
 
 ### 2026-12-13 — No dizzy stars during the arrival, v208
 - The intro freeze (RoleService "Reveal" stun) used `StunnedUntil`, so CombatController drew the hit-stun dizzy stars + stun pose on everyone, Sukuna included. RoleService now also sets `QuietStunUntil`; CombatController skips the stars and the stun pose for a quiet stun (combat stays locked the same). Tested: frozen, no stars.

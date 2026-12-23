@@ -14,7 +14,28 @@ updated: 2026-12-12
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
+- [x] **Sukuna overhaul (2026-12-22, v345):** Fuga and World Cutting Slash completely redrawn from the anime clip and the Roblox reference as drawn cel-shaded meshes, both animations redone, small captions, camera, layered library sounds. Server unchanged. **Unpublished; needs a two-player test and a mesh permission check** ([[Bugs]] #85). See [[Changelog]] / [[REF - Fuga and WCS overhaul (2 videos)]].
+- [x] **World Cutting Slash, second pass (2026-12-21, v312):** new release (impact frames + giant arc), readable Sukuna and chant, no dead time before the cut, 8 sound layers, real aftermath. Server unchanged. Unpublished, needs a two-player test. See [[Changelog]].
+- [x] **Fuga v3 (2026-12-13, v284):**
+  - formation animation re-authored from the anime reference (Sukuna only);
+  - the column is built from Blender meshes (fluted shell, ground skirt, capsule) + a streak texture, matched to the Roblox reference;
+  - audio verified untouched.
+  - Unpublished. See [[Changelog]] / [[REF - Fuga v3 references]].
+- [x] **Fuga pillar (2026-12-13, v277):**
+  - the explosion is now one chaotic column of fire into the sky (300 studs, visible to 900);
+  - anime arrow formation built from MoveFX meshes;
+  - the real "Sukuna - Fuga" voice (113491080251833) and the formation fire SFX (75154004008813) from your inventory are wired in.
+  - Unpublished. See [[Changelog]].
+- [x] **Anime Fuga explosion (2026-12-13, v271):** rebuilt from the Shibuya clip. Cel-shaded stages: engulf → red crust → white sun → pillars, golden arc fountain, flame rivers, shards → red aftermath. New Cel* textures. Visual radius 56 (damage radius still 26). Unpublished. See [[Changelog]] / [[REF - Fuga Shibuya explosion]]
+- [x] **Fuga upgrade (2026-12-13, v268):** "Fuga" subtitle over Sukuna at 1.5 s, voice slot (`SukunaData.Flame.Voice.Id` — still EMPTY, needs a clip you own), cinematic explosion (visual radius 46, damage radius still 26). Unpublished. See [[Changelog]]
+- [x] **Flame Arrow revamp (2026-12-13, v264):** two-stage Blender cast (cocky ignition → bow draw → recoil release), draw 2.1 s, horizontal-only aim (SukunaAim, AimLock), real layered flipbook fire (FurnaceMaps Lick/Ball/SmokeFB/FireJet/Ember), new FlameArrowSFX atlas. Blender v4 run done. See [[Changelog]]
+- [x] **Yuki v4** (v249): gravity field like [[REF - Yuki Gravity Field]] (slab ring, streaks, flares, bigger, victims' screen darkens + shakes, Yuki hasted M1s + -15% cooldowns in it), kicks + whip re-animated with tilt / hop / crunch + hitstop.
+- [x] **Yuki revamp** (v247): Blender clips (Shared.BlenderYuki), cannon kick, Star Rage: **Gravity** well (pins enemies, roots Yuki 1 s), overhead lash, constriction that slithers + wraps, all VFX purple. Waiting for the user's review. See [[Changelog]].
 - [x] **Sukuna slash VFX rework (2026-12-13, v246):** razor needles with white/red flicker + collapse, red slits, starbursts, glints, floor scars instead of dust; from the user's 2 videos: [[REF - Sukuna Slash VFX (2 videos)]]. Not published yet.
+- [x] **UI overhaul** (v243): dark JJK / cursed-energy theme (Shared.UITheme) on the roll screen (rebuilt), skill hotbar, HUD, shop, spin, results, music, hints. Backups in ServerStorage.Backups.UI_Before_Overhaul. Server anti-cheat (v238). See [[Changelog]].
+- [~] **Phase 9** done for everything testable solo (v233). Report: [[Shibuya Event - Final Report]]. **Still needs a multi-player test** + the open limitations listed there.
+- [x] **Phase 7 complete** (v231): boss health bar + intro beat, two phases (BossPhaseService), phase-2 attack variants, ground warnings, scaled HP. Phase 8 systems (EncounterService etc.) audited: boss KO / timeout / Sukuna leaving all return to the lobby cleanly. Multi-client test + Phase 9 still to do. See [[Changelog]].
 - [x] **Phase 8 + Sukuna walk / sprint / M1s (2026-12-13, v228):** sorcerer combat tallies, defeat + spectate, end conditions, disconnect handling, rewards; Sukuna's own Blender walk, sprint and 4-hit M1 combo (`Assets/Animation/SukunaWalk_R6.py`). See [[Changelog]]. Needs a multi-client test; re-run the Blender script to put the run + M1 actions into the .blend.
 - [x] **Phase 6** spawn placement + round transition (SpawnService, MatchTransition), v207. Sukuna enters through the veil from BossSpawn. **Phase 7 (boss fight) awaits approval.** Placeholder creatures in `Assets/Placeholders/` (static, not imported). See [[Changelog]].
 - [x] Dev **FORCE START** button (top right, dev users / Studio only), v202. See [[Changelog]].
@@ -52,7 +73,7 @@ updated: 2026-12-12
 - [x] **Shibuya event Phase 2 (2026-12-12, v151):** fair event-chance formula, server-side roll before each round, boss spin UI (EventService, EventController, EventSpinUI): [[Event Roll and Boss Spin]]
 - [x] **Sukuna spin v2 (2026-12-12, v153):** every round a reel of the players picks who is Sukuna (weighted by matches played in that server without being Sukuna); the Shibuya roll rides on it
 - [x] **Phase 3 — Sukuna assets + role reveal (2026-12-12, v157):** user-provided Roblox assets (head, shirt, pants, floating Mahoraga wheel) applied to the Sukuna player on round start. RoleRevealUI: darken/vignette/flash/shake for Sukuna, blue card for Sorcerers, red world FX on boss. Wheel uses spring-follow with bob and spin. Rule 14 deviation: SukunaReveal clip is keyframed, not Blender-baked.
-- [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #39)
+- [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
 00. **Shibuya Sukuna event:** Phases 1-3 done. **Waiting on the user** for:
@@ -61,7 +82,7 @@ updated: 2026-12-12
     - **Build Shibuya 2x bigger** (user, 2026-12-12): `EventConfig.Arena.SizeScale = 2`.
     - The Kamo rework (poison/guided arrows, Red Scale, Crimson Binding) is paused; the KamoArrow model is already in Weapons.
 0. **M1 animation (2026-12-09):** before touching any animation, read [[TRAIN - Animation Lessons (read before animating)]]. Yuki punches are now **v8** (yuki8.py, v163). Todo and the original Yuki finisher are **v5**, made with `Assets/Animation/combos5.py` (rubber-band punches, Rule 17) + `r6_ik.py` (IK legs are done). Details and how to re-bake: [[REF - M1 v4 (Todo + Yuki rework)]]. Waiting on the user's verdict.
-0d. **Yuki v2 next:** look at the ball / whip / coil in play and tune (Studio must not be minimized for screenshots); re-do the four move clips in Blender per Rule 14; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
+0d. **Yuki v3 (v247) awaiting review:** moves re-done in Blender (`yuki_moves.py`, Rule 14 done); tune from the user's notes; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
 0a. **R6 + animation:** all character motion goes through `Shared.RigAnimator` + `Shared.AnimClips` (no uploaded animations). New clips go in AnimClips.
 0. **Training dummy is permanent until the user says remove it** (`Workspace.Lobby.TrainingDummy`, delete the model). Dev access: `Config.Dev`.
 0b. Mai's guns deal real damage (server-side). Other moves are still visual only: next is damage, Kamo blood ammo, Yuki stagger. Mai v2 is waiting for the user's review. Keep polishing VFX at close range (Blood Edge done).

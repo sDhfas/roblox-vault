@@ -26,3 +26,7 @@ Files live in `References/Media/`.
 - [[REF - Red Hour rooftop]] — scrapped rooftop cinematic + videoplayback (6) inspiration, 2026-12-12
 - [[REF - Sukuna Slash VFX (2 videos)]] — Roblox slash showcase + JJK anime compilation, frame breakdown; source for the v246 slash VFX rework, 2026-12-13
 - [[REF - World Cutting Slash (video)]] — three Roblox WCS versions (chant captions, impact frames, crescent, ground split, sound layers); source for the v253 WCS revamp, 2026-12-13
+- [[REF - Fuga Shibuya explosion]] — the Shibuya clip, frame by frame; source for the v271 explosion, 2026-12-13
+- [[REF - Fuga v3 references]] — anime formation + Roblox column; source for v284, corrected in v345, 2026-12-13
+- [[REF - Fuga and WCS overhaul (2 videos)]] — anime Fuga formation (Sukuna's shots only) + Roblox recreation of Fuga and World Cutting Slash; source for the v345 overhaul, 2026-12-22
+- [[REF - Yuki Gravity Field]] — user screenshots: slab ring + dark streaks + flares for Yuki's gravity field (v249)

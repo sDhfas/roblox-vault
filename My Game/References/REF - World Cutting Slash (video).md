@@ -2,6 +2,8 @@
 tags: [reference, sukuna, vfx, audio]
 ---
 # REF - World Cutting Slash (video)
+> Replaced by a closer reference in v345: [[REF - Fuga and WCS overhaul (2 videos)]]
+
 Back to [[References Index]] · [[00 Start Here]] · used for the v253 WCS revamp ([[Changelog]])
 
 **Source:** `videoplayback_2.mp4` (user upload, 2026-12-13), a compilation of three Roblox World Cutting Slash versions: **B** (big crescent version, about 0:50-1:05), **JJS** (chant captions, about 2:10-2:20) and **JI** (chant on a black screen, twin streaks, about 4:00-4:15).
