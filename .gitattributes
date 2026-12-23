@@ -1,0 +1,6 @@
+# These four notes get new lines from both PCs. On a clash Git keeps both sides' lines instead of stopping the sync.
+# If both changed the very same line, both versions stay in the note: delete the one you don't want.
+"My Game/00 Start Here.md" merge=union
+"My Game/Bugs.md" merge=union
+"My Game/Changelog.md" merge=union
+"My Game/References/References Index.md" merge=union

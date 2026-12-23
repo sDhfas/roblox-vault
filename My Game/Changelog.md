@@ -49,6 +49,7 @@ Newest first.
 - **New for Ac3sz:** 15 entries (v287 to v364), the Library, Rules 18 to 20.
 - **Bug numbers:** #40 to #59 had been used on both sides. Ac3sz's are now #68 to #87.
 - **Not in the sync:** videos. `.gitignore` leaves out .mp4, .mov and .mkv, so the two reference clips for Fuga and World Cutting Slash have to be sent another way.
+- **So it doesn't get stuck again:** `.gitattributes` in the vault folder tells Git to keep both sides' lines in these four notes. If both sides changed the very same line, both versions stay: delete one.
 - Nothing in the game was changed.
 
 ### 2026-12-22 — Flame Arrow written down
