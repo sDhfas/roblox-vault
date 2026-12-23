@@ -10,12 +10,20 @@
 - Somebody else is in the Team Create session tonight (Godzill0102). Every edit is therefore a small find-and-replace on the CURRENT source, never a whole file.
 
 ## Current phase
-0 (set-up), then 1 (audit)
+1 (audit: server scripts read completely, client scripts partly) and 3-8 in small batches
 
 ## Done
 - 00:05 Playtest graphics on the lowest level, capped at 60 FPS (it ran at 240). PC does not sleep any more (was: sleep 45 min, hibernate 1 hour).
-- 00:20 Flame Arrow v10: the whole body moves now (bows, arches, folds, is pushed open by the ball, lifts the rope over his head, draws, is thrown forward). 7.2 s instead of 6.1. Arrow = golden light inside a body of fire. Tested: stun in the middle, 1.4x boss size (previous version), release, explosion. Saved in version 377.
+- 00:20 Flame Arrow v10: the whole body moves now, 7.2 s instead of 6.1. Arrow = golden light inside a body of fire. Version 377.
 - 00:27 Backup saved (377), script export, baseline commit.
+- 00:45 Batch 1 (saved, see `audits/audit.md` for the why):
+  - MatchService: an error inside a round costs that round, not the server (tested with a round broken on purpose). Map loads behind the black screen.
+  - RemoteGuard (new): limits per message and refuses NaN / infinity. MoveCast, M1, GunShot, RollAction, DevAction go through it. Tested with garbage and a flood of 4000 messages.
+  - Sukuna's wheel is drawn by the clients (HaloController, new) instead of being moved by the server 60 times a second.
+  - WindController: near trees full rate, far ones take turns, nothing behind the camera. Script time in the lobby 2.3 % -> 0.9 % of a core.
+  - PerformanceController: Graphics = HIGH / MEDIUM / LOW, steps down by itself on slow devices, preloads Reggie / Kamo / weapon models.
+  - Small leaks: BossPhaseService, MatchProgressService, RewardService, EncounterController.
+  - Regression: M1s and moves of Yuki, Kamo, Reggie, Mai hit the dummy for exactly the damage in the data files.
 
 ## Exact next action
-Finish the audit (`audits/audit.md`), then baselines, then fix in order of severity.
+Audit the rest of the client scripts, measure a full round (server + client), then the next batch.
