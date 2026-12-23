@@ -121,7 +121,7 @@ Five clear steps from one colour family. That is the recipe for any other colour
 The shape language changes with the power: fire = curling tongues, blood = heavy drops and sharp crescents, gravity = slabs and falling needles, paper = torn sheets with burning edges.
 
 ### Making a new set
-The scripts that made the originals (`Assets/VFX/Flame`) are not in this vault, so this is worked out from the finished meshes:
+The scripts that made the originals are in `Assets/VFX/Flame/fire_meshes/` since 2026-12-22 (start with the `README.md` there). The steps below were worked out from the finished meshes before that:
 1. **Blender:** build 6 to 8 drawings of the same thing, each a different moment, not one mesh bent a little.
 2. Each piece: a low-poly tapered shape with ONE vertex colour, plus a slightly larger dark copy behind it as rim, plus a thin highlight sliver just in front.
 3. One mesh per drawing. White Neon MeshPart, no texture, no shadow, no collision.

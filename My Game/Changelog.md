@@ -43,6 +43,14 @@ Newest first.
 - Found: the fire drawings can't be recoloured in code (colours are painted in), only the white ones can. Each character needs his own set.
 - Measured on this PC: the explosion adds about 121,000 triangles and no frame time. Not measured on a phone. Nothing in the game was changed.
 
+### 2026-12-22 (22:23) — Vault sync repaired, both sides joined
+- The sync from Ac3sz's PC had been stuck since 2026-12-13, 16:37. Both sides had added lines at the same spot in four notes ([[00 Start Here]], [[Bugs]], [[References Index]] and this one), and the Git plugin stops until such a merge is finished. Nothing went up or came in after that. Both versions are joined now, no entry was dropped.
+- **New for sDhfas:** ten entries (v228 to v345: Sukuna's walk and M1s, slash VFX, World Cutting Slash, all of Fuga), their reference notes and pictures, the animation sources and `Assets/VFX/Flame/`. These are the files the entry below calls "never pushed".
+- **New for Ac3sz:** 15 entries (v287 to v364), the Library, Rules 18 to 20.
+- **Bug numbers:** #40 to #59 had been used on both sides. Ac3sz's are now #68 to #87.
+- **Not in the sync:** videos. `.gitignore` leaves out .mp4, .mov and .mkv, so the two reference clips for Fuga and World Cutting Slash have to be sent another way.
+- Nothing in the game was changed.
+
 ### 2026-12-22 — Flame Arrow written down
 - New note [[Flame Arrow]]: what it does, how it looks beat by beat, where every part lives. Taken from the live game. Nothing in the game was changed.
 - `flame_core.py`, `choreo.py`, the `.blend` and `Assets/VFX/Flame` were never pushed to the shared repo. Listed in the note.
@@ -56,6 +64,28 @@ Newest first.
 - **Same as before:** damage (Yuki 5 x 4, Sukuna 9/9/11/18 on the dummy), hit times, cooldowns.
 - **Tested solo:** full combos, single hits, walking while punching, stun in the kick, class change in the spin, death in the kick. Console clean. **Not tested:** second player, phone, watching at full speed, a real round. **Not published.**
 - Backup: `ServerStorage.Backups.BeforeCombatV6` (5 modules).
+
+### 2026-12-22 — Sukuna overhaul: Fuga + World Cutting Slash redrawn from the references, v345
+Request: "complete visual remodel" of both, anime accuracy first, supporting sounds only from the Roblox library. Notes and images: [[REF - Fuga and WCS overhaul (2 videos)]]. How the art is made: `Assets/VFX/Flame/fire_meshes/README.md`.
+- **New way of drawing effects:** every flame and ink shape is a solid cel-shaded mesh (108 drawings, `ReplicatedStorage.MoveFX.Fire`), played like a flipbook by `Shared.FireMesh`. No flat cards, no fire particles.
+- **Correction to v3:** the fireball between his palms came from a shot of **Jogo**, not Sukuna. Removed. The fire is on his **left** fist, as in the clip.
+- **Fuga** (`Shared.FugaFX`): fist catches fire → burning arm sweeps across his waist, a ribbon of fire loops round him → hands pull it into a braided rope → the right hand hooks it off his fingertips → it swells and snaps into the arrow → release → everything rushes into one point → star, white burst, ink frames → **one straight-sided pillar of vertical streaks with a white core**, a low burst at its foot, ring of ground fire out to the real damage radius → it pinches, closes to a red line → dark smoke.
+  - The pillar is 8 drawings (4 bright, 4 dark and inked) that swap 15 times a second in a fixed order (`SHOW` in `FugaFX`). Its painted side always faces the viewer; from inside there is a wall of fire all round. Right next to it, it turns see-through so it never blanks the screen.
+  - `PillarRadius` 17 to 21: looks only, the damage radius is still 26.
+- **Glow** (`CastKit.glow`): a stronger bloom only while Fuga burns. The place's own Bloom is switched off, which is why the flames looked like stickers at first.
+- **World Cutting Slash** (`Shared.WorldCutFX`, third version):
+  - Chant: a black-hearted star in his hand per line (white, red, then a burst of colours with two splinters falling into the hand), red flush, wind, red arcs. In the hush his arm glows and hair-thin cuts flicker through him.
+  - Release: inverted, white and black frames, then the horizon is cut: black line, torn white spires, the big diagonal stroke.
+  - The travelling line is a slit held open by two black crescents, exactly as wide as the hit line. It leaves a corridor of closing arches, a glowing split in the ground and slabs with hot edges.
+  - **Posts and blocks in the line are cut through:** the top half slips, light in the gap, then it closes (client only, collision untouched). Walls get a wound.
+  - Whoever is hit: white flash, black silhouette, red strokes. Read from the server's own health change, never guessed.
+- **Animation:** both clips re-authored (`flame_core.py` v3, `wcs_core.py` v3), feet solved per frame. WCS is now lunge → recoil → fold over the hip → whole-body draw. **The .blend file still holds the old actions:** re-run `SukunaWalk_R6.py` in Blender to refresh it.
+- **Captions:** small strip beside his head, one line at a time, fades; the last one is sliced by the cut.
+- **Camera** (`Shared.CastKit`): drifts over the shoulder, but whatever is under the cursor stays under the cursor, so aiming is unchanged (checked: 0.0 degrees drift through both casts). One line changed in `MoveController`: the cast aim runs after this camera.
+- **Sound:** all original recordings and ids untouched. "Fuga" now starts at 1.33 s so it lands on the release; the fire ducks further under it. Added from Pro Sound Effects: Fuga bed, sweep, rope, release, quake, wave, burn; WCS coil, stars, strain, shatter, crack, hit, rip. Swap or silence any of them in `SukunaData.*.Sound.Layers`.
+- **Not changed:** `SukunaService`, damage, radius, width, range, cooldowns, windups, remotes.
+- **Tested solo with real input:** 38 and 55 damage on the dummy; views from behind, side, front; other character casting at boss size with phase 2 width; death mid-chant; a second cast after a 30 s break. Final run: console clean, nothing left over, 60 fps on average, slowest single frame 33 ms. The calm version for players with Reduced Motion on was run once with the setting faked, without errors. **Not tested with two real clients** ([[Bugs]] #85).
+- `SukunaFX` went from 3,084 to 1,439 lines (old Fuga / WCS code removed). Backup: `ServerStorage.Backups.SukunaPreOverhaulV4`. **Not published.**
 
 ### 2026-12-21 — Combat animation v5: stances, punches, Kamo, Sukuna, Garuda's motion, v319
 - **Why** (user): Kamo looked like he was dancing, punches were robotic, Sukuna should feel dominant. Full note: [[Combat Animation v5]].
@@ -71,6 +101,19 @@ Newest first.
 - **Tested solo, twice:** damage of every M1 and move the same as before (Yuki 5 x 4, Kamo 6/6/7/13, Reggie 5/5/6/12, Sukuna 9/9/11/18, Dismantle 6+6, Cleave 8 x 3 + 10, kick 12 + 16, whip 22, constriction 4 x 5, gravity 8 + 2s). Planted feet move 0.00 in Blender, lowest sole corner 0.00 in a real round at 1.4x size. Stun, death and class change recover. Console clean.
 - **Not tested:** a second player's view, a real phone. Watched as stills, not at full speed. **Not published.**
 - Backup: `ServerStorage.Backups.BeforeCombatV5` (14 modules). `GarudaV2Loaded` (a forgotten import lying in Workspace) was moved to `ServerStorage.Backups`.
+
+### 2026-12-21 — World Cutting Slash, second pass, v312
+- **Built on the version that was in the game**, not on the Dec 13 one. Since then it had been reworked and not logged here: 4.5 s aimed windup, recorded chant and cut, red warning box, one blade that shares its sweep with the hit detection. All of that is kept.
+- **Not changed:** `SukunaService` (identical), damage 55, cooldown 50, windup 4.5 s, range, width, stun, remotes, the four recordings and their volumes.
+- **New module `Shared.WorldCutFX`** (client, called by `SukunaFX.worldWindup` / `worldCut`):
+  - Windup: red contour + two soft lights so he isn't a black shape, thin letterbox (caster only), camera push-in with the lens widening, two meteors falling into his hand on "Twin Meteors", then thin cuts opening in the air and stones lifting until the release.
+  - Release: white frame, black frame, one huge arc overhead for ~0.25 s (a picture, not a hitbox), the travelling crescent exactly as wide as the hit line, a red plane behind it, ground crack, stone, ash. Gone in 2.7 s.
+  - Reduced Motion: no flash frames, no camera moves, no shake.
+- **SukunaChant:** more than twice the size, same lettering as the Fuga caption, Japanese line above, strains and turns red before the cut. Text is now "Scale of the Dragon" (was "Dragon Scales").
+- **SukunaWorldCut:** the Twin Meteors coil plays at its Blender speed (0.3 s, was stretched to about 1 s), then a hold that winds tighter. The hold and tremble are added in the module: **the Blender file does not have them.**
+- **Sound:** 8 layers in `SukunaData.World.Sound.Layers` (activate, bed, heart, riser, boom, travel, rubble, tail). To swap one, change its Id. Balanced by measuring the capture: build about -17 dB, cut about -8 dB, no clipping.
+- **Tested solo:** exactly 55 damage, cancel mid-chant, another character casting, phase 2 width: nothing left over, console clean, lowest 41 fps while recording, peak 201 objects. **Not tested with two real clients.**
+- Image: `References/Media/WCS_v3_result.jpg`. Backup: `ServerStorage.Backups.SukunaPreWCSV3`. **Not published.**
 
 ### 2026-12-21 — Noritoshi Kamo rework, real sound effects, balance pass, v308
 - **Kamo** (user's "Project 2", phases 5-6): new bow, arrows, blades and trap from Blender, four new bow M1s, four server-run moves. Full note: [[Noritoshi Kamo]]. "Crimson Binding" is now **Crimson Snare**.
@@ -131,48 +174,6 @@ Newest first.
 - **Whip v3:** the hand draws one full circle and the loop ROLLS from hand to tip (YukiData.LashDir + Whip.Lag 0.10; GarudaFollower POSES.lash v6), rests on the floor, crack echoes back, then he slithers home instead of blending piece by piece. **Crack 0.60 -> 0.68 s** (the hit lands 0.08 s later). Damage unchanged.
 - Backup: ServerStorage.Backups.Yuki_v5. Renders: `Assets/Animation/renders/yuki_v6/`.
 - Tested on the dummy: kick 12, lash 22, gravity 8 + 2 ticks; no leftover effect parts; console clean. Not tested: victim view, knockback (needs a 2nd player), phone performance. **Not published.**
-
-### 2026-12-13 — Yuki: kick no longer "dancing", Blender gravity needles + glyph ring, v251
-- **Cannon kicks v3** (yuki_moves.py): v2 read as dancing because the body tilted one way loading and flipped the other at contact, both arms flailed and she stepped forward then slid back. Now a grounded front thrust kick: one lean direction the whole move (back + away from the kicking leg), support foot planted, hips square (small yaw), left fist guards the chest, right arm back for balance, leg retracts into stance. Same timing (contact 0.75 / 0.40). Renders: `Assets/Animation/renders/yuki_v4/`.
-- **Gravity streaks made in Blender** (`Assets/GravityFX/gravity_fx.py`): GravityShard (dark twisted needle, falls tip-first) + GravityShardGlow (neon sheath). They now fall from ~30 studs up at 55-85 studs/s, spinning, with a thin purple trail (cleared on respawn), and land with a small glyph splash + sparks.
-- **Giant purple ring revamped in Blender:** GravityRing = thin broken glyph ring (9 tapered blades, hairline inner circle, 36 ticks). Replaces the thick neon shockwave for the slam rings, the inward pulses and the field rim (faint, slowly turning).
-- Uploaded via Open Cloud (user approved Assets/GravityFX for uploads): GravityShard 118602228544096, GravityShardGlow 139174933363735, GravityRing 121269722167037 -> `ReplicatedStorage.YukiFXKit` (MeshParts; YukiFX falls back to plain shapes if the kit is missing). GravityFlecks.fbx exported but not uploaded (unused).
-- Tested: field with needles / trails / splashes / glyph rings, kick load pose; console clean. **Not published.**
-
-### 2026-12-22 — Sukuna overhaul: Fuga + World Cutting Slash redrawn from the references, v345
-Request: "complete visual remodel" of both, anime accuracy first, supporting sounds only from the Roblox library. Notes and images: [[REF - Fuga and WCS overhaul (2 videos)]]. How the art is made: `Assets/VFX/Flame/fire_meshes/README.md`.
-- **New way of drawing effects:** every flame and ink shape is a solid cel-shaded mesh (108 drawings, `ReplicatedStorage.MoveFX.Fire`), played like a flipbook by `Shared.FireMesh`. No flat cards, no fire particles.
-- **Correction to v3:** the fireball between his palms came from a shot of **Jogo**, not Sukuna. Removed. The fire is on his **left** fist, as in the clip.
-- **Fuga** (`Shared.FugaFX`): fist catches fire → burning arm sweeps across his waist, a ribbon of fire loops round him → hands pull it into a braided rope → the right hand hooks it off his fingertips → it swells and snaps into the arrow → release → everything rushes into one point → star, white burst, ink frames → **one straight-sided pillar of vertical streaks with a white core**, a low burst at its foot, ring of ground fire out to the real damage radius → it pinches, closes to a red line → dark smoke.
-  - The pillar is 8 drawings (4 bright, 4 dark and inked) that swap 15 times a second in a fixed order (`SHOW` in `FugaFX`). Its painted side always faces the viewer; from inside there is a wall of fire all round. Right next to it, it turns see-through so it never blanks the screen.
-  - `PillarRadius` 17 to 21: looks only, the damage radius is still 26.
-- **Glow** (`CastKit.glow`): a stronger bloom only while Fuga burns. The place's own Bloom is switched off, which is why the flames looked like stickers at first.
-- **World Cutting Slash** (`Shared.WorldCutFX`, third version):
-  - Chant: a black-hearted star in his hand per line (white, red, then a burst of colours with two splinters falling into the hand), red flush, wind, red arcs. In the hush his arm glows and hair-thin cuts flicker through him.
-  - Release: inverted, white and black frames, then the horizon is cut: black line, torn white spires, the big diagonal stroke.
-  - The travelling line is a slit held open by two black crescents, exactly as wide as the hit line. It leaves a corridor of closing arches, a glowing split in the ground and slabs with hot edges.
-  - **Posts and blocks in the line are cut through:** the top half slips, light in the gap, then it closes (client only, collision untouched). Walls get a wound.
-  - Whoever is hit: white flash, black silhouette, red strokes. Read from the server's own health change, never guessed.
-- **Animation:** both clips re-authored (`flame_core.py` v3, `wcs_core.py` v3), feet solved per frame. WCS is now lunge → recoil → fold over the hip → whole-body draw. **The .blend file still holds the old actions:** re-run `SukunaWalk_R6.py` in Blender to refresh it.
-- **Captions:** small strip beside his head, one line at a time, fades; the last one is sliced by the cut.
-- **Camera** (`Shared.CastKit`): drifts over the shoulder, but whatever is under the cursor stays under the cursor, so aiming is unchanged (checked: 0.0 degrees drift through both casts). One line changed in `MoveController`: the cast aim runs after this camera.
-- **Sound:** all original recordings and ids untouched. "Fuga" now starts at 1.33 s so it lands on the release; the fire ducks further under it. Added from Pro Sound Effects: Fuga bed, sweep, rope, release, quake, wave, burn; WCS coil, stars, strain, shatter, crack, hit, rip. Swap or silence any of them in `SukunaData.*.Sound.Layers`.
-- **Not changed:** `SukunaService`, damage, radius, width, range, cooldowns, windups, remotes.
-- **Tested solo with real input:** 38 and 55 damage on the dummy; views from behind, side, front; other character casting at boss size with phase 2 width; death mid-chant; a second cast after a 30 s break. Final run: console clean, nothing left over, 60 fps on average, slowest single frame 33 ms. The calm version for players with Reduced Motion on was run once with the setting faked, without errors. **Not tested with two real clients** ([[Bugs]] #85).
-- `SukunaFX` went from 3,084 to 1,439 lines (old Fuga / WCS code removed). Backup: `ServerStorage.Backups.SukunaPreOverhaulV4`. **Not published.**
-
-### 2026-12-21 — World Cutting Slash, second pass, v312
-- **Built on the version that was in the game**, not on the Dec 13 one. Since then it had been reworked and not logged here: 4.5 s aimed windup, recorded chant and cut, red warning box, one blade that shares its sweep with the hit detection. All of that is kept.
-- **Not changed:** `SukunaService` (identical), damage 55, cooldown 50, windup 4.5 s, range, width, stun, remotes, the four recordings and their volumes.
-- **New module `Shared.WorldCutFX`** (client, called by `SukunaFX.worldWindup` / `worldCut`):
-  - Windup: red contour + two soft lights so he isn't a black shape, thin letterbox (caster only), camera push-in with the lens widening, two meteors falling into his hand on "Twin Meteors", then thin cuts opening in the air and stones lifting until the release.
-  - Release: white frame, black frame, one huge arc overhead for ~0.25 s (a picture, not a hitbox), the travelling crescent exactly as wide as the hit line, a red plane behind it, ground crack, stone, ash. Gone in 2.7 s.
-  - Reduced Motion: no flash frames, no camera moves, no shake.
-- **SukunaChant:** more than twice the size, same lettering as the Fuga caption, Japanese line above, strains and turns red before the cut. Text is now "Scale of the Dragon" (was "Dragon Scales").
-- **SukunaWorldCut:** the Twin Meteors coil plays at its Blender speed (0.3 s, was stretched to about 1 s), then a hold that winds tighter. The hold and tremble are added in the module: **the Blender file does not have them.**
-- **Sound:** 8 layers in `SukunaData.World.Sound.Layers` (activate, bed, heart, riser, boom, travel, rubble, tail). To swap one, change its Id. Balanced by measuring the capture: build about -17 dB, cut about -8 dB, no clipping.
-- **Tested solo:** exactly 55 damage, cancel mid-chant, another character casting, phase 2 width: nothing left over, console clean, lowest 41 fps while recording, peak 201 objects. **Not tested with two real clients.**
-- Image: `References/Media/WCS_v3_result.jpg`. Backup: `ServerStorage.Backups.SukunaPreWCSV3`. **Not published.**
 
 ### 2026-12-13 — Fuga v3: reference-accurate formation animation + Blender column, v284
 - **References:**
@@ -318,6 +319,13 @@ Request: "complete visual remodel" of both, anime accuracy first, supporting sou
   - Phase-2 X cast and a cast cancelled mid-chant: no leftovers (gui, highlights, sounds, effects all 0), grade and FOV back to normal.
   - Effect peak 73 for one line, 156 for the X; console clean.
   - **Not tested with several clients yet.**
+
+### 2026-12-13 — Yuki: kick no longer "dancing", Blender gravity needles + glyph ring, v251
+- **Cannon kicks v3** (yuki_moves.py): v2 read as dancing because the body tilted one way loading and flipped the other at contact, both arms flailed and she stepped forward then slid back. Now a grounded front thrust kick: one lean direction the whole move (back + away from the kicking leg), support foot planted, hips square (small yaw), left fist guards the chest, right arm back for balance, leg retracts into stance. Same timing (contact 0.75 / 0.40). Renders: `Assets/Animation/renders/yuki_v4/`.
+- **Gravity streaks made in Blender** (`Assets/GravityFX/gravity_fx.py`): GravityShard (dark twisted needle, falls tip-first) + GravityShardGlow (neon sheath). They now fall from ~30 studs up at 55-85 studs/s, spinning, with a thin purple trail (cleared on respawn), and land with a small glyph splash + sparks.
+- **Giant purple ring revamped in Blender:** GravityRing = thin broken glyph ring (9 tapered blades, hairline inner circle, 36 ticks). Replaces the thick neon shockwave for the slam rings, the inward pulses and the field rim (faint, slowly turning).
+- Uploaded via Open Cloud (user approved Assets/GravityFX for uploads): GravityShard 118602228544096, GravityShardGlow 139174933363735, GravityRing 121269722167037 -> `ReplicatedStorage.YukiFXKit` (MeshParts; YukiFX falls back to plain shapes if the kit is missing). GravityFlecks.fbx exported but not uploaded (unused).
+- Tested: field with needles / trails / splashes / glyph rings, kick load pose; console clean. **Not published.**
 
 ### 2026-12-13 — Yuki: gravity field like the user's refs, field buffs, heavier kicks + whip, v249
 - **Gravity field visuals** (from [[REF - Yuki Gravity Field]]): the slam bursts a ring of 22 big broken floor slabs (the floor's own colour + material, tilted up, overshoot) round the edge + 10 smaller cracks inside; 18 dark gravity streaks rain through the field; pink-purple flares pulse out of the ground; Yuki gets a rising purple aura while she stands in it; subtle dark disc + faint rim (the bright magenta rim was toned down). Slabs sink back at the end.

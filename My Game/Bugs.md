@@ -15,6 +15,8 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 85 | The 108 fire / ink meshes (v345) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio for the uploader, and the pictures in [[Flame Arrow]] (version 346) show them on sDhfas's PC too. Not checked: other players in a live server | Join the published game with an account that is neither of the two and cast Fuga. No fire = no permission: paste `Assets/VFX/Flame/fire_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions. Also still open: a real two-client test of both moves | MoveFX.Fire | Medium until checked live | 2026-12-21 |
 
 ## Fixed
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 89.
+
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
 | 59 | Sukuna's head twitched after Cleave's throw | It was a neck crack plus a quick jump into his stance. Both out: one slow turn, the clip hands over to the stance while he still moves (`exit` / `out` in SukunaClips) | 2026-12-22 |
@@ -23,6 +25,11 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 56 | Sukuna shook with every cut of Cleave | He stands still now, only the victim takes the cuts | 2026-12-22 |
 | 55 | Sukuna's and Yuki's M1s spun the chest 113 to 189 degrees per hit, contact pose only visible for 0 to 1 frame | New combos v7 in the game (version 364) | 2026-12-22 |
 | 54 | Big pale spiral hanging in the sky over the lobby | `YukiMassDisk`, a leftover upload from the gravity field, sat loose in Workspace. No script used it. Moved to `ServerStorage.Backups` | 2026-12-22 |
+| 88 | Vault sync from Ac3sz's PC stuck from 2026-12-13 to 2026-12-22: both sides had added lines at the same spot in four notes, and the Git plugin stops until such a merge is finished | Both versions joined, merge finished with the command `Git: Commit-and-sync`. How to notice it next time: a small merge icon next to the branch name at the bottom right of Obsidian | 2026-12-22 |
+| 67 | Parts of the pillar could be missing for a frame for someone who had not seen him draw the arrow (freshly made mesh parts miss their first frame) | The explosion's drawings are made ready again when the arrow lands (`Fire.Warm(BLAST)` in `FugaFX.Gather`) | 2026-12-22 |
+| 66 | A Fuga that went off right next to the camera blanked the whole screen yellow | Pillar and burst fade to see-through when the camera is inside or close | 2026-12-22 |
+| 65 | Drawn flames looked flat, like stickers | The place's Bloom is off; a temporary glow is added while Fuga burns | 2026-12-22 |
+| 64 | Fuga's pillar was hidden behind a crown of tall flames and did not read as a cylinder | Pillar and foot redrawn from the reference: straight streaks, white core, low burst | 2026-12-22 |
 | 53 | Feet went up to 0.95 studs through the floor when stunned in the middle of a kick | Floor guard in RigAnimator lifts the hips by that much | 2026-12-21 |
 | 52 | The combat stance popped out in two frames when starting to walk | RigAnimator `stLeg` / `stTop`: legs change over first, chest and arms follow | 2026-12-21 |
 | 51 | Garuda circled Sukuna when the boss player's class was Yuki | GarudaController checks Role / DevKit, same rule as Kamo's bow | 2026-12-21 |
@@ -36,22 +43,16 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 42 | Gravity read as rain, then goop; its lines and grey view also spilled outside the field | v9: violet lines clipped to a dome (domeTop), view effect only inside the sphere | 2026-12-21 |
 | 41 | Garuda whip moved as one straight stick (tip only 0.05 s behind the hand) | LashDir replayed later down the body (Lag 0.10), so a loop rolls to the tip | 2026-12-21 |
 | 40 | Yuki kicks looked stiff: all parts keyed on the same frame, contact pose parked, angles rounded to whole degrees | Flow bake (leading hips, spring arms/head, 0.1 deg) | 2026-12-21 |
-| 39 | Yuki's cannon kick looked like dancing: torso roll flipped sides between load and contact, both arms flung wide, step forward + slide back on landing | Kick v3: one lean direction, planted support foot, guard + balance arms, leg retracts in place | 2026-12-13 |
-| 38 | Yuki's Constriction: Garuda fell apart and re-assembled round the target (each piece blended on its own from the idle loop to the coil) | GarudaFollower.Slither: the body follows the head's trail and wraps | 2026-12-13 |
-| 67 | Parts of the pillar could be missing for a frame for someone who had not seen him draw the arrow (freshly made mesh parts miss their first frame) | The explosion's drawings are made ready again when the arrow lands (`Fire.Warm(BLAST)` in `FugaFX.Gather`) | 2026-12-22 |
-| 66 | A Fuga that went off right next to the camera blanked the whole screen yellow | Pillar and burst fade to see-through when the camera is inside or close | 2026-12-22 |
-| 65 | Drawn flames looked flat, like stickers | The place's Bloom is off; a temporary glow is added while Fuga burns | 2026-12-22 |
-| 64 | Fuga's pillar was hidden behind a crown of tall flames and did not read as a cylinder | Pillar and foot redrawn from the reference: straight streaks, white core, low burst | 2026-12-22 |
 | 63 | Black / white impact frames came out in bright cyan and green | Every other ColorCorrection is switched off for those frames: at that contrast the slightest tint of another grade turns into colour (`CastKit.ink`) | 2026-12-21 |
 | 62 | Fuga's voice and explosion clipped | Voice 1.6 to 1.3 with the fire ducked further, explosion layers lowered; measured on a capture | 2026-12-21 |
 | 61 | Moving the camera over his shoulder during a cast moved the aim (the arrow passed next to the dummy) | The shifted view is turned so the spot under the cursor stays under the cursor | 2026-12-21 |
 | 60 | View slowly tipped over during a cast: Roblox's camera script reads the current camera each frame, so any rotation added after it piles up | The player's own camera is put back just before that script runs (`CastCameraUndo`) | 2026-12-21 |
 | 87 | A flame vanished mid-cast when an earlier clean-up timer fired | The mesh pool is only thrown away while nothing burns (`FireMesh.trim`) | 2026-12-21 |
 | 86 | Fuga v3 copied Jogo's fireball between the palms | Removed; formation redrawn from Sukuna's shots only | 2026-12-21 |
+| 84 | Glass "bent air" sphere hid the World Cutting Slash blade: Roblox Glass does not draw beams, particles or highlights that are behind it | Removed the glass; the warp is done with the camera (push-in + field of view) | 2026-12-21 |
 | 73 | Flame Arrow could be aimed into the sky / ground (server used the 3D click point) | Horizontal-only aim: SukunaAim + flat unit vectors on the server | 2026-12-13 |
 | 74 | Flame Arrow snapped ~15° at release when the mouse moved in the last instant (server's last aim lagged) | AimLock: aim commits 0.12 s before the release and the final direction is sent once | 2026-12-13 |
 | 75 | "Heat haze" Glass ball rendered as a visible dark bubble | Removed; heat is sold by flicker, embers, scorch ring, firelight | 2026-12-13 |
-| 84 | Glass "bent air" sphere hid the World Cutting Slash blade: Roblox Glass does not draw beams, particles or highlights that are behind it | Removed the glass; the warp is done with the camera (push-in + field of view) | 2026-12-21 |
 | 83 | Replacing a code block can drop helpers defined inside it: `tube`/`tubeSet` lived in the old pillar block → "attempt to call a nil value" in fugaColumn | Restored from the backup. Before splicing, grep for every function the new code calls | 2026-12-13 |
 | 82 | Playtests now open on the ShrineMenu title screen (Play/Credits, DisplayOrder 5000). It covers the view and recordings until Play is clicked | Click `ShrineMenu.Black.Layout.Choices.Play` first | 2026-12-13 |
 | 81 | The dev Sukuna kit (DevKit attribute) can lag or reset after the title screen; hotbar clicks do nothing until it settles | Click the SUKUNA (BOSS) dev switcher, wait about 2 s, verify the cast fires | 2026-12-13 |
@@ -66,6 +67,8 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 11 | MCP screen_capture / video_capture timed out | Both work again (2026-12-13). Recordings land in `AppData/Local/Roblox/tmp-capture-storage/mcp` (15 fps) | 2026-12-13 |
 | 69 | The 1.4x Sukuna was always in the jump pose and his walk never played: RigAnimator's ground ray was a fixed 3.7 studs, his root stands 4.2 up | Ray length 3.7 x character scale | 2026-12-13 |
 | 68 | Sukuna showed the player's Korblox leg (R6 CharacterMesh survives the costume) | RoleService strips CharacterMesh on transform and when one is added later | 2026-12-13 |
+| 39 | Yuki's cannon kick looked like dancing: torso roll flipped sides between load and contact, both arms flung wide, step forward + slide back on landing | Kick v3: one lean direction, planted support foot, guard + balance arms, leg retracts in place | 2026-12-13 |
+| 38 | Yuki's Constriction: Garuda fell apart and re-assembled round the target (each piece blended on its own from the idle loop to the coil) | GarudaFollower.Slither: the body follows the head's trail and wraps | 2026-12-13 |
 | 37 | No movement anti-cheat: client teleport / speed / fly were accepted by the server | AntiCheatService + ACGraceUntil on every server move | 2026-12-13 |
 | 35 | Sukuna regenerated 1%/s (Roblox default Health script), undoing sorcerer damage | BossPhaseService removes it from the boss during the round | 2026-12-13 |
 | 36 | False phase 2 at round start (MaxHealth 100 -> 2000 read as 5% HP) | Phase checked from DamageService damage only | 2026-12-13 |
