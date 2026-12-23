@@ -14,6 +14,28 @@ Sukuna's move 3. Written down from the live game (scripts + test casts, place ve
 
 > [!tip] This move is the quality bar for every effect: [[VFX Standard (Fuga style)]]
 
+## New wind-up (2026-12-22, 23:45), waiting for the user's pick
+> [!warning] In the open place, not saved. Everything below this section describes version 364.
+
+- **Time:** 6.1 s instead of 2.1 s. One number: `KaiData.Flame.Windup`. Animation, fire and sounds stretch with it.
+- **Off again:** `KaiData.Flame.New = false`.
+- **Look:** `KaiData.Flame.Look = "solid"` (lava) or `"clear"` (see-through, arrow of light, floor swirl). `Clear = 0.46` is how thin the fire is.
+
+| Time | Beat |
+|---|---|
+| 0.4 | left fist alight, he draws the ribbon of fire round himself |
+| 1.0 | the other arm goes up, burning; one step forward, then the feet stay planted |
+| 1.6 | that palm comes down on the fire |
+| 1.6 to 3.6 | a giant ball grows between his palms, stones lift off the floor, it beats twice like a heart |
+| 3.8 to 4.2 | he crushes it to a point: glint, wind ring |
+| 4.4 | pulled apart: the rope |
+| 4.9 to 5.4 | the rope becomes the arrow |
+| 6.1 | he lets go |
+
+- **How it hooks in** (no file of Ac3sz is edited): `Shared.FugaForge` replaces `FugaFX.Draw` when the game starts, `KaiData.FlameTimes` writes the new times into `SukunaData.Flame` on the server and on every screen. The caption uses `Shared.SukunaChant`.
+- **Files:** `Assets/Animation/v8/fuga8.py` + `clips/Flame.blend`, `Assets/Animation/v8/game scripts/FugaForge.lua`, `Assets/VFX/Fuga Orb/`.
+- **References:** [[REFERENCE_BREAKDOWNS]] 10 to 12.
+
 ## What it does
 | | |
 |---|---|

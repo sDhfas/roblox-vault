@@ -11,6 +11,11 @@ Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLE
 > - `sukuna8.py` (M1s, 4th = backflipping slash), `dismantle8.py`, `cleave8.py`, `held8.py` (the one in his hand), `getup8.py`.
 > - `look8.py <clip> sheet.jpg` = pictures and numbers, `pair8.py` = Sukuna and his victim together, `build8.py` = all `.blend` files, `export8.py` = the three Lua modules (`CombatClips`, `SukunaClips`, `GetUpClip`).
 > - How it plays in the game: [[Sukuna Cuts]].
+> - **New 2026-12-22, late:** `fuga8.py` (Flame Arrow, `build8.py Flame` builds only that one) and three checks that go before every sheet:
+>   - `legs8.py`: how deep the legs sit inside the torso. Aim for under 0.15.
+>   - `balance8.py`: is his weight between his feet. Aim for more than 0.12 studs of room.
+>   - `dance8.py`: how often he bobs, rocks, nods, steps (Rule 21).
+> - `Take.hips` in `air8.py` now moves the hips to where both legs fit at full length. Get him low by putting the feet wide apart, not with crouch. `TURN = 8` lets the legs turn with the chest.
 
 ## The three problems that were found and fixed (2026-12-22)
 | Problem | Proof | Fix |

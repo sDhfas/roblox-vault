@@ -190,4 +190,31 @@ function Kai.HeldAt(t, root, s, theirs)
 	return cf * CFrame.new(-Clips.Hold.Throat * theirs)
 end
 
+-- 3: Flame Arrow, ONLY THE WIND-UP: the animation (SukunaClips.Flame, Blender fuga8.py) and the fire between his hands (Shared.FugaForge).
+-- Aim, flight, blast, damage and cooldown stay where they were (SukunaData.Flame, SukunaService, FugaFX). New = false puts the old wind-up back.
+Kai.Flame = {
+	New = true,
+	Look = "solid", -- "solid" = fire like lava (as it was), "clear" = see-through fire and the arrow of light
+	Clear = 0.46, -- how see-through "clear" is: 0 solid, 1 gone
+	Windup = 6.1, -- seconds until he lets go (the first one: 2.1). Animation, fire and sounds all stretch with it
+	Last = 366, -- the frame of the animation he lets go on
+	Ignite = 22, Clap = 96, Beat = { 150, 190 }, Crush = 226, Snap = 252, Rope = 256, Nock = 322, Glint = 346, -- frames
+	Voice = 0.77, -- "Fuga" starts this long before the release, so that "ga" lands on it
+	-- recordings that were already in his moves
+	Clap_ = { Id = "rbxassetid://9125616715", Volume = 0.42, Start = 0.17, Length = 1, Fade = 0.6, Speed = 0.95 }, -- the palm comes down on the fire
+	Grow_ = { Id = "rbxassetid://1837834257", Volume = 0.24, Start = 0.98, Length = 2.46, FadeIn = 0.9, Fade = 0.04 }, -- the ball: reversed noise that rises and stops dead when it is crushed
+	Beat_ = { Id = "rbxassetid://139459003161851", Volume = 0.4, Start = 0.08, Length = 0.6, Speed = 0.72 }, -- it beats
+	Press_ = { Id = "rbxassetid://9117168648", Volume = 0.36, Start = 1.3, Length = 0.46, FadeIn = 0.08, Fade = 0.04 }, -- he crushes it
+	Snap_ = { Id = "rbxassetid://9125484743", Volume = 0.42, Length = 1.5, Fade = 1, Speed = 0.95, Range = 460 }, -- all of it in one point
+}
+-- the server and every screen read the wind-up from SukunaData: put ours in (called once at start-up, KaiMain / KaiClient)
+function Kai.FlameTimes(flame)
+	local F = Kai.Flame
+	if not F.New then return end
+	local frame = F.Windup / F.Last
+	flame.Windup, flame.Ignite, flame.Nock, flame.FugaAt = F.Windup, F.Ignite * frame, F.Nock * frame, F.Windup - F.Voice
+	local bed = flame.Sound and flame.Sound.Layers and flame.Sound.Layers.bed
+	if bed then bed.Length = F.Windup end
+end
+
 return Kai

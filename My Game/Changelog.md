@@ -11,6 +11,15 @@ Newest first.
 - Where it is: "Second look" under every video in [[REFERENCE_BREAKDOWNS]] plus the building plan at the end, principles 12 to 17 and five timing rows in [[ANIMATION_PRINCIPLES]], the growth table in [[VFX_PRINCIPLES]], six new lines in the two checklists.
 - Small correction: the Comet slash lives 1.1 to 1.3 s, not exactly 1 s.
 - Nothing in the game was changed.
+### 2026-12-22 (23:45) — Flame Arrow: slow new wind-up with a giant ball, two looks. NOT SAVED, waiting for the user's pick
+- **Why** (user, with three clips): "copy the hand movements", "make him form the arrow in his hands and then release it", "slow and mythotical like hes forming up a giant ball of death aimed at his greatest enemy", "make sure he also is balanced", "the legs are looking goofy they are like clipping within the body", "a weird little leprecaun dance" (now Rule 21).
+- **Animation:** 6.1 s until he lets go (was 2.1 s). Fist, ribbon of fire, the other arm goes up, one step, the palm comes down on the fire, a giant ball grows between his palms and pushes them apart, he crushes it to a point, pulls it into a rope, the rope becomes the arrow, he aims, he lets go. Feet planted from 1.4 s on.
+- **Measured:** legs at most 0.14 studs inside the body during the move (was 0.71), weight always at least 0.26 studs inside his feet, 2.6 changes of direction a second (was 11.8).
+- **Two looks to choose from**, clips in `References/Media/`: `Flame Arrow 1 lava fire.mp4` (fire as it was) and `Flame Arrow 2 see-through fire.mp4` (thin fire with a white-hot heart, the arrow of light from his photo, fire swirling on the floor). One switch: `KaiData.Flame.Look`.
+- **Caption "Fuga"** looks like the World Cutting Slash chant now, beside his head.
+- **New drawings:** ball, arrow of light, floor swirl (`MoveFX.Fire.Orb / Bolt / Swirl`), made with the same brushes as the other fire.
+- **Not touched:** `FugaFX`, `SukunaFX`, `SukunaService`, `SukunaData`, `MoveController`. Damage, range and cooldown are the same. Full note: [[Flame Arrow]].
+- **Not tested yet:** a stun in the middle, 1.4x size, a second player. With 6 seconds he is easier to interrupt. **Not saved, not published.** Going back: place version 364, or `KaiData.Flame.New = false`.
 
 ### 2026-12-22 (evening) — Sukuna's cuts: Dismantle, Cleave, ragdolls, last M1, place version 364
 - **Why** (user, with the clip "These cuts"): last M1 a cut instead of a kick, slash effects as good as Flame Arrow, a longer Dismantle with more cuts and backflips "like hes having fun", Cleave with "more life and malice", thrown bodies as ragdolls. Full note: [[Sukuna Cuts]].

@@ -15,6 +15,7 @@ local SFX = require(Shared:WaitForChild("SFX"))
 local Kai = require(Shared:WaitForChild("KaiData"))
 local KaiFX = require(Shared:WaitForChild("KaiFX"))
 require(Shared:WaitForChild("Ragdoll")).Watch()
+require(Shared:WaitForChild("FugaForge")).Start() -- Flame Arrow: the new wind-up
 
 -- the hotbar draws its cooldown ring from ClassData
 for _, move in require(Shared:WaitForChild("ClassData")).BossKits.Sukuna.Moves do

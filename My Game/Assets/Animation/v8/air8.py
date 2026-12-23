@@ -34,6 +34,47 @@ class Take(A.Take):
         for f in F:
             u = (f - f0) / (f1 - f0); c = A0.lerp(B0, u) + Vector((0, 0, 4 * h * u * (1 - u))) + off(f); out.append((f, (c.x, c.y, ("abs", c.z)), "auto"))
         return out
+    # ---- user, 2026-12-22: "the legs are looking goofy, they are like clipping within the body". R6 has no knees: when the body sits closer to one
+    # foot than to the other, or simply lower than the legs are long, the leg gets pushed up into the torso and its corners come out in front.
+    # So the hips always stand where BOTH legs are (almost) full length; he gets low by standing wide, not by sinking into his own legs.
+    SINK = .12          # the most a leg may be pushed in on purpose (an impact)
+    HIPS = True; KEEP = .03; TURN = None          # TURN = how far a foot may point away from the chest (None = as authored)
+    def hips(self, keys, lead=(0, 0, 0), ends=(8, 10)):
+        """as before (right, forward, crouch), then moved to where the legs fit. ends = frames at the start / end over which that fades in / out"""
+        super().hips(keys, lead)
+        if not self.HIPS: return
+        N = self.end; foot = {S: [self.ev("foot" + S, "location", f) for f in range(N + 1)] for S in "RL"}; P = [self.Pos(f) for f in range(N + 1)]; Q = [self.Rot(f) for f in range(N + 1)]; L = A.SOLE + .03
+        fly = [any(f in self.air.get(S, ()) for S in "RL") and min(foot["R"][f][2], foot["L"][f][2]) > .03 for f in range(N + 1)]
+        yaw = {S: [(self.fc("foot" + S, "rotation_euler", 2).evaluate(f)) for f in range(N + 1)] for S in "RL"}
+        def tall(f, x, y, S):          # height of the chest on this leg alone. A tilted leg stands on the edge of its sole (the rig lifts it by e): that counts too
+            h = Q[f] @ Vector((.5 if S == "R" else -.5, 0, -1)); p = foot[S][f]; dx, dy = x + h.x - p[0], y + h.y - p[1]; w = yaw[S][f]; d2 = dx * dx + dy * dy; v = math.sqrt(max(.4, L * L - d2))
+            return v + max(0, 1 - p[2] * 1.6) * .5 * (abs(dx * math.cos(w) + dy * math.sin(w)) + abs(dy * math.cos(w) - dx * math.sin(w))) / max(1, math.sqrt(d2 + v * v)) - h.z
+        out = []
+        for f in range(N + 1):
+            if fly[f]: out.append(P[f].copy()); continue
+            x, y = P[f].x, P[f].y; on = [S for S in "RL" if foot[S][f][2] < .05] or ["R", "L"]
+            c = min(tall(f, x, y, S) + foot[S][f][2] for S in on) - P[f].z; c = min(self.SINK, max(-.02, c * .35))
+            x0, y0 = x, y; g = lambda x, y: tall(f, x, y, "R") - tall(f, x, y, "L")
+            for _ in range(8):          # both legs carry him: slide the hips along until they are about equally long, but no further than it pays (KEEP)
+                v = g(x, y); e = .01; gx, gy = (g(x + e, y) - v) / e, (g(x, y + e) - v) / e; K = self.KEEP; a, b2, d = gx * gx + K, gx * gy, gy * gy + K; r, q = -(v * gx + K * (x - x0)), -(v * gy + K * (y - y0)); det = a * d - b2 * b2
+                x += max(-.15, min(.15, (r * d - b2 * q) / det)); y += max(-.15, min(.15, (a * q - b2 * r) / det))
+            z = min(tall(f, x, y, S) + foot[S][f][2] for S in on) - c; out.append(Vector((x, y, z)))
+        W = [math.exp(-(i / 1.6) ** 2 / 2) for i in range(-5, 6)]; sm2 = []
+        for f in range(N + 1):
+            if fly[f]: sm2.append(out[f]); continue
+            a = Vector((0, 0, 0)); w = 0
+            for i, q in zip(range(-5, 6), W):
+                j = min(N, max(0, f + i))
+                if not any(fly[min(f, j):max(f, j) + 1]): a += out[j] * q; w += q
+            v = a / w; u = min(sm(f / ends[0]) if ends[0] else 1, sm((N - f) / ends[1]) if ends[1] else 1); sm2.append(P[f].lerp(v, u))
+        own = {k[0] for k in keys}; F = sorted({f for f in range(N + 1) if f in (0, N) or f % 3 == 0 or fly[f] and f % 2 == 0 or f in own}); F = [f for i, f in enumerate(F) if f in own or f in (0, N) or not (F[i-1] == f - 1 and F[i-1] in own or i + 1 < len(F) and F[i+1] == f + 1 and F[i+1] in own)]
+        for i in range(3): self.put("hips", "location", i, [(f, sm2[f][i], "auto") for f in F])
+        if self.TURN is not None:          # the legs turn with the chest: a leg standing crosswise under it sticks out at the corners
+            for S in "RL":
+                c = self.fc("foot" + S, "rotation_euler", 2); y = [c.evaluate(f) for f in range(N + 1)]; t = rad(self.TURN); K = []
+                for f in range(N + 1):
+                    cy = self.eul_at(f)[2]; d = (y[f] - cy + math.pi) % (2 * math.pi) - math.pi; w = min(sm(f / ends[0]) if ends[0] else 1, sm((N - f) / ends[1]) if ends[1] else 1); K.append(y[f] + (max(-t, min(t, d)) - d) * w)
+                self.put("foot" + S, "rotation_euler", 2, [(f, K[f], "auto") for f in F])
     def eul_at(self, f): return self.ev("hips", "rotation_euler", f)
     def feet(self, S, ground, air=(), step=2, ease=4):
         """ground = [(frame, (right, forward, lift, yaw)[, how])], air = [(f0, f1, [(frame, (forward, right, up, length)[, ])...])] seen from the body.
@@ -69,15 +110,16 @@ class Take(A.Take):
         for f in list(range(f0, f1, step)) + [f1]:
             v = fn(f); d = self.Rot(f) @ Vector((v[1], v[0], v[2])).normalized(); p = self.shoulder(S, f) + d * (A.FIST + v[3]); out.append((f, ("at", p.x, p.y, p.z), "auto"))
         return out
-    def calm(self, S, spans, step=2):
-        """spans = [(f0, f1, back)]: an arm that passes straight over the head would spin round its own length: cancel that, let it out slowly until `back`"""
+    def calm(self, S, spans, step=2, short=False):
+        """spans = [(f0, f1, back)]: an arm that passes straight over the head would spin round its own length: cancel that, let it out slowly until `back`.
+           short = let it out the shortest way round (to the nearest full turn), so the arm does not spin back while he holds still"""
         K = []
         for f0, f1, back in spans:
             acc = 0; K.append((f0, 0)); r = self.rolls(S, f0, f1)
             for i, x in enumerate(r):
                 acc -= x
                 if (i + 1) % step == 0 or i == len(r) - 1: K.append((f0 + i + 1, acc))
-            K.append((back, 0))
+            K.append((back, 360 * round(acc / 360) if short else 0))
         self.twist(S, sorted(K)); return K
     def head(self, keys, air=(), step=3):
         """keys = (frame, (lean, turn left, tilt right)[, how]) in the room, counted on like the chest. air = [(f0, f1, [(frame, (lean, turn, tilt))])]:

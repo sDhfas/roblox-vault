@@ -91,6 +91,10 @@ updated: 2026-12-22
 - [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
+00000. **Flame Arrow, new wind-up: waiting for the user's pick (2026-12-22, 23:45).** He asked for both looks and said "wait for my approval to proceed". Clips: `References/Media/Flame Arrow 1 lava fire.mp4` and `Flame Arrow 2 see-through fire.mp4`.
+    - It is in the open place but **not saved** (last saved version: 364).
+    - After his pick: set `KaiData.Flame.Look`, test stun, 1.4x size and a second viewer, save, tell him to publish. See [[Flame Arrow]].
+    - Then fix the same leg clipping in Dismantle, Cleave, the M1s and the get-up ([[Bugs]] #88).
 0000. **Sukuna's cuts, check first next time (2026-12-22):**
     - **Look at the backflip slash (4th M1) in the game.** It runs without errors and carries him back 4 studs, but nobody has looked at it in Roblox yet: the user had to go.
     - Listen to the new sounds. Test with a second player, on a phone and in a real round.

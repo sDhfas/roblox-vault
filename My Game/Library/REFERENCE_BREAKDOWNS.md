@@ -273,6 +273,47 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Glint, then the whole picture white and black for 2 to 6 frames (45.7 to 46.4 s). Things fall apart half a second after the line (68.6 to 69.15 s) | the eye sees the cut first, the damage after | `ink()` on contact only, lines hang in the air and flare up at the throw | Cleave, Dismantle |
 
 ---
+## 10 Sukuna flame scene, extended (anime)
+`REF fuga anime extended.mp4`, 24.7 s, 640 x 360, sent 2026-12-22 for [[Flame Arrow]]. Careful: some shots are Jogo's hands, not Sukuna's (dark bands on the wrists = Sukuna).
+![[ref_fuga_anime.jpg]]
+
+| Technique | Why it works | How we do it | Who gets it |
+|---|---|---|---|
+| The body stands still, only the burning hand sweeps from the belly to the hip (1.5 to 2.1 s) | calm = he is in control | chest turns, feet don't move | Flame Arrow, every slow cast |
+| One palm hangs over the fire, the other comes up under it (8.4 s) | the fire looks held, not stuck on | hands follow the surface of the ball | Flame Arrow |
+| Hands pulled apart: a braided rope stands between them, then it is HELD for 0.8 s (9.2 to 10 s) | one clear picture people remember | `Braid` between both fists, 12 frames of nothing | Flame Arrow |
+| The other hand hooks the fire off the fingertips and draws it back (19.4 s) | the arrow comes out of the fire, it doesn't just appear | arrow grows while the arm goes back | Flame Arrow |
+| It swells, then collapses into a small hard arrowhead (19.8 to 20.3 s) | big, then small and dense = power | size curve with one overshoot, burst | every charge move |
+
+---
+## 11 Sukuna's fire arrow (Roblox)
+`REF fuga roblox fire arrow.mp4`, 29.8 s. Same request.
+![[ref_fuga_roblox.jpg]]
+
+| Technique | Why it works | How we do it | Who gets it |
+|---|---|---|---|
+| One arm up over the head in 0.5 s, down onto the other in 0.1 s | slow up, fast down = weight | keys 48 to 89 up, 89 to 96 down | Flame Arrow |
+| Rings of fire on the floor from the first second | shows from far away that something is coming | `Swirl` drawing | Flame Arrow, domains |
+| Big four-point stars, white, gold and black, in the sky while he forms it | feels bigger than him | `K.star` | not used yet |
+| Thin white line through the picture just before the arrow is there (12.4 s) | tells the eye where to look | glint on the crush | Flame Arrow |
+| The arrow is held for five seconds | the threat is the hold, not the shot | 0.75 s in our game, people have to play | Flame Arrow |
+
+**Not copied:** his hands roll round and round each other. On our figure that looks like a little dance (Rule 21).
+
+---
+## 12 Fuga VFX showcase, Ako_Shiba
+`REF fuga vfx showcase.mp4`, 16.7 s, 1280 x 720. The user sent a picture out of this one: "the arrow looks better like this in this photo i like this a lot".
+![[ref_fuga_showcase.jpg]]
+
+| Technique | Why it works | How we do it | Who gets it |
+|---|---|---|---|
+| The arrow is a white-hot V with a yellow edge, nothing else | readable from any distance | `Bolt` drawing, solid | Flame Arrow, look "clear" |
+| Broad yellow strokes circle him on the floor and get wider with the draw | everything turns round him | `Swirl`, grows until the release | Flame Arrow, look "clear" |
+| Long thin lines whip over the floor far outside the circle | speed and size for free | streaks in `Swirl` | big casts |
+| The haze is orange and see-through, the lines are bright and hard | depth without mud | thin fire, solid heart | look "clear" |
+| After the shot both arms stay in one long line for 0.5 s (8.45 to 9.2 s) | the follow-through sells the force | release pose held 18 frames | Flame Arrow |
+
+---
 ## Contradictions between the videos
 - **Calm or constant fire?** Purple Orb and Beam wait before the hit, Excalibur and Astra never rest. We follow the calm ones: in a real fight people have to read the attack.
 - **Soft glow or flat shapes?** Atomic, Orb and Excalibur use a lot of soft glow. Our style is flat (Rule 18). Take their timing, not their glow.
