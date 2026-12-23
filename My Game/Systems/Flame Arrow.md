@@ -22,7 +22,8 @@ Sukuna's move 3. Written down from the live game (scripts + test casts, place ve
 - **Look:** `KaiData.Flame.Look = "clear"` (see-through fire, the outline of an arrow inside flames, the one the user liked). `"solid"` is the lava look. `Clear = 0.46` is how thin the fire is.
 - **What makes him less stiff:** the order of the body. Feet, then hips, then chest, then arms, then hands; the spine bends one way while he gathers and the other way when he crushes the ball; he breathes with it. No joint starts together with another one. Checked with `stiff8.py`.
 - The beats are the same as before: fist, ribbon, second arm, palm on the fire, giant ball, crushed to a point, rope, arrow, aim, release.
-- **Not tested yet:** 1.4x size close up, a stun in the middle of it.
+- **Tested by numbers** (2026-12-23, 06:05, the PC's screen was off): 38 damage from 40 and from 6 studs away, also at 1.4x size. Stunned after 0.5, 2, 4, 5.5 and 6.9 s, role taken away, killed: no damage, he can walk again at once, no errors.
+- **Not seen yet:** how a broken-off cast looks, 1.4x size close up.
 
 - **How it hooks in** (no file of Ac3sz is edited): `Shared.FugaForge` replaces `FugaFX.Draw` when the game starts, `KaiData.FlameTimes` writes the new times into `SukunaData.Flame` on the server and on every screen. The caption uses `Shared.SukunaChant`.
 - **Files:** `Assets/Animation/v8/fuga10.py` (first tries: `fuga8.py`) + `clips/Flame.blend`, `Assets/Animation/v8/game scripts/FugaForge.lua`, `Assets/VFX/Fuga Orb/`.

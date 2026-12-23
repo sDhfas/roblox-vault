@@ -18,7 +18,7 @@
 14. **Risks nobody has checked:** phones, 10 to 60 players, real delay, long sessions.
 15. **Next steps:** publish to a private test server, play three rounds with friends (one on a phone), watch the developer console, then decide.
 
-## Added at 06:00, after the four new classes went in
-- Place version **401** = optimization + four new classes + the other Claude's aura system. Not published. Version 384 is the one without the new classes.
+## Added at 06:25, after the four new classes went in
+- Place version **403** = optimization + four new classes + the other Claude's aura system. Not published. Version 384 is the one without the new classes.
 - One more real problem found and fixed: effects of all characters piled up while a player's window was minimized (over 1,700 blocks after 28 casts, now 0).
 - Verdict stays **NEEDS ADDITIONAL TESTING**, for the same reasons: phone, real delay, full server, saving. New on that list: nobody has seen Mechamaru's effects in Roblox yet, and nobody has listened to the new sounds.

@@ -1,4 +1,4 @@
-# Tests of the four new classes (2026-12-23, 01:30 to 05:30)
+# Tests of the four new classes (2026-12-23, 01:30 to 06:25)
 
 Written down from the reports of the test scripts in `../harness`. All in Studio, simulated players on one PC, no real internet.
 
@@ -25,3 +25,9 @@ Also: holding and letting go of Charged Beam (19.4 damage for a short hold), sec
 
 ## Most blocks on the screen at once, low graphics
 Choso 173, Mechamaru 257, Ryu 258, Kashimo 374. Afterwards 0.
+
+## 06:22, version 403, after the new punches
+Every move and every combo once against the dummy: Ryu 20 / 5 x 5 / 40, Kashimo 18 / 20 / 14 + 10 / 4 x 11, Choso 22 / 9 x 3 / 26 / 28, Mechamaru 20 / 4 x 7 / 14 / 44, punches 6 6 7 13 and 7 7 8 14. All as in the data files, walk speed and turning back to normal, console clean. (Charged Beam not in this run: nothing of it was changed.)
+
+## Flame Arrow, 06:05
+38 damage from 40 and 6 studs away, the same at 1.4x size. Stunned after 0.5, 2, 4, 5.5 and 6.9 s, role taken away after 4 s, killed after 4 s: no damage, normal walking right after, nothing left, console clean.

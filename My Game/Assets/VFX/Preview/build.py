@@ -25,7 +25,8 @@ for f in sorted(os.listdir("clips")):
 L.append("}")
 s = ("FILM = true\n" if E("FILM") else "") + open(HERE + "/mock.luau").read()      # FILM=1: every 60th of a second, for film.c
 for m in mods: s += '\nmodule("%s", function(script, require)\n%s\nend)\n' % (m, open(SRC + m + ".lua").read())
-s += "\n".join(L) + "\n" + open(sim).read()
+first, rest = open(sim).read().split("\n", 1)      # line 1 says which class it is, then what all sims share, then its casts
+s += "\n".join(L) + "\n" + first + "\n" + open(HERE + "/sim_head.luau").read() + rest
 open(TMP + "/sim.luau", "w").write(s)
 r = subprocess.run([LUAU, TMP + "/sim.luau"], capture_output=True, text=True); t = r.stdout
 open(out, "w").write(t); head = [l for l in t.splitlines() if not l.startswith(("P ", "S "))]; print("\n".join(head[:40])); print(r.stderr[:1500])

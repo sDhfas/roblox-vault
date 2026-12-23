@@ -14,7 +14,7 @@ updated: 2026-12-23
 - Full details → [[Game Idea]]
 
 ## What's done
-- [x] **[[Four New Classes]]** (2026-12-23, place version 401, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, in the class roll. Waiting for the user's look.
+- [x] **[[Four New Classes]]** (2026-12-23, place version 403, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, own M1 combos, in the class roll. Waiting for the user's look.
 - [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
 - [x] **[[Aura System]]** (2026-12-23, place version 390, **not published**): 20 auras, 4 crates, a meter that fills from damage to Sukuna, G turns the aura on. Crates are not on sale yet.
 - [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
@@ -100,10 +100,11 @@ updated: 2026-12-23
     - The user should listen to the 21 new sounds and look at all 20 auras. Phone test.
     - Idea he hasn't answered yet: should every player get one free aura to start with?
 00000. **From the night of 2026-12-23, for the user:**
-    - **Look at Mechamaru in the game** (dev button above the hotbar). His effects were only seen in a preview, the PC's screen was off. Then the other three.
+    - **Look at Mechamaru in the game** (dev button above the hotbar). His effects were only seen in a preview, the PC's screen was off. Then the punches of all four.
+    - **Yes or no:** own fighting stances for the four new classes. Ready, but they need one line in `RigAnimator`, which belongs to the other Claude. Picture and details: [[Four New Classes]].
     - Listen to the sounds of the four new classes, tell Claude which ones are wrong.
-    - Flame Arrow, third body: is it loose enough now? `References/Media/Flame Arrow 3 flowing body.mp4`. Not tested yet: 1.4x size close up, stun in the middle.
-    - **Publish** (only the user does that). Version 401 also holds the aura system of the other Claude, whose shop still says NOT ON SALE YET.
+    - Flame Arrow, third body: is it loose enough now? `References/Media/Flame Arrow 3 flowing body.mp4`. Damage, 1.4x size and being stunned in the middle are tested by numbers, how a broken-off cast looks is not.
+    - **Publish** (only the user does that). Version 403 also holds the aura system of the other Claude, whose shop still says NOT ON SALE YET.
     - Then the leg clipping in Dismantle, Cleave, the M1s and the get-up ([[Bugs]] #88), and the open points in `optimization/known-issues.md`.
 0000. **Sukuna's cuts, check first next time (2026-12-22):**
     - **Look at the backflip slash (4th M1) in the game.** It runs without errors and carries him back 4 studs, but nobody has looked at it in Roblox yet: the user had to go.

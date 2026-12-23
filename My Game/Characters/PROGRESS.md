@@ -20,7 +20,7 @@
 | Ryu Ishigori | Rare (15 %) | Reggie |
 | Kashimo | Legendary (5 %) | Yuki |
 
-## Checklist (finished 2026-12-23, 06:00, place version 401)
+## Checklist (finished 2026-12-23, 06:25, place version 403)
 | | data + server | effects | clips | sounds | icons | tested alone | tested with 5 players |
 |---|---|---|---|---|---|---|---|
 | Ryu | yes | yes, looked at | yes | yes (chosen by measuring, not by ear) | yes | 28 of 28 | yes |
@@ -39,14 +39,15 @@ death while winding up. Checked each time: damage on the dummy exactly once and 
 - Mechamaru, found with the preview: his gun folded up while it was still firing, the square frames flew the wrong way, one beam was drawn twice, the blasts were too small. Ryu's second muzzle ring was behind him. Fixed (version 400).
 
 ## Versions
-384 before the characters, 393 Ryu + Kashimo, 395 + Choso, 397 + Mechamaru, 400 last fixes, **401 the same without the test scripts**. Not published.
+384 before the characters, 393 Ryu + Kashimo, 395 + Choso, 397 + Mechamaru, 400 last fixes, 401 the same without the test scripts, 402 own M1 combos for Ryu and Kashimo (they had Yuki's and Sukuna's first three hits before), **403 straight punches go straight, every hit starts where the last one stops**. Not published.
 
 ## Not verified
-- Mechamaru's effects and the last change to the wind-up rings (they get brighter towards the player) in Roblox itself.
+- Mechamaru's effects, the punches of all four and the last change to the wind-up rings (they get brighter towards the player) in Roblox itself. In the preview (`Assets/VFX/Preview`) all of it was looked at.
 - All sounds by ear.
 - Phones, real internet delay, 10 or more players, how strong they feel to real players.
 - Medium and low graphics: counted (at most 374 blocks at once on low), not looked at.
 
 ## Exact next action
 1. With the screen on: Play, dev button "Mechamaru", all four moves and the M1s from behind and from the side. Then the sounds.
-2. The user's opinion on all four, then changes. Numbers and colours: see [[Four New Classes]], "Where things are".
+2. If the user says yes to own fighting stances: `STANCE_OF` in `RigAnimator` gets `RyuIshigori = "Ryu", HajimeKashimo = "Kashimo", Choso = "Choso", Mechamaru = "Mecha"`, `AnimClips` copies the four from `BlenderStances` into `CombatClips.Stance` (`Assets/Animation/v9/game scripts/BlenderStances.lua`).
+3. The user's opinion on all four, then changes. Numbers and colours: see [[Four New Classes]], "Where things are".
