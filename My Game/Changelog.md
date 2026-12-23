@@ -6,6 +6,11 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 (22:50) — Second look at the eight training videos (Library)
+- Same eight videos as in the entry "Library from eight training videos", this time only what was missing: body animation, how the shapes are built, how fast they grow and die, Blender or Roblox. Five new picture sheets (`ref2_...`).
+- Where it is: "Second look" under every video in [[REFERENCE_BREAKDOWNS]] plus the building plan at the end, principles 12 to 17 and five timing rows in [[ANIMATION_PRINCIPLES]], the growth table in [[VFX_PRINCIPLES]], six new lines in the two checklists.
+- Small correction: the Comet slash lives 1.1 to 1.3 s, not exactly 1 s.
+- Nothing in the game was changed.
 ### 2026-12-22 (23:45) — Flame Arrow: slow new wind-up with a giant ball, two looks. NOT SAVED, waiting for the user's pick
 - **Why** (user, with three clips): "copy the hand movements", "make him form the arrow in his hands and then release it", "slow and mythotical like hes forming up a giant ball of death aimed at his greatest enemy", "make sure he also is balanced", "the legs are looking goofy they are like clipping within the body", "a weird little leprecaun dance" (now Rule 21).
 - **Animation:** 6.1 s until he lets go (was 2.1 s). Fist, ribbon of fire, the other arm goes up, one step, the palm comes down on the fire, a giant ball grows between his palms and pushes them apart, he crushes it to a point, pulls it into a rope, the rope becomes the arrow, he aims, he lets go. Feet planted from 1.4 s on.
