@@ -98,6 +98,8 @@ updated: 2026-12-23
     - Done on 2026-12-23: prices, the four products, one free Zenin crate for everybody, dev menu.
     - Before publishing: questionnaire (paid random items) and mesh permissions ([[Bugs]] #89, together with #85).
     - The user should look at all 20 auras (DEV: AURAS in the lobby) and listen to their sounds. Phone test.
+    - G works again since version 420 ([[Bugs]] #97), the user's word on it: "awesome".
+    - The Robux from the crates go to inthecenterofsolace's account, because the game belongs to it.
     - After publishing: look at the shop with an account that is no dev and check that saving works, before the first player pays.
 00000. **From the night of 2026-12-23, for the user:**
     - **Look at Mechamaru in the game** (dev button above the hotbar). His effects were only seen in a preview, the PC's screen was off. Then the punches of all four.

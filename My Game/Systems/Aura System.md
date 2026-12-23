@@ -102,6 +102,7 @@ Definition in `Auras`, a place and a chance in `Odds.Crates`, an icon in `Icons`
 - **Decoration only:** all 20 auras turned on, once standing still and once punching. The own arm goes 2.7 studs forward, no hand, fist, dog or weapon of an aura moves with it. With a boss in a real round: bonuses exactly as before, nothing drawn on him, nothing that can be hit or touched.
 - **The real G key** (after [[Bugs]] #97): all 20 auras, after dying, after a round, while sprinting. With three clients, two rounds in a row, a script pressed the same key binding.
 - **Speed:** all 20 auras on at once with all turn-on effects: 60 frames per second on Ac3sz's PC.
+- **Trying it alone:** FORCE START with one player always makes you the boss, and the boss has no aura. Press G in the lobby instead (developers need no full meter there) or play with two.
 - **Not tested:** a phone, a live server, real Robux, ten real players, how it all sounds (measured, not heard).
 
 Test tools (Studio only, `ServerStorage.DevTools`): `AuraDebug` (peek / meter / use / wear / off), `CrateDebug` (give / open / equip / snapshot / policy / wipe), `PurchaseDebug`. In the game, developers have the dev menu (above) and can press G in the lobby.
