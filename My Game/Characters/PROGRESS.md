@@ -20,26 +20,33 @@
 | Ryu Ishigori | Rare (15 %) | Reggie |
 | Kashimo | Legendary (5 %) | Yuki |
 
-## Checklist
-| | data + server | effects | clips | sounds | icons | tested alone | tested with 4 players |
+## Checklist (finished 2026-12-23, 06:00, place version 401)
+| | data + server | effects | clips | sounds | icons | tested alone | tested with 5 players |
 |---|---|---|---|---|---|---|---|
-| Ryu | yes | yes, looked at | yes | yes (chosen by measuring, not by ear) | yes | 28 of 28 | open |
-| Kashimo | yes | yes, looked at | yes | same | yes | 28 of 28 | open |
-| Choso | yes | yes, looked at | yes | same | yes | 28 of 28 | open |
-| Mechamaru | yes | written, **not looked at in the game yet** (the screen of the PC was off, Studio draws nothing then) | yes | same | yes | 28 of 28 | open |
+| Ryu | yes | yes, looked at | yes | yes (chosen by measuring, not by ear) | yes | 28 of 28 | yes |
+| Kashimo | yes | yes, looked at | yes | same | yes | 28 of 28 | yes |
+| Choso | yes | yes, looked at | yes | same | yes | 28 of 28 | yes |
+| Mechamaru | yes | yes, only looked at in the preview (`Assets/VFX/Preview`), **not in Roblox**: the screen of the PC was off, Studio draws nothing then | yes | same | yes | 28 of 28 | yes |
 
 "Tested alone" = one-player Play, for each of the 4 moves: normal cast, six casts at once, stunned while winding up, knocked while winding up, class changed while winding up, nonsense as aim,
 death while winding up. Checked each time: damage on the dummy exactly once and exactly as planned, nothing left in the effects folder, walk speed back to 16, not anchored, not stuck as busy.
 
+"With 5 players" = a real round against a real Sukuna: all 16 moves and all four M1 combos do exactly their damage, the others see them, no damage to friends, clean end of the round, class roll (4,000 rolls), no errors, the anti-cheat never struck. Results: `optimization/test-results/2026-12-23-new-classes.md`.
+
 ## Found on the way
 - Lightning Burst: a stun during its wind-up still let the first strike through (11 damage). Fixed (version 393).
 - Effects of **every** character piled up while a player's window is minimized (nothing is drawn, so nothing ever ended). Fixed in `MoveVFX` and `CastKit` (version 397).
+- Mechamaru, found with the preview: his gun folded up while it was still firing, the square frames flew the wrong way, one beam was drawn twice, the blasts were too small. Ryu's second muzzle ring was behind him. Fixed (version 400).
 
 ## Versions
-384 before the characters, 393 Ryu + Kashimo, 395 + Choso, 397 + Mechamaru.
+384 before the characters, 393 Ryu + Kashimo, 395 + Choso, 397 + Mechamaru, 400 last fixes, **401 the same without the test scripts**. Not published.
+
+## Not verified
+- Mechamaru's effects and the last change to the wind-up rings (they get brighter towards the player) in Roblox itself.
+- All sounds by ear.
+- Phones, real internet delay, 10 or more players, how strong they feel to real players.
+- Medium and low graphics: counted (at most 374 blocks at once on low), not looked at.
 
 ## Exact next action
-1. Four-player test with the new classes (`NightTest`), class roll, the old classes again.
-2. Look at Mechamaru's effects in the game (all four moves, side camera and from behind).
-3. Remove the test scripts from the place: `ServerScriptService.NightTest`, `StarterPlayerScripts.NightTestClient`, `ReplicatedStorage.NightHarness`.
-4. Notes in the vault, save.
+1. With the screen on: Play, dev button "Mechamaru", all four moves and the M1s from behind and from the side. Then the sounds.
+2. The user's opinion on all four, then changes. Numbers and colours: see [[Four New Classes]], "Where things are".

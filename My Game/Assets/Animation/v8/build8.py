@@ -1,5 +1,5 @@
 # build8.py -- makes the .blend files of Sukuna's clips from the key lists. From then on the .blend is the original: open it, move the controls, run export8.py.
-import sys, r6lib as A, sukuna8, dismantle8, cleave8, held8, fuga8, inspect7 as I
+import sys, r6lib as A, sukuna8, dismantle8, cleave8, held8, fuga10 as fuga8, inspect7 as I
 from types import SimpleNamespace as NS
 def save(t, cuts, hits, exits, limbs): A.save("clips/%s.blend" % t.name, t, cuts, hits, exits, limbs); s = A.stats(t.act); print(t.name, t.end, "frames,", s["keys"], "keys,", s["not_bezier"], "not Bezier")
 if __name__ == "__main__" and sys.argv[1:] == ["Flame"]:          # only this one: the other .blend files stay as they are

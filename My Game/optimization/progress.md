@@ -6,7 +6,7 @@
 
 ## Where things are
 - Place: Cursed Throne: Jujutsu Showdown (92799164919819), Team Create. **Full backup = place version 377**. After the optimization, before the new characters: **version 384**.
-- Every script: git repository in the cloud workspace (`/home/claude/game`); copies as zip in `baseline/` (377) and `checkpoints/` (384).
+- Every script: git repository in the cloud workspace (`/home/claude/game`); copies as zip in `baseline/` (377) and `checkpoints/` (384, 401).
 - Another Claude (Godzill0102's) is building an aura system in the same place tonight: `Shared.Aura`, `Shared.AuraFX`, `AuraService`, `AuraCrateService`, `PurchaseService`, small lines in Main, MoveService, StatusService, DamageService, CasterKit, YukiService, ReggieService, MoveController. Never overwrite those. Every edit is a small find-and-replace on the CURRENT source.
 
 ## Done
@@ -14,6 +14,9 @@
 - 00:20 Flame Arrow v10: the whole body moves now, 7.2 s instead of 6.1. Version 377.
 - 00:45 Batch 1 (`audits/audit.md`): round loop survives errors, message limits, wheel on the clients, wind takes turns, graphics tiers, leaks. Version 379.
 - 01:00 Batch 2: a fallen sorcerer is no longer counted as alive (the "N sorcerers left" line and the HUD were one too high). Real rounds with four simulated players: 48 checks passed, 0 failed (`test-results/`). Version 384.
+- 01:10 to 05:45 The four new characters (`My Game/Characters/PROGRESS.md`). On the way: effects of all characters no longer pile up while a window is minimized (version 397).
+- 05:20 The old classes once more with four players, after everything: 46 of 48. Both misses only because the PC's screen was off and Studio drew nothing (`test-results/2026-12-23-new-classes.md`).
+- 05:55 Test scripts out of the place, saved as **version 401**. All scripts of that version: `checkpoints/scripts_v401.zip`. The test scripts and how to use them again: `harness/`.
 
 ## Exact next action
-Optimization: only the leftovers in `known-issues.md`. Now: the four new characters (`My Game/Characters/PROGRESS.md`).
+Nothing open here. Leftovers: `known-issues.md`. The user: look at it, publish.

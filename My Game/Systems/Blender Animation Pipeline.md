@@ -17,6 +17,13 @@ Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLE
 >   - `dance8.py`: how often he bobs, rocks, nods, steps (Rule 21).
 > - `Take.hips` in `air8.py` now moves the hips to where both legs fit at full length. Get him low by putting the feet wide apart, not with crouch. `TURN = 8` lets the legs turn with the chest.
 
+> [!important] Newer still: `Assets/Animation/v9/` (2026-12-23, the 28 clips of [[Four New Classes]]). Same rig and rules as v8, complete in itself:
+> - `ryu9.py`, `kashimo9.py`, `choso9.py`, `mecha9.py`: one function per clip. Copy one of them for a new character.
+> - `python3 run9.py <file> [clip]` builds in Blender, saves `clips/<Clip>.blend`, runs all checks and makes the picture sheet. `python3 export9.py <file> <ModuleName> "<Person>" <folder>` writes the Lua module.
+> - Helpers in `ryu9.py`: `N` (the normal stance every clip starts and ends in), `shiver` (small shaking while he holds something back), `mix`.
+> - M1 combos: each clip starts in the pose the one before has after 0.45 s, or the chain jerks.
+> - `Assets/Animation/v8/stiff8.py`: does everything start and stop at the same moment? That is what "stiff" means.
+
 ## The three problems that were found and fixed (2026-12-22)
 | Problem | Proof | Fix |
 |---|---|---|

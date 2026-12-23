@@ -14,6 +14,8 @@ updated: 2026-12-23
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **[[Four New Classes]]** (2026-12-23, place version 401, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, in the class roll. Waiting for the user's look.
+- [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
 - [x] **[[Aura System]]** (2026-12-23, place version 390, **not published**): 20 auras, 4 crates, a meter that fills from damage to Sukuna, G turns the aura on. Crates are not on sale yet.
 - [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
 - [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
@@ -97,10 +99,12 @@ updated: 2026-12-23
     - Before publishing: questionnaire (paid random items) and mesh permissions ([[Bugs]] #89, together with #85).
     - The user should listen to the 21 new sounds and look at all 20 auras. Phone test.
     - Idea he hasn't answered yet: should every player get one free aura to start with?
-00000. **Flame Arrow, new wind-up: waiting for the user's pick (2026-12-22, 23:45).** He asked for both looks and said "wait for my approval to proceed". Clips: `References/Media/Flame Arrow 1 lava fire.mp4` and `Flame Arrow 2 see-through fire.mp4`.
-    - It is in the open place but **not saved** (last saved version: 364).
-    - After his pick: set `KaiData.Flame.Look`, test stun, 1.4x size and a second viewer, save, tell him to publish. See [[Flame Arrow]].
-    - Then fix the same leg clipping in Dismantle, Cleave, the M1s and the get-up ([[Bugs]] #88).
+00000. **From the night of 2026-12-23, for the user:**
+    - **Look at Mechamaru in the game** (dev button above the hotbar). His effects were only seen in a preview, the PC's screen was off. Then the other three.
+    - Listen to the sounds of the four new classes, tell Claude which ones are wrong.
+    - Flame Arrow, third body: is it loose enough now? `References/Media/Flame Arrow 3 flowing body.mp4`. Not tested yet: 1.4x size close up, stun in the middle.
+    - **Publish** (only the user does that). Version 401 also holds the aura system of the other Claude, whose shop still says NOT ON SALE YET.
+    - Then the leg clipping in Dismantle, Cleave, the M1s and the get-up ([[Bugs]] #88), and the open points in `optimization/known-issues.md`.
 0000. **Sukuna's cuts, check first next time (2026-12-22):**
     - **Look at the backflip slash (4th M1) in the game.** It runs without errors and carries him back 4 studs, but nobody has looked at it in Roblox yet: the user had to go.
     - Listen to the new sounds. Test with a second player, on a phone and in a real round.

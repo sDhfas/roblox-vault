@@ -6,6 +6,15 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (night) — Four new classes, a night of optimization, Flame Arrow with a moving body. Place version 401, not published
+- **Four new classes** (user, 00:47): **Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru.** 16 moves, 28 new body clips made in Blender, retro block effects, everything decided by the server, in the class roll. Full note with all numbers: [[Four New Classes]].
+- **Class roll:** the odds of the rarities did not change. The new ones share their rarity, so Mai, Reggie and Yuki come out less often than before.
+- **Flame Arrow, third body** (user, 00:02: "He still looks very stiff in that animation"): hips, chest, head and arms start one after the other now, he sinks and rises with the ball, 7.2 s instead of 6.1. See-through fire, the look he liked. Clip: `References/Media/Flame Arrow 3 flowing body.mp4`. See [[Flame Arrow]].
+- **Optimization** (user's "Master prompt: autonomous optimization"): an error in a round no longer stops the server for good, limits on all messages from players, Sukuna's wheel costs the server nothing any more, leaks closed, fallen players are not counted as alive any more. Everything with numbers: `optimization/final-report.md`.
+- **Also fixed:** effects of all characters piled up while a player's window was minimized ([[Bugs]] #91).
+- **Tested** with simulated players: 48 of 48 checks with the old classes before the new ones came in, then 42 of 43 with the four new ones and 46 of 48 with the old ones again. The three misses all come from the PC's screen being off (nothing gets drawn then), not from the game. **Never seen in Roblox:** Mechamaru's effects.
+- **Backups:** version 377 before everything, 384 after the optimization and before the new classes.
+
 ### 2026-12-23 (00:30) — Aura system: 20 auras, 4 crates, meter, G. Place version 390, not published
 - **What** (user's prompt "Complete aura, crate & awakening system"): sorcerers wear an aura, fill a meter by hurting Sukuna, and G turns the aura on for 15 s. Full note: [[Aura System]].
 - **Changed on the way** (user): "drop the g moves i just wabted g to be how you use the aura". So no G attacks.

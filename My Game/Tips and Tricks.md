@@ -101,3 +101,11 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 
 ## Energy round a body
 - **Let every face look inwards.** Roblox doesn't draw the back of a face, so only the half behind the body is visible, from every side. It looks like the auras in the anime and never covers the character.
+
+## Effects without Studio, and with the screen off (2026-12-23)
+- **Studio draws nothing while the PC's screen is off or its window is minimized.** RenderStepped never fires, pictures and videos fail, the camera says 1 x 1. The server, Heartbeat and all damage tests keep working. So: tests with numbers at night, looks only with the screen on.
+- **An effect that only lives on RenderStepped never ends in a minimized window.** Everything that moves or removes blocks needs a second heart: if no frame came for 0.25 s, go on with Heartbeat (see the end of `MoveVFX` and `CastKit`).
+- **See an effect without Roblox:** `Assets/VFX/Preview/` runs the real effect module in a tiny copy of Roblox (`mock.luau`) with the real animation and draws the blocks as a picture sheet. Good for shape, place, size and timing. Not for light, glow and sound. It found three mistakes in ten minutes that a playtest had not shown (a gun folding up while it fires, rings flying the wrong way, a beam drawn twice).
+- **Rings along a shot:** `P.ring(CFrame.lookAt(a, b) * CFrame.Angles(math.pi / 2, 0, 0))` has its up side pointing backwards. Offsets along the shot are negative.
+- **Things in the hand (staff, gun arm): one model, one owner.** Three copies (back, hand, air) that are shown and hidden end up doubled or gone after a death. One model that knows where it hangs can't.
+- **Testing every new move the same way:** normal, six presses at once, stunned, knocked, class changed, nonsense as aim, killed, all during the wind-up. Then look for: damage exactly once, nothing left in the effects folder, walk speed back, not anchored, not stuck.

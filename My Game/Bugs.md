@@ -17,10 +17,14 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 89 | The 174 aura and crate meshes (v390) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio. Not checked: other players in a live server | Join the published game with an account that is neither of the two and open the aura shop. Empty crate pictures = no permission: paste `Assets/VFX/Flame/aura_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions, together with the list of #85 | MoveFX.Aura | Medium until checked live | 2026-12-23 |
 
 ## Fixed
-Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 91.
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 95.
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 94 | Ryu's second muzzle ring appeared behind him instead of in front of him | Sign turned round in `RyuFX`. Found with the new effect preview (`Assets/VFX/Preview`) | 2026-12-23 |
+| 93 | Kashimo's Lightning Burst: a stun during the wind-up still let the first strike through (11 damage) | Every strike checks that the wind-up was not broken (`KashimoService`). Never in a published version | 2026-12-23 |
+| 92 | "N sorcerers left" was one too high after somebody fell | `EncounterService` leaves the fallen one out when it counts | 2026-12-23 |
+| 91 | While a player's window was minimized, the effects of everybody's moves piled up on his PC (over 1,700 blocks after 28 casts) and only went away when he opened it again | Nothing is drawn then, so the effects never ended. `MoveVFX` and `CastKit` go on without drawing now. Measured again: 0 left | 2026-12-23 |
 | 90 | Opening an aura crate threw an error every frame after the reveal (the rays were deleted, their loop kept running) | The loop checks that the rays still exist. Found in the first test, never in a saved version | 2026-12-23 |
 | 59 | Sukuna's head twitched after Cleave's throw | It was a neck crack plus a quick jump into his stance. Both out: one slow turn, the clip hands over to the stance while he still moves (`exit` / `out` in SukunaClips) | 2026-12-22 |
 | 58 | Slash drawings burned out into white light bars | Neon at full white glows too much. Drawn at a grey tint, white only for the first 0.03 s. Impact frames can't overlap any more | 2026-12-22 |

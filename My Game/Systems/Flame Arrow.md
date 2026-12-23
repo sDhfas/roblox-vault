@@ -14,26 +14,18 @@ Sukuna's move 3. Written down from the live game (scripts + test casts, place ve
 
 > [!tip] This move is the quality bar for every effect: [[VFX Standard (Fuga style)]]
 
-## New wind-up (2026-12-22, 23:45), waiting for the user's pick
-> [!warning] In the open place, not saved. Everything below this section describes version 364.
+## New wind-up (2026-12-23, 00:20), in the place since version 377
+> [!note] Third version of the body, after "He still looks very stiff in that animation" and "i like how the forming looks". Everything below this section describes version 364. Damage, range and cooldown are the same.
 
-- **Time:** 6.1 s instead of 2.1 s. One number: `KaiData.Flame.Windup`. Animation, fire and sounds stretch with it.
-- **Off again:** `KaiData.Flame.New = false`.
-- **Look:** `KaiData.Flame.Look = "solid"` (lava) or `"clear"` (see-through, arrow of light, floor swirl). `Clear = 0.46` is how thin the fire is.
-
-| Time | Beat |
-|---|---|
-| 0.4 | left fist alight, he draws the ribbon of fire round himself |
-| 1.0 | the other arm goes up, burning; one step forward, then the feet stay planted |
-| 1.6 | that palm comes down on the fire |
-| 1.6 to 3.6 | a giant ball grows between his palms, stones lift off the floor, it beats twice like a heart |
-| 3.8 to 4.2 | he crushes it to a point: glint, wind ring |
-| 4.4 | pulled apart: the rope |
-| 4.9 to 5.4 | the rope becomes the arrow |
-| 6.1 | he lets go |
+- **Time:** 7.2 s until he lets go (6.1 s the evening before, 2.1 s in the beginning). One number: `KaiData.Flame.Windup`. Animation, fire and sounds stretch with it.
+- **Off again:** `KaiData.Flame.New = false`, or place version 364.
+- **Look:** `KaiData.Flame.Look = "clear"` (see-through fire, the outline of an arrow inside flames, the one the user liked). `"solid"` is the lava look. `Clear = 0.46` is how thin the fire is.
+- **What makes him less stiff:** the order of the body. Feet, then hips, then chest, then arms, then hands; the spine bends one way while he gathers and the other way when he crushes the ball; he breathes with it. No joint starts together with another one. Checked with `stiff8.py`.
+- The beats are the same as before: fist, ribbon, second arm, palm on the fire, giant ball, crushed to a point, rope, arrow, aim, release.
+- **Not tested yet:** 1.4x size close up, a stun in the middle of it.
 
 - **How it hooks in** (no file of Ac3sz is edited): `Shared.FugaForge` replaces `FugaFX.Draw` when the game starts, `KaiData.FlameTimes` writes the new times into `SukunaData.Flame` on the server and on every screen. The caption uses `Shared.SukunaChant`.
-- **Files:** `Assets/Animation/v8/fuga8.py` + `clips/Flame.blend`, `Assets/Animation/v8/game scripts/FugaForge.lua`, `Assets/VFX/Fuga Orb/`.
+- **Files:** `Assets/Animation/v8/fuga10.py` (first tries: `fuga8.py`) + `clips/Flame.blend`, `Assets/Animation/v8/game scripts/FugaForge.lua`, `Assets/VFX/Fuga Orb/`.
 - **References:** [[REFERENCE_BREAKDOWNS]] 10 to 12.
 
 ## What it does
