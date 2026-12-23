@@ -18,4 +18,4 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Sukuna Cuts]] | Waiting for review | KaiService, KaiClient, Shared.KaiData / KaiFX / SukunaClips / Ragdoll / GetUpClip | Dismantle, Cleave, last M1, ragdolls |
 | [[Flame Arrow]] | Done | SukunaService, SukunaFX, MoveController, Shared.SukunaData / FugaFX / FireMesh / CastKit | Sukuna move 3; source files missing |
 | [[Four New Classes]] | Waiting for review | RyuService / KashimoService / ChosoService / MechaService, CasterAim, CasterController, Shared.PixelFX and per class Data / FX / Blender | Ryu, Kashimo, Choso, Mechamaru |
-| [[Aura System]] | Waiting for review | AuraService, AuraCrateService, PurchaseService, Shared.Aura / AuraFX, AuraController / AuraHUD / AuraUI | 20 auras, 4 crates, meter, G |
+| [[Aura System]] | Waiting for review | AuraService, AuraCrateService, PurchaseService, Shared.Aura / AuraFX, AuraController / AuraHUD / AuraUI | 20 auras, 4 crates for Robux, one free, meter, G, dev menu |

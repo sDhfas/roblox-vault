@@ -16,7 +16,7 @@ updated: 2026-12-23
 ## What's done
 - [x] **[[Four New Classes]]** (2026-12-23, place version 403, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, own M1 combos, in the class roll. Waiting for the user's look.
 - [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
-- [x] **[[Aura System]]** (2026-12-23, place version 390, **not published**): 20 auras, 4 crates, a meter that fills from damage to Sukuna, G turns the aura on. Crates are not on sale yet.
+- [x] **[[Aura System]]** (2026-12-23, place version 410, **not published**): 20 auras, 4 crates (80 / 150 / 240 / 400 Robux, the first one is free for everybody), a meter that fills from damage to Sukuna, G turns the aura on. Dev menu in the lobby: DEV: AURAS.
 - [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
 - [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
 - [x] **Animation engine v7 / v8** (2026-12-22, Rule 19): new Blender rig with real curves, 33 checks, new M1 combos for Sukuna and Yuki. In the game since version 364 (user: "Add those m1s to the game"). See [[Blender Animation Pipeline]].
@@ -95,16 +95,16 @@ updated: 2026-12-23
 
 ## What's next
 00000a. **Aura system, open points (2026-12-23):** full note [[Aura System]].
-    - The user decides: Robux prices, and whether Claude or he makes the four products. Until then the buttons say NOT ON SALE YET.
+    - Done on 2026-12-23: prices, the four products, one free Zenin crate for everybody, dev menu.
     - Before publishing: questionnaire (paid random items) and mesh permissions ([[Bugs]] #89, together with #85).
-    - The user should listen to the 21 new sounds and look at all 20 auras. Phone test.
-    - Idea he hasn't answered yet: should every player get one free aura to start with?
+    - The user should look at all 20 auras (DEV: AURAS in the lobby) and listen to their sounds. Phone test.
+    - After publishing: look at the shop with an account that is no dev and check that saving works, before the first player pays.
 00000. **From the night of 2026-12-23, for the user:**
     - **Look at Mechamaru in the game** (dev button above the hotbar). His effects were only seen in a preview, the PC's screen was off. Then the punches of all four.
     - **Yes or no:** own fighting stances for the four new classes. Ready, but they need one line in `RigAnimator`, which belongs to the other Claude. Picture and details: [[Four New Classes]].
     - Listen to the sounds of the four new classes, tell Claude which ones are wrong.
     - Flame Arrow, third body: is it loose enough now? `References/Media/Flame Arrow 3 flowing body.mp4`. Damage, 1.4x size and being stunned in the middle are tested by numbers, how a broken-off cast looks is not.
-    - **Publish** (only the user does that). Version 403 also holds the aura system of the other Claude, whose shop still says NOT ON SALE YET.
+    - **Publish** (only the user does that). The aura system of the other Claude is in it too. Since version 410 its crates cost real Robux: do its questionnaire first (00000a).
     - **Yes or no:** Sukuna's and Yuki's legs without the clipping ([[Bugs]] #88). Ready, not in the game, because he approved those clips the way they are. Film: `References/Media/Legs before and after.mp4`. How to put it in: `Assets/Animation/v8/legs fixed/README.md`.
     - Then the open points in `optimization/known-issues.md`.
 0000. **Sukuna's cuts, check first next time (2026-12-22):**

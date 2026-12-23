@@ -4,7 +4,7 @@ status: waiting for review
 updated: 2026-12-23
 ---
 # Aura System
-Back to [[Systems Index]] · since place version 390 (**not published**) · drawings: `Assets/VFX/Flame/aura_meshes/`
+Back to [[Systems Index]] · since place version 390, crates on sale and dev menu since 410 (**not published**) · drawings: `Assets/VFX/Flame/aura_meshes/`
 
 **In one line:** sorcerers wear an aura from a crate, fill a meter by hurting Sukuna, press **G** at 100% and the aura turns on for 15 seconds.
 
@@ -47,14 +47,29 @@ Always -> while it is on.
 **Ceilings**, whatever adds up: damage +60%, protection 40%, speed +30%, cooldowns -30%, meter gain +50%.
 
 ## Crates
-- Bought with Robux, go into the inventory, opened there whenever the player likes. The result is decided and saved on the server first, then the reel runs.
+| Crate | Price | Product id |
+|---|---|---|
+| Zenin Clan | 80 Robux | 3750775458 |
+| Grade 1 Sorcerers | 150 Robux | 3750775540 |
+| Disaster Curses | 240 Robux | 3750775571 |
+| Special Grade | 400 Robux | 3750775601 |
+
+- **Prices** are the user's (2026-12-23). They are Developer Products, not gamepasses: a gamepass can be bought only once, a crate again and again. Icons: `Assets/VFX/Flame/aura_meshes/product_icons/`.
+- **Changing a price:** Creator Hub > the game > Monetization > Developer Products. The shop shows the new price by itself, no script to change.
+- **One free Zenin crate for every player** (user: "Every player should get 1 free tier 1 crate"), once per account, also for players who were here before. The lobby shows 1 FREE CRATE next to the AURAS button until it is opened. Switch: `Crates.Starter`.
+- Crates go into the inventory and are opened there whenever the player likes. The result is decided and saved on the server first, then the reel runs.
 - A duplicate raises the aura's level (up to 5, +4% meter gain each). An aura at level 5 leaves the crate and the others share its chance. When nothing is left to win, the crate can't be bought or opened.
-- All chances are shown before buying and before opening. Players in countries where Roblox forbids paid random items can neither buy nor open.
-- **Not on sale yet.** To put them on sale:
-  1. Creator Hub > the game > Monetization > Developer Products: make four products (Zenin Clan, Grade 1 Sorcerers, Disaster Curses, Special Grade). Pick the prices.
-  2. Put the four ids into `Shared.Aura.Crates` (`ProductId`). The price on the button comes from Roblox by itself.
-  3. Questionnaire of the game (Maturity & Compliance): say yes to paid random items.
-  4. Buy one of each with a test account.
+- All chances are shown before buying and before opening. Players in countries where Roblox forbids paid random items can't buy crates or open bought ones. Free ones they can open.
+- **Leave the four products unlisted** in Creator Hub > Monetization > Shop (they are, that is Roblox's default for new ones). Listed products are also sold outside the game, where our region check and the player's real chances are missing.
+- If an id in `Shared.Aura.Crates` is 0, the server looks for a product with exactly the crate's name.
+- **Before publishing:** questionnaire of the game (Maturity & Compliance), say yes to paid random items.
+
+## Dev menu
+In the lobby: button **DEV: AURAS** under the AURAS button. Only for the ids in `Config.Dev.UserIds` (inthecenterofsolace and Godzill0102), in the published game too, and for everybody in a Studio playtest. The server checks every button again.
+- **Looking:** all 20 auras. Click one for a big preview (drag to turn, scroll to zoom), ONLY WORN / TURNED ON / PLAY G AGAIN, bonuses below it.
+- **Trying:** PUT IT ON wears it without owning it, until you leave or take another one. TRY IT IN THE GAME also closes the menu and turns it on for 15 s. Neither works in a running round.
+- **Keeping:** ADD TO MY COLLECTION (again = one level more) and GIVE ME ALL 20 go into the save.
+- **Crates:** +1 / +5 / +10 put crates into your inventory, OPEN ONE opens one. They count as free ones.
 
 ## Where what is
 | What | Where |
@@ -78,8 +93,9 @@ Definition in `Auras`, a place and a chance in `Odds.Crates`, an icon in `Icons`
 ## How it was tested
 - **Three real clients in one round** (`StudioTestService:ExecuteMultiplayerTestAsync`, see [[Tips and Tricks]]): 38 checks, all passed. Exact damage and meter numbers, ceilings, G refused for Sukuna and below 100%, no charging from team mates and dummies, visible on every client, defeat, end of the round, leaving with the aura on.
 - **Saving:** crates, auras, levels and the worn aura go into the save, and a player who joins with that save has everything back at once. Only with the stand-in for the DataStore ([[Bugs]] #28).
-- **Purchases** were simulated: the same receipt twice gives one crate. A real purchase needs the products.
+- **Purchases:** one test purchase through the real Roblox window in Studio (it costs nothing there) and simulated receipts for all four products. Each gives its own crate, the same receipt twice gives one.
+- **Free crate and dev menu:** three clients. A new player and an old save get the free crate, nobody gets it twice, a normal player sees no dev menu and the server refuses all its buttons.
 - **Speed:** all 20 auras on at once with all turn-on effects: 60 frames per second on Ac3sz's PC.
 - **Not tested:** a phone, a live server, real Robux, ten real players, how it all sounds (measured, not heard).
 
-Test tools (Studio only, `ServerStorage.DevTools`): `AuraDebug` (peek / meter / use / wear / off), `CrateDebug` (give / open / equip / snapshot / policy / wipe), `PurchaseDebug`. In the game, developers have the button DEV: +3 EACH in the inventory and can press G in the lobby.
+Test tools (Studio only, `ServerStorage.DevTools`): `AuraDebug` (peek / meter / use / wear / off), `CrateDebug` (give / open / equip / snapshot / policy / wipe), `PurchaseDebug`. In the game, developers have the dev menu (above) and can press G in the lobby.

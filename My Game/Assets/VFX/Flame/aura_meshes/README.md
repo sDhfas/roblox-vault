@@ -14,6 +14,7 @@ In the game: `ReplicatedStorage.MoveFX.Aura`, 174 MeshParts, played by `Shared.A
 | `art3.py` | the four crates (B = box, L = lid) | `AuraFx5.glb` |
 | `art4.py` | **the energy round the whole body** (Flare, Curl, Blaze, Shade, Chunk, Volt, Wisp, Dance, CutCage, Veil) and the big single pieces (Lattice, Film, Plume, RuleRing, Bough, WheelG, Twin) | `AuraFx6.glb`, `AuraFx7.glb`, `AuraFx8.glb` (8 = second version of Shade, and Twin) |
 | `icons.py` | the 20 pixel icons in `Shared.Aura.Icons` | |
+| `prodicons.py` | the four product icons for the Robux shop | `product_icons/` in this folder |
 
 `auralib.py` = the toolbox (solid shapes, colour bands, ink outlines, preview). `export_aura.py` and `export_aura2.py` write the `.glb` files and the size tables `manifest_aura.json` / `manifest_aura2.json`.
 

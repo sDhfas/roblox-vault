@@ -99,6 +99,11 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **"Rejoining" in Studio:** write a player's save under the id of the next test player (`DataDebug` setRaw, ids are -1, -2, -3 ...), then `StudioTestService:AddPlayers(1)`.
 - **Look at many effects at once:** build them on copies of your own character on a platform high above the map and take one picture per row. That is how the 20 auras were compared, and why the thin first version was noticed.
 
+## Robux products (2026-12-23)
+- **Making one without the website:** Studio's `open_cloud_invoke`, POST `/developer-products/v2/universes/10782017786/developer-products`, form fields name, description, isForSale, price, isManagedPricingEnabled and the file `imageFile` (512 x 512). Needs `developer-product:write` in the Assistant's MCP permissions, which only a person can switch on. It works from Godzill0102's account although the game belongs to inthecenterofsolace.
+- **Test purchase:** in Studio the BUY button opens the real Roblox window, with the line "This is a test purchase. Your account will not be charged." Screenshots don't show that window. Its texts and buttons are in `CoreGui.FoundationOverlay`, readable with `execute_luau` on the client.
+- Every product goes through `PurchaseService.Register`. Never set `ProcessReceipt` anywhere else.
+
 ## Energy round a body
 - **Let every face look inwards.** Roblox doesn't draw the back of a face, so only the half behind the body is visible, from every side. It looks like the auras in the anime and never covers the character.
 

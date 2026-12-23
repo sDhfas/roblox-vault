@@ -17,10 +17,11 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 89 | The 174 aura and crate meshes (v390) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio. Not checked: other players in a live server | Join the published game with an account that is neither of the two and open the aura shop. Empty crate pictures = no permission: paste `Assets/VFX/Flame/aura_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions, together with the list of #85 | MoveFX.Aura | Medium until checked live | 2026-12-23 |
 
 ## Fixed
-Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 95.
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 96.
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 95 | Every message in the aura screens left a dark outline of its text behind, over the buttons (versions 390 to 409) | The outline did not fade with the text. Messages have their own box at the top right now and it goes away completely (`AuraUI`) | 2026-12-23 |
 | 94 | Ryu's second muzzle ring appeared behind him instead of in front of him | Sign turned round in `RyuFX`. Found with the new effect preview (`Assets/VFX/Preview`) | 2026-12-23 |
 | 93 | Kashimo's Lightning Burst: a stun during the wind-up still let the first strike through (11 damage) | Every strike checks that the wind-up was not broken (`KashimoService`). Never in a published version | 2026-12-23 |
 | 92 | "N sorcerers left" was one too high after somebody fell | `EncounterService` leaves the fallen one out when it counts | 2026-12-23 |

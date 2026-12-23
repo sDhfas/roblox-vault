@@ -6,6 +6,15 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (13:05) — Aura crates on sale, one free crate for everybody, dev menu. Place version 410, not published
+- **Prices** (user): Zenin Clan 80, Grade 1 Sorcerers 150, Disaster Curses 240, Special Grade 400 Robux. Four Developer Products instead of gamepasses, because a gamepass can be bought only once. Ids: [[Aura System]].
+- **Free crate** (user: "Every player should get 1 free tier 1 crate"): one Zenin crate per account, also for players who were here before. The lobby shows 1 FREE CRATE until it is opened.
+- **Dev menu** (user: "a button that opens up to a panel of every aura and lets us look at them"): DEV: AURAS in the lobby, only for the two developers. Look at all 20 auras from every side, put them on, put crates into the inventory.
+- **New developer:** Godzill0102 is in `Config.Dev.UserIds` now, next to inthecenterofsolace. He is a developer in the published game too.
+- **Also fixed:** a dark ghost of every message stayed on the aura screens ([[Bugs]] #95). Messages have their own box at the top right now.
+- **Tested** with three clients (free crate once, old saves, normal players can't use the dev menu, every product gives its own crate) and one test purchase through the real Roblox window in Studio, which costs nothing. **Not tested:** real Robux, a live server, a phone.
+- Backup of the touched scripts: `ServerStorage.Backups.BeforeAuraDev_20261223`.
+
 ### 2026-12-23 (night) — Four new classes, a night of optimization, Flame Arrow with a moving body. Place version 403, not published
 - **Four new classes** (user, 00:47): **Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru.** 16 moves and four M1 combos of their own, 34 new body clips made in Blender, retro block effects, everything decided by the server, in the class roll. Full note with all numbers: [[Four New Classes]].
 - **Class roll:** the odds of the rarities did not change. The new ones share their rarity, so Mai, Reggie and Yuki come out less often than before.
