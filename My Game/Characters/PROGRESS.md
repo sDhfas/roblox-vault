@@ -23,10 +23,23 @@
 ## Checklist
 | | data + server | effects | clips | sounds | icons | tested alone | tested with 4 players |
 |---|---|---|---|---|---|---|---|
-| Ryu | | | | | | | |
-| Kashimo | | | | | | | |
-| Choso | | | | | | | |
-| Mechamaru | | | | | | | |
+| Ryu | yes | yes, looked at | yes | yes (chosen by measuring, not by ear) | yes | 28 of 28 | open |
+| Kashimo | yes | yes, looked at | yes | same | yes | 28 of 28 | open |
+| Choso | yes | yes, looked at | yes | same | yes | 28 of 28 | open |
+| Mechamaru | yes | written, **not looked at in the game yet** (the screen of the PC was off, Studio draws nothing then) | yes | same | yes | 28 of 28 | open |
+
+"Tested alone" = one-player Play, for each of the 4 moves: normal cast, six casts at once, stunned while winding up, knocked while winding up, class changed while winding up, nonsense as aim,
+death while winding up. Checked each time: damage on the dummy exactly once and exactly as planned, nothing left in the effects folder, walk speed back to 16, not anchored, not stuck as busy.
+
+## Found on the way
+- Lightning Burst: a stun during its wind-up still let the first strike through (11 damage). Fixed (version 393).
+- Effects of **every** character piled up while a player's window is minimized (nothing is drawn, so nothing ever ended). Fixed in `MoveVFX` and `CastKit` (version 397).
+
+## Versions
+384 before the characters, 393 Ryu + Kashimo, 395 + Choso, 397 + Mechamaru.
 
 ## Exact next action
-Write `Shared.PixelFX`, `Services.CasterAim`, `Controllers.CasterController`, then Ryu.
+1. Four-player test with the new classes (`NightTest`), class roll, the old classes again.
+2. Look at Mechamaru's effects in the game (all four moves, side camera and from behind).
+3. Remove the test scripts from the place: `ServerScriptService.NightTest`, `StarterPlayerScripts.NightTestClient`, `ReplicatedStorage.NightHarness`.
+4. Notes in the vault, save.
