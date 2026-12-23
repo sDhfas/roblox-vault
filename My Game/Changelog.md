@@ -6,6 +6,17 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (13:46) — Auras are decoration only, "boss" instead of "Sukuna", Yuta's aura without halos. Place version 416, not published
+- **Why** (user): "i like the auras design but one thing i would like changed is that the auras dont affect gameplay so for example rikas arms shoudnt punch ... go over every aura and make sure none of them are like that ... i want the actual effects to be just cosmetic". The bonuses stay as they are.
+- **Nothing reacts to your attacks any more**, in all 20. Before, an aura knew about every swing and every hit. Now `Shared.AuraFX` doesn't tell it.
+- **What used to fight and doesn't now:** Rika's hands (Queen of Curses), the stone fists, the biting dogs (Ten Shadows), the pistols that aimed and kicked back (Construction, now crossed behind the back), the sword that was drawn (Simple Domain), the star on the punching fist (Black Flash), the gold trails on the arms (Ratio), the afterimages that punched as well (24 Frames, gone while you attack), claps, hands, crows, insects, orbs, cuts and the wheel that answered to a hit.
+- **Nothing is drawn on the boss any more.** The measuring line (Ratio) and the lightning (Black Flash) on him are gone. The critical hit and the Black Flash chance still work.
+- **G is a show round your own body:** fists and claps meet over your head instead of in front of you, no sword stroke, cuts, wave, lava and insects stay close to you.
+- **Your own view stays free** ([[Bugs]] #96): the big shrine and the slot machine stand beside you on your own screen, for everybody else behind you as before.
+- **Words:** "Damage to boss", "Damage taken from boss", "Damage while boss is above 60% HP" and so on.
+- **Yuta's aura** (user: "instead of the halos just give him a small ring around his neck so it doesnt feel to cluttered"): both crowns and the big ring behind the head are gone, also from the G moment. Rika's ring hangs on a thin chain round the neck. Fewer floating cubes, and the big hands of G no longer close in front of the face. New mesh file `AuraFx9`.
+- **Tested:** all 20 looked at (worn, on, G, from the front and from the own camera), measured while punching, and a real round with three clients. Backup: `ServerStorage.Backups.BeforeAuraCosmetic_20261223`.
+
 ### 2026-12-23 (13:05) — Aura crates on sale, one free crate for everybody, dev menu. Place version 410, not published
 - **Prices** (user): Zenin Clan 80, Grade 1 Sorcerers 150, Disaster Curses 240, Special Grade 400 Robux. Four Developer Products instead of gamepasses, because a gamepass can be bought only once. Ids: [[Aura System]].
 - **Free crate** (user: "Every player should get 1 free tier 1 crate"): one Zenin crate per account, also for players who were here before. The lobby shows 1 FREE CRATE until it is opened.

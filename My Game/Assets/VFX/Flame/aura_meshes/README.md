@@ -13,6 +13,7 @@ In the game: `ReplicatedStorage.MoveFX.Aura`, 174 MeshParts, played by `Shared.A
 | `art2.py` | Disaster and Special Grade pieces: insects, roots, fish, lava, hands, souls, wheel, reels, claws, shrine, orbs | `AuraFx3.glb`, `AuraFx4.glb` |
 | `art3.py` | the four crates (B = box, L = lid) | `AuraFx5.glb` |
 | `art4.py` | **the energy round the whole body** (Flare, Curl, Blaze, Shade, Chunk, Volt, Wisp, Dance, CutCage, Veil) and the big single pieces (Lattice, Film, Plume, RuleRing, Bough, WheelG, Twin) | `AuraFx6.glb`, `AuraFx7.glb`, `AuraFx8.glb` (8 = second version of Shade, and Twin) |
+| `art5.py` | Rika's ring and its chain for Queen of Curses (NeckRing, NeckChain), drawn round an R6 body in real size. Export: `export_aura3.py` | `AuraFx9.glb` |
 | `icons.py` | the 20 pixel icons in `Shared.Aura.Icons` | |
 | `prodicons.py` | the four product icons for the Robux shop | `product_icons/` in this folder |
 
@@ -31,5 +32,6 @@ Every face of those meshes looks **inwards**. Roblox doesn't draw the back of a 
 - The importer turns every mesh 180 degrees around Y. `Shared.AuraFX.Kit` undoes it.
 - Neon shows colours brighter than they are set. `neon()` in `auralib.py` and `Kit.glow()` in the game hold the measured correction.
 - Grey drawings (Shade, Wisp, RuleRing, WheelG, Twin, Burst, Shard, ZBolt) are tinted with Part.Color. All others have their own colours, leave them white.
+- `Crown` and `WRing` (the old halos of Queen of Curses) are out of the game since 2026-12-23, copies in `ServerStorage.Backups.BeforeAuraCosmetic_20261223`.
 - `FlameA` and `FlameB` are still in `AuraFx4.glb` / `AuraFx5.glb`, the game doesn't use them any more.
 - `mesh_ids.txt` = every mesh in use, ready to paste into the game's asset permissions (see [[Bugs]] #89).

@@ -4,11 +4,13 @@ status: waiting for review
 updated: 2026-12-23
 ---
 # Aura System
-Back to [[Systems Index]] · since place version 390, crates on sale and dev menu since 410 (**not published**) · drawings: `Assets/VFX/Flame/aura_meshes/`
+Back to [[Systems Index]] · since place version 390, crates on sale and dev menu since 410, decoration only since 416 (**not published**) · drawings: `Assets/VFX/Flame/aura_meshes/`
 
 **In one line:** sorcerers wear an aura from a crate, fill a meter by hurting Sukuna, press **G** at 100% and the aura turns on for 15 seconds.
 
 > [!important] The user's decision (2026-12-22): "drop the g moves i just wabted g to be how you use the aura". G is no attack. It turns the aura on: full look, stronger bonuses. Don't add special moves to it.
+
+> [!important] The user's decision (2026-12-23): "i want the actual effects to be just cosmetic", "rikas arms shoudnt punch". **An aura is decoration.** It never knows that you attack or hit somebody. No hands, fists, dogs or weapons that strike along, nothing drawn on the boss, and G is a show round your own body. Only the bonuses do something, and they live on the server. In every text a player reads it says "boss", not "Sukuna".
 
 ## How it works
 - **Wearing it** (always): a small version of the look and the small bonuses. The energy round the legs rises with the meter, so everybody can see who is almost ready.
@@ -24,25 +26,25 @@ Always -> while it is on.
 | Crate | Aura | Rarity | Chance | Bonus |
 |---|---|---|---|---|
 | Zenin Clan | Construction (Mai) | Common | 34% | M1 damage +6% -> +18% |
-| | Stone Fists (Jinichi) | Common | 28% | damage from Sukuna -5% -> -15%, M1 +2% -> +6% |
+| | Stone Fists (Jinichi) | Common | 28% | damage from boss -5% -> -15%, M1 +2% -> +6% |
 | | Heavenly Restriction (Maki) | Uncommon | 20% | speed +5% -> +18%, M1 +4% -> +12% |
 | | 24 Frames (Naoya) | Uncommon | 13% | speed +8% -> +25%, cooldowns -8% while on |
 | | Ten Shadows (Zenin inheritance) | Rare | 5% | moves +7% -> +18%, meter gain +5% |
 | Grade 1 Sorcerers | Black Bird (Mei Mei) | Uncommon | 34% | meter gain +8%, speed +4% -> +16%, damage +8% while on |
-| | Simple Domain (Kusakabe) | Uncommon | 28% | damage from Sukuna -8% -> -22%, 1.5 HP/s while on |
+| | Simple Domain (Kusakabe) | Uncommon | 28% | damage from boss -8% -> -22%, 1.5 HP/s while on |
 | | Ratio 7:3 (Nanami) | Rare | 20% | every 7th -> every 3rd hit is a crit (+60%) |
 | | Boogie Woogie (Todo) | Rare | 13% | cooldowns -7% -> -18%, speed +8% while on |
 | | Black Flash (Yuji) | Epic | 5% | M1 +6% -> +18%, 6% -> 18% chance for +8 damage |
-| Disaster Curses | Ember Insects (Jogo) | Rare | 34% | +8% -> +22% while Sukuna is above 60% HP, meter gain +4% |
+| Disaster Curses | Ember Insects (Jogo) | Rare | 34% | +8% -> +22% while the boss is above 60% HP, meter gain +4% |
 | | Disaster Plants (Hanami) | Rare | 28% | 5% -> 14% of the damage comes back as HP (max 6/s), 2 HP/s while on |
 | | Captivating Tide (Dagon) | Epic | 20% | moves +7% -> +20%, cooldowns -5% -> -12% |
-| | Iron Mountain (Jogo's domain) | Epic | 13% | +12% -> +30% while you are below 40% HP, damage from Sukuna -3% -> -10% |
-| | Idle Transfiguration (Mahito) | Legendary | 5% | damage +6% -> +14%, damage from Sukuna -6% -> -16%, +2% more per hit while on |
+| | Iron Mountain (Jogo's domain) | Epic | 13% | +12% -> +30% while you are below 40% HP, damage from boss -3% -> -10% |
+| | Idle Transfiguration (Mahito) | Legendary | 5% | damage +6% -> +14%, damage from boss -6% -> -16%, +2% more per hit while on |
 | Special Grade | Adaptation (Mahoraga) | Epic | 36% | every hit you take makes the next one weaker (2% -> 5% each), damage +4% -> +14% |
 | | Jackpot (Hakari) | Epic | 28% | meter gain +10%, starts at 20%, 5 HP/s and speed +14% while on |
-| | Queen of Curses (Yuta) | Legendary | 19% | damage +8% -> +22%, stays on 15% longer |
+| | Queen of Curses (Yuta): her hands on your shoulders, her ring on a chain round your neck, no halos | Legendary | 19% | damage +8% -> +22%, stays on 15% longer |
 | | Malevolent Shrine (Sukuna) | Legendary | 13% | moves +9% -> +26%, +5% -> +14% below 35% HP |
-| | Limitless (Gojo) | Mythic | 4% | cooldowns -10% -> -25%, damage from Sukuna -6% -> -20%, damage +10% while on |
+| | Limitless (Gojo) | Mythic | 4% | cooldowns -10% -> -25%, damage from boss -6% -> -20%, damage +10% while on |
 
 **Ceilings**, whatever adds up: damage +60%, protection 40%, speed +30%, cooldowns -30%, meter gain +50%.
 
@@ -85,9 +87,11 @@ In the lobby: button **DEV: AURAS** under the AURAS button. Only for the ids in 
 | Robux receipts (use this for every other product too) | `Services.PurchaseService` |
 | Meter and AURAS button, screens, keys | `Controllers.AuraHUD`, `AuraUI`, `AuraController` |
 
-Hooks in other scripts, all small: `DamageService.AddModifier` (bonuses run through it, at most three times the damage of the hit), `StatusService.Apply` with `time = math.huge`, the player attribute `AuraCdMult` in the cooldowns of `CasterKit`, `YukiService`, `ReggieService`, `MoveService` and `MoveController` (one line). A class built on `CasterKit` gets the cooldown bonus by itself. Backup of all of them: `ServerStorage.Backups.BeforeAura_20261222`.
+Hooks in other scripts, all small: `DamageService.AddModifier` (bonuses run through it, at most three times the damage of the hit), `StatusService.Apply` with `time = math.huge`, the player attribute `AuraCdMult` in the cooldowns of `CasterKit`, `YukiService`, `ReggieService`, `MoveService` and `MoveController` (one line). A class built on `CasterKit` gets the cooldown bonus by itself. Backup of all of them: `ServerStorage.Backups.BeforeAura_20261222`. The looks from before they became decoration: `ServerStorage.Backups.BeforeAuraCosmetic_20261223`.
 
 ## Adding an aura
+**What a look may do:** float, breathe, turn, flicker, follow the body, lean into the wind, grow with the meter. **What it may not do:** react to M1s, moves or hits (`Shared.AuraFX` doesn't even tell it), strike, shoot or bite in front of the player, throw things further than about 4 studs, or stand between the player and his own camera (`s.own` = it is his own aura: move big things beside him).
+
 Definition in `Auras`, a place and a chance in `Odds.Crates`, an icon in `Icons`, a look in `AuraFX.Looks.<crate>`: `Build` makes the pieces once and returns what moves them every frame, `On` is the moment G is pressed.
 
 ## How it was tested
@@ -95,6 +99,7 @@ Definition in `Auras`, a place and a chance in `Odds.Crates`, an icon in `Icons`
 - **Saving:** crates, auras, levels and the worn aura go into the save, and a player who joins with that save has everything back at once. Only with the stand-in for the DataStore ([[Bugs]] #28).
 - **Purchases:** one test purchase through the real Roblox window in Studio (it costs nothing there) and simulated receipts for all four products. Each gives its own crate, the same receipt twice gives one.
 - **Free crate and dev menu:** three clients. A new player and an old save get the free crate, nobody gets it twice, a normal player sees no dev menu and the server refuses all its buttons.
+- **Decoration only:** all 20 auras turned on, once standing still and once punching. The own arm goes 2.7 studs forward, no hand, fist, dog or weapon of an aura moves with it. With a boss in a real round: bonuses exactly as before, nothing drawn on him, nothing that can be hit or touched.
 - **Speed:** all 20 auras on at once with all turn-on effects: 60 frames per second on Ac3sz's PC.
 - **Not tested:** a phone, a live server, real Robux, ten real players, how it all sounds (measured, not heard).
 

@@ -97,6 +97,7 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 ## Testing with several players, alone
 - **Real clients without clicking:** put a temporary Script into ServerScriptService that starts with `StudioTestService:GetTestArgs()`, then run `StudioTestService:ExecuteMultiplayerTestAsync(3, "MyTest")` from Edit. The script finds the players, forces a round (`MatchDebug`), deals damage with `DamageService.Deal`, asks the clients what they see through a RemoteFunction, and hands the result back with `EndTest(text)`. Takes about 80 seconds. Delete both scripts afterwards.
 - **"Rejoining" in Studio:** write a player's save under the id of the next test player (`DataDebug` setRaw, ids are -1, -2, -3 ...), then `StudioTestService:AddPlayers(1)`.
+- **All 20 auras in one picture:** `AuraFX.Preview` into 20 ViewportFrames in a grid. For one moment of G: press all at once, wait 0.35 s, clone the grid (a clone stands still) and take the picture. With `s.own = true`, the camera behind the body and a red block 14 studs ahead you see at once which effect hides the boss from the player.
 - **Look at many effects at once:** build them on copies of your own character on a platform high above the map and take one picture per row. That is how the 20 auras were compared, and why the thin first version was noticed.
 
 ## Robux products (2026-12-23)
