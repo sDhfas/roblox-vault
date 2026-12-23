@@ -48,7 +48,7 @@ Small moves (M1): cue, contact, leftover. Nothing else.
 - `K.ink` makes the black, white and negative ones. Reduced Motion must switch all of them off.
 
 ## 4. Colour
-- **One colour family and one accent.** Astra: blue with 5 to 10 % pink. Beam: pink on almost black. Atomic: orange and magenta.
+- **One colour family and one accent.** Astra: 75 to 80 % blue, 3 to 4 % pink. Beam: pink on a picture that is 81 % dark. Atomic: orange and magenta.
 - **Black belongs to the palette.** It gives the edge and the burnt end.
 - **Colour tells the time:** cold when it starts, white at the peak, warm when it dies, black when it is over.
 - Two opposite colours that meet make a third (blue + red = purple). A free story for a finisher.

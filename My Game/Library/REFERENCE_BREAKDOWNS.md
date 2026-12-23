@@ -51,9 +51,9 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 
 | Technique | Why it works | How we do it | Who gets it |
 |---|---|---|---|
-| Four stages, each clearly bigger (1.5, 3.5, 4.6, 6.3 s) | the eye gets a new "biggest" every time | three or four mesh sets one after another | Fuga, boss phase 2, Final Invoice |
+| Four stages, each clearly bigger: 1 %, 15 %, 36 %, 43 % of the picture is lit (1.5, 3.7, 4.6, 7.3 s) | the eye gets a new "biggest" every time | three or four mesh sets one after another | Fuga, boss phase 2, Final Invoice |
 | False release: a ring bursts out at 2.93 and falls back in by 3.3 | builds pressure | `K.shot` ring forwards, then backwards | any charge move |
-| Impact frames sit exactly on the change of stage (1, 1 and about 5 drawings) | nobody sees the swap | `K.ink` over the frame where the meshes change | all ultimates |
+| Impact frames sit exactly on the change of stage (1, 2 and about 5 drawings) | nobody sees the swap | `K.ink` over the frame where the meshes change | all ultimates |
 | Orange and magenta plus black (black star, black streaks) | two colours stay readable in a huge flash | palette with one black drawing | class palettes |
 | Lightning and stars at 8.2, red haze at 9, smoke until 11 | the end tells how big it was | keep 2 s of leftovers | Fuga |
 
@@ -100,7 +100,7 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Floor light before the shape | the world reacts first | point light 0.2 s early | all charges |
 | Dip before the shot | quiet makes loud | scale and light down for 0.3 s | Piercing Blood, Heavy Sniper |
 | Full size on the first frame, one crossing wind stroke | no slow growing | hide the start under impact frames | all beams |
-| Beam made of flowing chunks, not a smooth tube | reads as energy with weight | drawn chunk meshes that swap | Piercing Blood |
+| Beam made of flowing chunks, not a smooth tube, on a picture that is 81 % dark | reads as energy with weight, the dark makes it glow | drawn chunk meshes that swap | Piercing Blood |
 | Flash to end it, 3 s of dots | the end is a beat too | one white shape for 3 frames | all beams |
 
 ---
@@ -161,7 +161,7 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Flat horizontal bars, new ones on every frame for about half a second, some pink in all the blue | looks like a broken screen | 10 to 20 thin Neon parts, new place and length each frame | glitch, dodges, arrivals |
 | Square tunnel that spins fast, about 15 degrees per frame (1.5 to 2.0 s) | speed and depth with one simple shape | 8 to 10 square rings in a row, each turned a bit further | dashes, domain entry |
 | Impact frames in small groups, every frame a new picture: red negative, violet, cyan (0.5 s), later black and white, then violet (10.5 and 11.2 s) | the coloured one leads back into the scene | `K.ink`, then a flat wash | abilities |
-| One blue family with 5 to 10 % pink | busy but calm to look at | fixed palette per class | everybody |
+| One blue family: 75 to 80 % blue, only 3 to 4 % pink (measured) | busy but calm to look at | fixed palette per class | everybody |
 
 ---
 ## Contradictions between the videos
