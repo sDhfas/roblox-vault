@@ -28,6 +28,14 @@ def inside_body(row):
                     for b, (sx, sy, sz), c in (("torso", (1, 1, .5), (0, 0, 0)), ("head", (.6, .58, .6), (0, .55, 0))):
                         B, bo = p[b]; l = B.transposed() @ (q - bo) - Vector(c); worst = max(worst, min(sx - abs(l.x), sy - abs(l.y), sz - abs(l.z)))
     return max(0, worst)
+def slap(rows, h, k, n=4, back=6):
+    """(angle between the way the fist flies and the way the arm points in the last n frames, widest bulge of the path away from the straight line)"""
+    a, w = [], []
+    for f in range(h - n + 1, h + 1):
+        v = tip(rows[f], k) - tip(rows[f-1], k)
+        if v.length > .05: a.append(math.degrees(v.angle(parts(rows[f])[k][0] @ Vector((0, -1, 0))))); w.append(v.length)
+    P = np.array([tuple(tip(rows[f], k)) for f in range(h - back, h + 1)]); u = (P[-1] - P[0]) / (np.linalg.norm(P[-1] - P[0]) + 1e-9); D = (P - P[0]) - np.outer((P - P[0]) @ u, u)
+    return sum(x * y for x, y in zip(a, w)) / max(1e-9, sum(w)), float(np.linalg.norm(D, axis=1).max())
 def leg_top(row, k):
     """how far the upper end of a leg comes out through the front, back or side of the body"""
     p = parts(row); M, o = p[k]; B, bo = p["torso"]; s = -.5 if k == "rleg" else .5; top = 0
@@ -36,7 +44,7 @@ def leg_top(row, k):
             l = B.transposed() @ (o + M @ Vector((s + x, 0, z)) - bo)
             if l.y > -.9: top = max(top, abs(l.z) - .5, abs(l.x) - 1)
     return top
-def check(name, rows, cuts, hits, limbs, turn=75, spin=(), loop=False, keys=None, exits=()):
+def check(name, rows, cuts, hits, limbs, turn=75, spin=(), loop=False, keys=None, exits=(), punch=()):
     """cuts, hits in frames. turn = how far the chest may turn within one hit (spin = hits that are allowed to go round)"""
     V, T = measure(rows); n = len(rows); L = []; add = lambda what, val, ok, lim: L.append((what, val, ok, lim))
     yaw = [r[1] for r in rows]
@@ -51,6 +59,8 @@ def check(name, rows, cuts, hits, limbs, turn=75, spin=(), loop=False, keys=None
         hold = 0
         while h + hold + 1 < n and np.linalg.norm(T[k][h + hold + 1] - T[k][h]) < .45: hold += 1
         add(H + "contact pose reads for", "%d fr" % hold, hold >= 5, ">= 5")
+        if i in punch:          # a punch travels ALONG the arm, a slap travels across it (user, 2026-12-22: "you are still doing a slapping motion")
+            a4, b7 = slap(rows, h, k); add(H + "fist flies where the arm points", "%.0f deg off" % a4, a4 <= 30, "<= 30, a slap is 60+"); add(H + "path to the target", "%.2f studs off the straight line" % b7, b7 <= .15, "<= .15")
     j = max((V[k].max(), k, int(V[k].argmax())) for k in V); add("fastest joint", "%d deg/fr (%s, fr %d)" % j, j[0] <= 48, "<= 48")
     ac = max((float(np.abs(np.diff(T[k], 2, axis=0)).max()), k, int(np.abs(np.diff(T[k], 2, axis=0)).max(axis=1).argmax()) + 1) for k in T); add("hardest jerk", "%.2f studs/fr2 (%s, fr %d)" % ac, ac[0] <= 1.6, "<= 1.6")
     P = np.array([r[3:6] for r in rows]); d = np.linalg.norm(np.diff(P, axis=0), axis=1); add("body moves per frame", "%.2f studs (fr %d)" % (d.max(), d.argmax() + 1), d.max() <= .30, "<= .30")

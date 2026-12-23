@@ -15,6 +15,7 @@ Not finished until every line is yes, or the reason is written down.
 | Parts at top speed on the same frame | 3 at most |
 | Speed on the contact frame | at least half of the top speed |
 | Contact pose visible | 5 frames or more |
+| **Straight punch, not a slap:** fist path against the arm / against the straight line | 30 degrees / 0.15 studs (a slap has 60 and more) |
 | Fastest joint | 48 degrees per frame |
 | Hardest jerk | 1.6 studs per frame squared |
 | Body moves | 0.30 studs per frame, 1.2 from its spot |
@@ -49,7 +50,7 @@ Every score needs a reason. Not looked at = "not checked", never a guess.
 | | Target | Sukuna | Yuki | Why |
 |---|---|---|---|---|
 | Pose readability | 9 | 8 | 8 | limb clear of the body in every contact silhouette; from behind, straight punches are half hidden |
-| Timing and spacing | 9 | 9 | 8 | contact at 99 to 100 % (Sukuna) and 80 to 100 % (Yuki) of top speed, visible 5 to 13 frames |
+| Timing and spacing | 9 | 9 | 8 | contact at 99 to 100 % (Sukuna) and 80 to 100 % (Yuki) of top speed, visible 6 to 13 frames |
 | Weight and balance | 9 | 7 | 8 | he stays upright on purpose; she sinks and steps into it |
 | Impact | 9 | 7 | 8 | poses only, hit-stop and effects not seen together |
 | Motion continuity | 9 | 9 | 8 | one steady climb into every hit, no jump above 46 degrees; her get-up after the kick is still the busiest part |
@@ -57,4 +58,4 @@ Every score needs a reason. Not looked at = "not checked", never a guess.
 | Personality | 9 | 8 | 8 | he barely loads, she throws her weight |
 | Transitions | 9 | not checked | not checked | starts 5 and 10 degrees from the game's stance; blending only happens in the game |
 
-Checks passed: Sukuna 31 of 31 (old combo 16 of 30), Yuki 29 of 31 (old 16 of 30). Yuki's two misses are at most 0.02 studs over the limit.
+Checks passed: Sukuna 33 of 33 (old combo 16 of 30), Yuki 31 of 33 (old 16 of 30). Yuki's two misses are at most 0.02 studs over the limit.

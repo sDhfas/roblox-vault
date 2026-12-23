@@ -18,15 +18,16 @@ Back to [[00 Start Here]] · checks: [[ANIMATION_QUALITY_CHECKLIST]] · where it
 | 5 | **Let the contact be seen** | One frame is 17 ms, nobody sees it | the pose holds or drifts for 6 to 12 frames |
 | 6 | **Quiet body** | Big turns read as spinning | chest turns 40 to 70 degrees per hit. More only when the move IS a spin |
 | 7 | **The end of a hit is the next load** | No reset, no dead moment (Rule 13) | the arm that swung back is already loaded |
-| 8 | **Every hit has its own path** | Four same arcs feel like one move | straight, over the top, rising, kick |
+| 8 | **Every hit has its own path** | Four same arcs feel like one move | up from the hip, straight from the ribs, rising or hook, kick |
 | 9 | **Arms are late to stop** | Loose weight | about 6 to 8 frames after the body has stopped |
 | 10 | **The head stays on the enemy** | Anchor for the eye | 0 to 5 degrees of play, except in spins |
+| 11 | **A punch flies along the arm** | The front end of the arm hits. If the arm swings round and its side comes first, it is a slap (the user has said it more than once) | elbow behind the ribs, fist pointing at the target, then a straight line. Under 30 degrees between fist path and arm |
 
 ## 2. Timing table (60 fps)
 | Move | Load | Drive to contact | Contact visible | Back to ready | From |
 |---|---|---|---|---|---|
 | Fast M1 (Sukuna) | 7 to 9 | 6 to 7 | 7 to 13 | next hit after 14 to 16 | own clips v7 |
-| Heavy M1 (Yuki) | 6 to 7 | 5 to 7 | 5 to 9 | next hit after 15 to 16 | own clips v7 |
+| Heavy M1 (Yuki) | 6 to 7 | 5 to 7 | 6 to 10 | next hit after 15 to 16 | own clips v7 |
 | Finisher kick | 9 to 14 | 4 to 9 | 9 to 13 | about 38 | own clips v7 |
 | Start running | lean 6, first leg 4 later | - | - | full stride after about 24 | Movement System 17.3 s |
 | Stop running | brake step | - | - | 24 to settle | Movement System 16.5 s |
@@ -37,6 +38,8 @@ These are starting points. Damage times in the game stay where they are.
 
 ## 3. R6 only
 - **No elbows, no knees.** A leg "bends" by sliding up into the hip, an arm by sliding into the shoulder. The Movement System video does exactly the same.
+- **Cocking a fist:** slide the arm back into the shoulder (0.6 to 0.7 studs) with the fist forward. The end that sticks out behind reads as the elbow. Keep the fist a bit higher than the elbow.
+- **The other hand loads itself:** while one fist lands, the other one is pulled back to the ribs. The next punch is ready without an extra wind-up.
 - **Land on one leg:** one leg slides in, the other stays long. Both together looks like a lift.
 - **Planted feet:** the foot stays on its spot and only pivots. The body moves over it.
 - **Low comes from a wide stance.** Pushing the hips down makes the legs come out of the back. Limit: 0.35 studs.
@@ -54,21 +57,23 @@ These are starting points. Damage times in the game stay where they are.
 | `go` | passes through fast | a point on the way |
 | `auto` | eased, never swings past by itself | everything else |
 
+- `("line", .3)` puts the key between load and hit exactly on the straight line. Use it for every straight punch.
 - Overshoot is keyed on purpose, never left to a formula.
 - `lead=(lean, turn, tilt)` shifts one axis by a frame or two: turn early, tilt late.
 - **The key between load and hit sits early on the path** (about a third of the way, two or three frames before contact). In the middle it makes the arm stutter: fast, slow, fast.
 - **A block that spins round its own length** looks broken although the hand is right. The arm has a twist control for it.
-- Few keys. Sukuna's whole combo is 385 keys, before it was about 6,400.
+- Few keys. Sukuna's whole combo is 379 keys, before it was about 6,400.
 
 ## 5. Mistakes we made, and the fix
 | Mistake | How it looked | Fix |
 |---|---|---|
 | 30 whole-body snapshots smoothed by a formula (v5, v6) | robotic, dance-like | every part has its own keys |
-| Chest turned 113 to 189 degrees per hit | spinning | 40 to 72 now |
-| Contact visible for 0 or 1 frame | punches without impact | 5 to 13 frames |
+| Chest turned 113 to 189 degrees per hit | spinning | 40 to 73 now |
+| 2nd M1: arm swung 108 to 138 degrees round to the front | a slap | cocked at the ribs, straight line, arm turns about 40 |
+| Contact visible for 0 or 1 frame | punches without impact | 6 to 13 frames |
 | Arm speed went 38, 21, 30, 39 degrees per frame into the hit | a tiny stutter | 15, 18, 35, 45, 45 with a `drive` key |
 | Blender got one linear key per frame | nothing to edit | real curves, the .blend is the original |
-| Only floor and sliding were checked | nobody noticed the above | 31 checks plus picture sheets |
+| Only floor and sliding were checked | nobody noticed the above | 33 checks plus picture sheets |
 | Hips pushed too low in Yuki's spin | legs through the body | height follows the legs |
 
 ## 6. Where sources disagree, and what we do

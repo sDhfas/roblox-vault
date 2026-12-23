@@ -9,7 +9,7 @@ import bpy, math
 from mathutils import Matrix, Vector, Euler
 FPS = 60
 FIST, SOLE = 1.42, 2.0                      # shoulder -> fist, hip -> sole
-ARM_IN, ARM_OUT, LEG_OUT = .45, .42, .14     # how far an arm may slide in / out, a leg out
+ARM_IN, ARM_OUT, LEG_OUT = .80, .56, .14     # how far an arm may slide in (= the elbow goes back behind the body) / out, a leg out
 CTRL = {"hips": "C_hips", "handR": "C_handR", "handL": "C_handL", "footR": "C_footR", "footL": "C_footL", "head": "C_head"}
 ORDER = {"hips": "YZX", "head": "YXZ"}       # hips: tilt, turn, then lean towards the enemy | head: tilt, nod, then look round
 rad, deg = math.radians, math.degrees
@@ -201,16 +201,21 @@ class Take:
     def shoulder(self, S, f): return self.Pos(f) + self.Rot(f) @ Vector((1.5 if S == "R" else -1.5, 0, .5))
     def hand(self, S, keys):
         """(frame, (forward, right, up, slide)[, how[, "body"]]): direction of the arm seen from the shoulder, in the room or carried by the chest,
-           or (frame, ("at", right, forward, up)[, how]): the fist on a point"""
+           or (frame, ("at", right, forward, up)[, how]): the fist on a point
+           or (frame, ("line", part)[, how]): on the straight line between the keys before and after it. THAT IS A PUNCH: cocked back with the arm
+           already pointing at the target, "line" .3 with "drive", contact. An arm that turns round to the front is a slap (user, 2026-12-22)"""
         out = []
         for k in keys:
             f, v = k[0], k[1]; how = k[2] if len(k) > 2 else "auto"
+            if v[0] == "line": out.append((f, v[1], how)); continue
             if v[0] == "at": P = Vector(v[1:])
             else:
                 d = Vector((v[1], v[0], v[2])).normalized()
                 if len(k) > 3: d = self.Rot(f) @ d
                 P = self.shoulder(S, f) + d * (FIST + v[3])
             out.append((f, P, how))
+        for i, (f, P, how) in enumerate(out):
+            if isinstance(P, float): out[i] = (f, out[i-1][1].lerp(out[i+1][1], P), how)
         self.track("hand" + S, "location", out)
     def rolls(self, S, f0=0, f1=None):
         """degrees per frame the arm spins round its own length (the block turns although the hand does not go anywhere)"""

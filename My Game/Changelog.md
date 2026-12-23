@@ -6,6 +6,11 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 — 2nd M1 is a real punch now (v7, not in the game yet)
+- User: "You are still doing a slapping motion for the 2nd m1, it should be an actual punch". Measured: Sukuna's arm swung 108 degrees round from the side, Yuki's 138 degrees from below.
+- Both rebuilt as straight punches: the hand is yanked back to the ribs while the 1st hit lands (elbow behind the body), then goes out in a straight line. The fist is now 19 and 22 degrees off the arm (a slap is 60 and more) and 0.03 studs off the line.
+- New permanent check for it. Sukuna 33 of 33, Yuki 31 of 33. The 1st hits still come up from the hip in an arc, not changed.
+
 ### 2026-12-22 — Library from eight training videos (Rule 20)
 - Studied: R6 Movement System, Atomic Explosion, Comet Slash (silent), Beam, Fire Guy, Purple Orb, Excalibur Morgan, Astra 6.3. Frame by frame, cuts and loudness measured. Videos are in `References/Media/Training/` (the 50 MB movement one as a smaller copy).
 - New: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].

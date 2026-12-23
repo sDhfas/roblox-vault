@@ -13,7 +13,7 @@ Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLE
 |---|---|---|
 | **1. Whole-body snapshots.** About 30 poses, every part keyed on the same frame, then smoothed by a formula | chest turned 113 to 189 degrees per hit, contact visible for 0 to 1 frame | every control has its own keys on its own frames |
 | **2. Blender was only a dump.** One linear key per frame | 89,040 keys, all linear, nothing to edit by hand | real Bezier curves, the `.blend` is the original and gets read back |
-| **3. Nobody was looking.** The old checks only knew floor and foot sliding | the old combos fail 14 of 30 checks each | 31 checks, picture sheets, real Blender renders |
+| **3. Nobody was looking.** The old checks only knew floor and foot sliding | the old combos fail 14 of 30 checks each | 33 checks, picture sheets, real Blender renders |
 
 ![[m1v7_sukuna_blender.jpg]]
 ![[m1v7_yuki_blender.jpg]]
@@ -49,6 +49,7 @@ Needs `pip install bpy opencv-python-headless numpy` outside of Blender. The `.b
 2. Key in this order: `foot`, `chest`, `hips`, `foot` again (legs in the air), `hand`, `head`.
 3. `python look7.py <clip> sheet.jpg`. Read the checks, then LOOK at the sheet.
 4. Name the three worst things, fix them, look again.
+   - A straight punch = `load` key with the arm slid back (elbow behind the ribs, fist pointing at the target), `("line", .3)` with `drive`, then `hit`. Put its number into `PUNCH` so the slap check looks at it.
 5. `python build7.py <clip>` makes the `.blend`. From now on edit only the `.blend`.
 6. `python export7.py` writes the Lua file. It compares file and Blender: stay under 1 degree.
 7. **Only when the user says go:** put it into `Shared.CombatClips`, set the hit times in the same step, test in Play.
