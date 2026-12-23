@@ -30,3 +30,10 @@ Files live in `References/Media/`.
 - [[REF - Fuga v3 references]] — anime formation + Roblox column; source for v284, corrected in v345, 2026-12-13
 - [[REF - Fuga and WCS overhaul (2 videos)]] — anime Fuga formation (Sukuna's shots only) + Roblox recreation of Fuga and World Cutting Slash; source for the v345 overhaul, 2026-12-22
 - [[REF - Yuki Gravity Field]] — user screenshots: slab ring + dark streaks + flares for Yuki's gravity field (v249)
+
+## VFX
+- [[VFX Standard (Fuga style)]]: the user's minimum bar and art style for every effect (Rule 18, 2026-12-22)
+
+## Library (2026-12-22)
+- [[REFERENCE_BREAKDOWNS]]: eight videos, the timing of each one and five techniques per video. **New videos are added there.**
+- [[PROMPT - Animation Engine (2026-12-22)]] and [[PROMPT - Reference Learning (2026-12-22)]]: the user's own texts

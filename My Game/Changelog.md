@@ -6,6 +6,132 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 (evening) — Sukuna's cuts: Dismantle, Cleave, ragdolls, last M1, place version 364
+- **Why** (user, with the clip "These cuts"): last M1 a cut instead of a kick, slash effects as good as Flame Arrow, a longer Dismantle with more cuts and backflips "like hes having fun", Cleave with "more life and malice", thrown bodies as ragdolls. Full note: [[Sukuna Cuts]].
+- **Dismantle:** 8 small cuts (3 damage each) and one huge one (14) = 38. Was 12. Cooldown 8 s, was 5. He aims with the mouse the whole time, two backflips carry him back.
+- **Cleave:** same damage (8 x 3 + 10), cooldown 9 s. The arm comes up like an uppercut and takes the throat, he looks at them, cuts, tosses them aside.
+- **Ragdoll** for the one he throws: falls and rolls for 1.35 s, then picks himself up.
+- **Last M1:** a cut that reaches 30 studs, damage and stun unchanged (18). First a spin with a backhand cut, then on the user's wish a **backflipping slash**.
+- **M1 combos v7 of Sukuna and Yuki** are in the game too ("Add those m1s to the game").
+- **User's notes on the way, all done:** no sword, no jiggle while he cuts, 4th M1 faster (lands 0.23 s after the click), no head twitch after the throw.
+- **Tested solo:** damage, hit times, cooldowns, cancels, stun, death in his hand, 1.4x size, phase 2, dummy as Sukuna against the player. Console clean, no anti-cheat strikes.
+- **Not tested:** how the backflip slash looks in Roblox (it runs without errors), second player, phone, a real round. Sounds were measured, not heard. **Not published.**
+- Backups: `ServerStorage.Backups.BeforeCombatV7`, `BeforeSukunaV8`.
+
+### 2026-12-22 — 2nd M1 is a real punch now (v7, not in the game yet)
+- User: "You are still doing a slapping motion for the 2nd m1, it should be an actual punch". Measured: Sukuna's arm swung 108 degrees round from the side, Yuki's 138 degrees from below.
+- Both rebuilt as straight punches: the hand is yanked back to the ribs while the 1st hit lands (elbow behind the body), then goes out in a straight line. The fist is now 19 and 22 degrees off the arm (a slap is 60 and more) and 0.03 studs off the line.
+- New permanent check for it. Sukuna 33 of 33, Yuki 31 of 33. The 1st hits still come up from the hip in an arc, not changed.
+
+### 2026-12-22 — Library from eight training videos (Rule 20)
+- Studied: R6 Movement System, Atomic Explosion, Comet Slash (silent), Beam, Fire Guy, Purple Orb, Excalibur Morgan, Astra 6.3. Frame by frame, cuts and loudness measured. Videos are in `References/Media/Training/` (the 50 MB movement one as a smaller copy).
+- New: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
+- Open question: Rule 18 says Fuga style, the new prompt says retro pixelated. Proposal: Fuga for big shapes, cubes and bars for small ones.
+- Nothing in the game was changed.
+
+### 2026-12-22 — Animation engine v7 (Rule 19), not in the game yet
+- Three problems in the old pipeline found and fixed: whole-body snapshots, Blender only used as a dump (89,040 linear keys), no real checking. See [[Blender Animation Pipeline]].
+- New control rig on the default Roblox R6 with the regular smile. Hands and feet are points, every part has its own Bezier keys, the `.blend` is the original.
+- New M1 combos: Sukuna 31 of 31 checks (old 16 of 30), Yuki 29 of 31 (old 16 of 30, the two misses are 0.02 studs at most). Her hand-plant back kick stays.
+- `CombatClips_v7.lua` matches Blender within 0.7 degrees. **Not played in Roblox yet.** The game still runs v6.
+
+### 2026-12-22 — Spiral in the sky removed
+- `Workspace.YukiMassDisk` (386 studs wide, leftover from Yuki's gravity field, unused by any script) moved to `ServerStorage.Backups`. Checked from above and from the lobby floor: sky is clean. See [[Bugs]] #54. Needs a Publish.
+
+### 2026-12-22 — VFX standard: Fuga is the minimum bar (Rule 18)
+- New note [[VFX Standard (Fuga style)]]: how the look is made, all drawing sets, timing of a hit, performance, how to do it for other characters, and a checklist.
+- Found: the fire drawings can't be recoloured in code (colours are painted in), only the white ones can. Each character needs his own set.
+- Measured on this PC: the explosion adds about 121,000 triangles and no frame time. Not measured on a phone. Nothing in the game was changed.
+
+### 2026-12-22 — Flame Arrow written down
+- New note [[Flame Arrow]]: what it does, how it looks beat by beat, where every part lives. Taken from the live game. Nothing in the game was changed.
+- `flame_core.py`, `choreo.py`, the `.blend` and `Assets/VFX/Flame` were never pushed to the shared repo. Listed in the note.
+
+### 2026-12-21 (night) — Combat animation v6: Yuki's back kick is back, Sukuna loosened up, place version 346
+- **Why** (user): "i had yuki doing a back kick as her finisher", "i dont really like the pose she is doing none of them transfer well", "Sukuna punches like to blocky add some life to it".
+- **Yuki:** low loose hands instead of the raised guard. Straight, straight, hook, then the hook's turn becomes the spin: both hands on the floor, mule kick, pushes off and comes round into her stance.
+- **Sukuna:** straight from the hip, overhand, rising hook, front kick. Hips lead, arms drag and swing past, he leans and rolls. His legs stay under him, so they no longer stick out of his trousers as slabs. New stance; Dismantle and the end of Cleave fitted to it.
+- **Stance to walk and back** changes over from the feet up instead of popping in two frames (every class).
+- **Floor guard** in RigAnimator: feet can't go through the floor while one pose turns into another.
+- **Same as before:** damage (Yuki 5 x 4, Sukuna 9/9/11/18 on the dummy), hit times, cooldowns.
+- **Tested solo:** full combos, single hits, walking while punching, stun in the kick, class change in the spin, death in the kick. Console clean. **Not tested:** second player, phone, watching at full speed, a real round. **Not published.**
+- Backup: `ServerStorage.Backups.BeforeCombatV6` (5 modules).
+
+### 2026-12-21 — Combat animation v5: stances, punches, Kamo, Sukuna, Garuda's motion, v319
+- **Why** (user): Kamo looked like he was dancing, punches were robotic, Sukuna should feel dominant. Full note: [[Combat Animation v5]].
+- **Kamo:** archer stance, feet planted, the string hand draws in a straight line. All four M1s, all four moves and the blood reload are new. The bow stays in his hand for 6 s after a fight.
+- **M1s:** Yuki = jab, cross, hook, uppercut (was: hand-plant kick). Sukuna = lead, cross, hook, front kick. Reggie = overhand, sidearm, from the hip, step-in throw. Mai's gun shots were not touched.
+- **Sukuna:** own relaxed idle, new Dismantle, Lunge and Cleave. Flame Arrow and World Cutting Slash keep their animations.
+- **Damage, cooldowns, attack speed: unchanged.** One timing change: Sukuna's FIRST hit lands at 0.24 s (was 0.30), so his opener is a real jab.
+- **Flow:** hits run into each other without stopping, a hit that is not followed up goes back to the stance, attacks while walking keep the walking legs.
+- **Sounds and trails** of a punch start when the fist shoots out, not on the click.
+- **Garuda** (model unchanged): looks round, gathers and surges, swishes his tail; winds himself up into the ball head first and unwinds again; the kick really hits the ball; solid body in the whip.
+- **Voxel Garuda not made:** he is a character from the show, a voxel version would still be him. Offered an original voxel serpent instead; the user said not to swap him, so he stays.
+- **Fixed on the way:** Bugs #47 to #51.
+- **Tested solo, twice:** damage of every M1 and move the same as before (Yuki 5 x 4, Kamo 6/6/7/13, Reggie 5/5/6/12, Sukuna 9/9/11/18, Dismantle 6+6, Cleave 8 x 3 + 10, kick 12 + 16, whip 22, constriction 4 x 5, gravity 8 + 2s). Planted feet move 0.00 in Blender, lowest sole corner 0.00 in a real round at 1.4x size. Stun, death and class change recover. Console clean.
+- **Not tested:** a second player's view, a real phone. Watched as stills, not at full speed. **Not published.**
+- Backup: `ServerStorage.Backups.BeforeCombatV5` (14 modules). `GarudaV2Loaded` (a forgotten import lying in Workspace) was moved to `ServerStorage.Backups`.
+
+### 2026-12-21 — Noritoshi Kamo rework, real sound effects, balance pass, v308
+- **Kamo** (user's "Project 2", phases 5-6): new bow, arrows, blades and trap from Blender, four new bow M1s, four server-run moves. Full note: [[Noritoshi Kamo]]. "Crimson Binding" is now **Crimson Snare**.
+- **Sounds** (user: "they are bad" about the generated ones): every generated combat sound is now Creator Store audio, trimmed and levelled, with several takes that never repeat twice in a row. How it works and how to swap one: [[SFX Library]].
+- **User's own picks:** Sukuna grab 81149584080706, Cleave 138872970959779, sniper 123444285617739, gun drop 9114700557, revolver x5 (9114729252, 9114727430, 9114727268, 9114728959, 9114727718).
+- **Sukuna's Cleave:** the grab sound finishes first (grab 0.15 s, cuts 0.83-1.57 s, throw 1.71 s), animation retimed to match. Damage unchanged (8 x 3 + 10).
+- **Cooldowns (phase 7):** Reggie 12 / 15 / 16 / 22, Kamo 11 / 13 / 16 / 20. Final Invoice damage 55 / 32 -> **45 / 26**, because its cooldown was halved.
+- **No endless stuns:** `StatusService.ChainTime` lets chained holds from Kamo and Reggie total 3 s, then the target can't be held for 2.5 s.
+- **Cooldowns survive** a class change and a reset for Reggie and Kamo. Yuki's and Sukuna's still clear on a class change.
+- **Fixed while re-checking:** arms rolled up to 176 degrees in one frame in some clips (Bug #44), Kamo's legs flipped up to 98 degrees (Bug #45).
+- **Tested on the dummy (solo), twice:** Kamo M1 6/6/7/13, Pierce 26, Blades 3 x 8, Snare 10, Scale speed 16 -> 20.8 -> 16. Reggie M1 5/5/6/12, truck 18, Collateral 3 x 8, ball 26, house 45. Stun, knockback, death, class change and bad requests cancel and clean up. Sounds start on the animation's contact frames. Console clean.
+- **Not tested:** anything by ear, a second player, a real match, a real phone, roll screen by eye, leaving mid-move. **Not published.**
+- Backup: `ServerStorage.Backups.BeforeKamo` (29 items).
+
+### 2026-12-21 — Reggie Star (was Aoi Todo), game title, pistol UI back, v301
+- **Aoi Todo -> Reggie Star** (user's "Project 2", phases 1-4 done in one go at the user's request). Full note: [[Reggie Star]]. Players who own Todo in an old save now own Reggie (`ClassService.RENAMED`).
+- **Start menu title:** CURSED THRONE / JUJUTSU SHOWDOWN in pixel letters above the list (own ScreenGui `ShrineMenuTitle`, letters are data in `ShrineMenu.GLYPHS`). The Play / Credits list moved down 54 px (`LIST`), the Play slashes follow it.
+- **Mai:** pistol charges UI is the original round chamber again (`MaiChamber` taken out of VoxelUI's SCREENS). Rejuvenation icon = 16x16 voxel six-shooter chamber.
+- **Fixed while re-checking:** Pinch Hitter turned toward the camera when the mouse was low on the screen (now only left / right counts); extra "Turn" messages could turn him faster than the limit (now a time budget); the house's warning circle could vanish early if he was stunned in his next move; the ball stopped visually at teammates.
+- **Tested on the dummy (solo):** knives 5/5/6/12, truck 18, Collateral 3 x 8, ball 26, house 55. Stun, knockback, death, class change, auto-release and bad requests all cancel and clean up. Kamo, Yuki and Sukuna M1s and Mai's sniper still work. On-screen button hold / release works with the mouse. Console clean.
+- **Not tested:** a second player's view, a real match, a real phone, roll screen by eye, leaving mid-move. **Not published.**
+- Backups: `ServerStorage.Backups.BeforeReggie` (13 scripts), `ShrineMenu_v2`.
+
+### 2026-12-21 — Pixel UI everywhere + smooth start menu intro, v294
+- **Intro lag fixed** (Bug #43). Measured on the PC: worst intro frame 250 ms -> 21 ms. ShrineMenu now stays black with a few embers (`settle()`) until the art is built, the sound is loaded and the last 0.6 s ran smoothly (gives up after 12 s), so the intro starts about 2 s later. The shrine moves in 40 steps/s, and the menu is destroyed in small pieces (was a 90 ms freeze).
+- **Pixel UI** (user: "update the ui to be mostly voxel style", start menu stays): new `Shared.VoxelSkin` + `StarterPlayerScripts.VoxelUI`. One skin turns UICorner / UIStroke / UIGradient into square bodies, notched pixel borders (light top, dark bottom), 4 colour bands and Press Start 2P text. Screens still set colours on their own strokes and gradients; the skin copies them.
+- **Covers:** match HUD, banner, hotbar, dev chips, shop, roll, defeat/spectate, boss bar, M1 button, reload bar, Mai's chamber, spin, role reveal, lobby signs and leaderboards. NOT the start menu, cutscenes, veil or chant.
+- **New screens:** add the ScreenGui's name to SCREENS in VoxelUI and build it with UITheme as usual.
+- **29 pixel icons** (12x12, `VoxelSkin.Icon(parent, id, theme, props)`): 20 moves on the hotbar + 9 shop items. Text art in the module, no uploads.
+- UITheme: the spinning edge glow is gone (it redrew every HUD panel every frame).
+- Backup: `ServerStorage.Backups.UI_pre_voxel` (UITheme, MoveController, BossHUDController, ShrineMenu).
+- Checked by eye: HUD, hotbar, shop, roll, defeat, spectate, banner, boss bar. Console clean. Not checked: event spin, role reveal, reload bar, M1 button, cooldown overlay, phone screen. **Not published.**
+
+### 2026-12-21 — Start menu: pixel scenery around the shrine, v292
+- User: "add some more voxel art in the background of the start menu, keep the shrine but remove all that dead space". The shrine itself is unchanged.
+- **New scene:** blood moon, mountains, pagodas, halls, torii with rope and paper streamers, stone lanterns, fox statues, graves, red maples, stone steps running down behind PLAY / CREDITS. Lantern glow flickers and leaves fall.
+- **Flow:** fades in from black while the shrine rises. On Play the sky slides up and the ground down.
+- **Where:** `StarterPlayerScripts.ShrineMenu` + new child `ShrineBackdrop` (JSON: palette, 1947 back + 1872 front rects, 16 lights; 4 px cells). Drawn as native Frames in two own ScreenGuis (ShrineMenuBack 4998, ShrineMenuLive 4999). No uploads.
+- The shrine's see-through insides are backed with black so the scene does not show through its mouth.
+- Source sketch: `Assets/StartMenu/scene.py` (same scene; Studio's data is the master, random details differ slightly). Old menu: `ServerStorage.Backups.ShrineMenu_v1`.
+- Tested in Play at 2374x992: intro, Play exit, all three guis removed, console clean, ~190 fps on the PC. Not tested: phone (about 3.8k extra frames while the menu is open), portrait, screens wider than 2.8:1. **Not published.**
+
+### 2026-12-21 — Yuki v9: spiritual pressure inside a dome, faster whip, kick v5, v290
+- **Gravity** (replaces the v6 pressure dome, which read as "goop"). Tried a spacetime grid + black mass (v288): user said no black hole. Now Bleach-style spiritual pressure: violet lines stream straight down and surge once per second.
+- **Everything stays inside the sphere:** lines start on the skin of a dome (field radius 26, `domeTop`) and are clipped by it; tick lines on victims too. Faint violet rim (ForceField ball) shows the edge.
+- **View:** grey-violet screen + dip per surge only for people inside the sphere (YukiGravityCC / YukiGravityBlur). No full-screen lines.
+- **Whip:** crack 0.68 -> **0.42 s**, throw 0.28, lag 0.074, recover 0.2. Damage unchanged (22).
+- **Kick v5:** rubber-band load and release, body rises over the support leg. Contact 0.75 / 0.40 s, damage unchanged.
+- `YukiFXKit` now only holds PressCracks. Old versions: ServerStorage.Backups.Yuki_v5.
+- **Studio's `Shared.BlenderYuki` is the master**; the vault copy `Assets/Animation/BlenderYuki.lua` is stale.
+- Tested in Play: lines stay in the dome, everything cleans up, console clean. The rim was made slightly brighter after that test. Not tested: a second player's view (victim and outsider), knockback, phone performance. The damage area was not changed. **Not published.**
+
+### 2026-12-21 — Yuki v6: gravity is PRESSURE (not rain), flowing kicks, rolling whip, v287
+- **Note:** the place was at v286 before this session; v252-v286 (title menu, HUD changes, "No cooldowns" dev button...) were made outside this log.
+- **Gravity rebuilt** (user: "should look like pressure not rain"). Falling needles, trails, splashes, flares, glyph ring and rising aura removed. One big weight (PressFront) now drops on the whole field once per second (BEAT 1, FALL 0.32) and everything answers on that beat: the air dome squashes, slabs are driven down a notch, dark floor cracks flare purple, 18 loose rocks strain upward then get slammed flat, dust rolls out along the floor. The first weight lands with her slam. Each damage tick drops a small weight on the victim. Victims' view: camera pushed down + screen dips with every press.
+- **Blender meshes:** `Assets/GravityFX/gravity_press.py` -> PressDome 102806101491860, PressFront 72865733447518, PressCracks 114660538543302, PressSkirt 116410461296327 -> `ReplicatedStorage.YukiFXKit`. The three rain meshes moved to the backup.
+- **Kicks v4:** new "flow" bake in yuki_moves.py: hips lead, side lean and free arms/head trail on damped springs (drag, overshoot, settle), 0.1 deg precision instead of whole degrees, no frozen contact key. The leg is one pendulum swing: dip, back, through the target, across, down. Contact times unchanged (0.75 / 0.40).
+- **Whip v3:** the hand draws one full circle and the loop ROLLS from hand to tip (YukiData.LashDir + Whip.Lag 0.10; GarudaFollower POSES.lash v6), rests on the floor, crack echoes back, then he slithers home instead of blending piece by piece. **Crack 0.60 -> 0.68 s** (the hit lands 0.08 s later). Damage unchanged.
+- Backup: ServerStorage.Backups.Yuki_v5. Renders: `Assets/Animation/renders/yuki_v6/`.
+- Tested on the dummy: kick 12, lash 22, gravity 8 + 2 ticks; no leftover effect parts; console clean. Not tested: victim view, knockback (needs a 2nd player), phone performance. **Not published.**
+
 ### 2026-12-13 — Yuki: kick no longer "dancing", Blender gravity needles + glyph ring, v251
 - **Cannon kicks v3** (yuki_moves.py): v2 read as dancing because the body tilted one way loading and flipped the other at contact, both arms flailed and she stepped forward then slid back. Now a grounded front thrust kick: one lean direction the whole move (back + away from the kicking leg), support foot planted, hips square (small yaw), left fist guards the chest, right arm back for balance, leg retracts into stance. Same timing (contact 0.75 / 0.40). Renders: `Assets/Animation/renders/yuki_v4/`.
 - **Gravity streaks made in Blender** (`Assets/GravityFX/gravity_fx.py`): GravityShard (dark twisted needle, falls tip-first) + GravityShardGlow (neon sheath). They now fall from ~30 studs up at 55-85 studs/s, spinning, with a thin purple trail (cleared on respawn), and land with a small glyph splash + sparks.

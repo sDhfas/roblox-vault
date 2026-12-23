@@ -5,6 +5,8 @@ date: 2026-12-09
 # TRAIN - Animation Lessons (read before animating)
 Back to [[00 Start Here]] · [[References Index]] · [[Tips and Tricks]] · [[Blender Animation Pipeline]]
 
+> [!tip] The central note is now [[ANIMATION_PRINCIPLES]] (2026-12-22). New lessons go there. This note keeps the older videos and stays valid.
+
 > [!important] Claude: read this before making or changing ANY animation.
 > The user put these training videos together on 2026-12-09 because the Todo/Yuki M1s were stiff and arm-only. See [[REF - Video M1 Copies 2 (Todo cyan, Yuki purple)]].
 
@@ -60,6 +62,13 @@ The narration in the long videos was transcribed offline (pocketsphinx). The tra
 - **Hitstop** on contact, **arm glow/outline** on the striking limb, **white swing arcs**, and **one big shockwave ring** for heavies.
 - **Stillness before a big move** (iai stance), then the hit, then a delayed reaction.
 - **Monochrome impact frames** (black/white silhouettes) for finishers and ultimates.
+
+### 4b. What makes a fighter look like he is DANCING (user about Kamo, 2026-12-21: "unacceptable")
+- **What he did:** the torso swung 60 to 90 degrees on every shot, the feet were re-placed each time, the free arm was flung in big arcs, he sank and sprang up between shots.
+- **What fixed it:** one stance for the whole combo. Feet planted. Torso turns 5 to 25 degrees. Only the working hand travels, and in a straight line.
+- **Still distinct:** shots differ in height, draw length and weight shift, not in choreography.
+- **Rule of thumb:** if a part moves and it does not load, throw or balance the attack, take the movement out.
+- **R6 trick:** arms can't bend, so pull the arm back along itself and shoot it out. Legs can't bend, so slide them into the hips when the body drops.
 
 ### 5. How to keep improving (from the Devgrams + Draco talk)
 - Study **real references** (fighting games, movies, sports, real life). Copy the posing and timing, then make it your own.

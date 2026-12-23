@@ -10,12 +10,32 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Open
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
+| 46 | Yuki's and Sukuna's cooldowns clear when the player changes class (Reggie's and Kamo's don't) | Use a move, change class and back | YukiService, SukunaService | Low (ask the user first) | 2026-12-21 |
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
 | 85 | The 108 fire / ink meshes (v345) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio for the uploader, and the pictures in [[Flame Arrow]] (version 346) show them on sDhfas's PC too. Not checked: other players in a live server | Join the published game with an account that is neither of the two and cast Fuga. No fire = no permission: paste `Assets/VFX/Flame/fire_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions. Also still open: a real two-client test of both moves | MoveFX.Fire | Medium until checked live | 2026-12-21 |
 
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 59 | Sukuna's head twitched after Cleave's throw | It was a neck crack plus a quick jump into his stance. Both out: one slow turn, the clip hands over to the stance while he still moves (`exit` / `out` in SukunaClips) | 2026-12-22 |
+| 58 | Slash drawings burned out into white light bars | Neon at full white glows too much. Drawn at a grey tint, white only for the first 0.03 s. Impact frames can't overlap any more | 2026-12-22 |
+| 57 | Thrown body hung in the air for 0.2 s and jerked for other players | The server sends its own stream of the fall, screens play it back a moment later (Shared.Ragdoll) | 2026-12-22 |
+| 56 | Sukuna shook with every cut of Cleave | He stands still now, only the victim takes the cuts | 2026-12-22 |
+| 55 | Sukuna's and Yuki's M1s spun the chest 113 to 189 degrees per hit, contact pose only visible for 0 to 1 frame | New combos v7 in the game (version 364) | 2026-12-22 |
+| 54 | Big pale spiral hanging in the sky over the lobby | `YukiMassDisk`, a leftover upload from the gravity field, sat loose in Workspace. No script used it. Moved to `ServerStorage.Backups` | 2026-12-22 |
+| 53 | Feet went up to 0.95 studs through the floor when stunned in the middle of a kick | Floor guard in RigAnimator lifts the hips by that much | 2026-12-21 |
+| 52 | The combat stance popped out in two frames when starting to walk | RigAnimator `stLeg` / `stTop`: legs change over first, chest and arms follow | 2026-12-21 |
+| 51 | Garuda circled Sukuna when the boss player's class was Yuki | GarudaController checks Role / DevKit, same rule as Kamo's bow | 2026-12-21 |
+| 50 | Garuda's ball rolled the wrong way on the way back | `YukiFX.SPIN.return` is negative | 2026-12-21 |
+| 49 | Yuki's kick hit the air: the ball hung 1.2 studs beside and 1.3 above her foot | The ball slides to where the foot lands (`MEET` in YukiFX), then joins the server's line | 2026-12-21 |
+| 48 | Punches: both feet hopped 0.2 studs on the click, feet skated while attacking and walking | The shove comes with the strike (`stepIn`), planted feet, walking legs under an attack | 2026-12-21 |
+| 47 | The body stopped dead for a moment between two M1s (each clip faded in over a frozen pose) | The old pose now fades away on top of the running clip (RigAnimator, `bodyScale` clips) | 2026-12-21 |
+| 45 | Kamo's hips / legs flipped up to 98 degrees in one frame when a clip ended (feet crossed under the body) | `kamo_anims.plant` keeps each foot on its own side of the hips, plus recovery keys | 2026-12-21 |
+| 44 | Arms rolled up to 176 degrees in one frame in Reggie's and Kamo's clips (IK picks either roll) | `Assets/Animation/arm_twist.py` untwists the baked arm before export; use it for every new clip | 2026-12-21 |
+| 43 | Start menu intro stuttered on first load: it started at 1.2 s while the rest of the game was still loading (10 stalls, up to 250 ms) | ShrineMenu waits for smooth frames before the intro (`settle()`) | 2026-12-21 |
+| 42 | Gravity read as rain, then goop; its lines and grey view also spilled outside the field | v9: violet lines clipped to a dome (domeTop), view effect only inside the sphere | 2026-12-21 |
+| 41 | Garuda whip moved as one straight stick (tip only 0.05 s behind the hand) | LashDir replayed later down the body (Lag 0.10), so a loop rolls to the tip | 2026-12-21 |
+| 40 | Yuki kicks looked stiff: all parts keyed on the same frame, contact pose parked, angles rounded to whole degrees | Flow bake (leading hips, spring arms/head, 0.1 deg) | 2026-12-21 |
 | 39 | Yuki's cannon kick looked like dancing: torso roll flipped sides between load and contact, both arms flung wide, step forward + slide back on landing | Kick v3: one lean direction, planted support foot, guard + balance arms, leg retracts in place | 2026-12-13 |
 | 38 | Yuki's Constriction: Garuda fell apart and re-assembled round the target (each piece blended on its own from the idle loop to the coil) | GarudaFollower.Slither: the body follows the head's trail and wraps | 2026-12-13 |
 | 67 | Parts of the pillar could be missing for a frame for someone who had not seen him draw the arrow (freshly made mesh parts miss their first frame) | The explosion's drawings are made ready again when the arrow lands (`Fire.Warm(BLAST)` in `FugaFX.Gather`) | 2026-12-22 |

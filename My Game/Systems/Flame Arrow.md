@@ -1,0 +1,62 @@
+---
+tags: [system, sukuna, vfx]
+status: done
+updated: 2026-12-22
+---
+# Flame Arrow (Fuga)
+Back to [[Systems Index]] · sounds: [[SFX Library]] · animation: [[Blender Animation Pipeline]]
+
+Sukuna's move 3. Written down from the live game (scripts + test casts, place version 346), because the source files are not in this vault.
+
+![[flame_arrow_release.jpg]]
+![[flame_arrow_draw.jpg]]
+![[flame_arrow_pillar.jpg]]
+
+> [!tip] This move is the quality bar for every effect: [[VFX Standard (Fuga style)]]
+
+## What it does
+| | |
+|---|---|
+| Cooldown | 15 s |
+| Wind-up | 2.10 s, can't walk or jump. A stun cancels it |
+| Aim | mouse left / right only, always flies level. Locks 0.12 s before the release |
+| Arrow | 106 studs/s, 138 studs range, stops at walls and at the first thing it hits |
+| Fuse | 0.32 s between landing and blast |
+| Blast | 26 studs radius: 38 damage within 4 studs, falling evenly to 13 at the edge |
+| Also | 0.45 s stun, knock-back away from the centre. Walls block the blast |
+
+Damage is before the boss multiplier (`EventConfig.BossDamageMultiplier`). Phase 2 does not change this move.
+
+## What you see
+| Time | Beat |
+|---|---|
+| 0.00 | fire creeps over his left fist |
+| 0.33 | it bursts alight, he sweeps it across his waist, a ribbon of fire loops round him |
+| 0.85 | both hands pull it into a braided rope of fire |
+| 1.20 | the right hand hooks it off his fingertips |
+| 1.27 | it swells and collapses into the arrow: archer stance, fires catch round his feet |
+| 1.33 | voice "Fuga" + subtitle with the kanji 開 |
+| 2.10 | release: one white frame, wind rings, the arrow leaves small fires on the ground it passes |
+| impact | fire rushes back into one point and the colours drain (0.32 s) |
+| blast | star, black/white flash frames, broken ground, then one straight pillar of fire (21 studs radius) for 1.6 s; it pinches to a red line, smoke rolls out |
+
+The fire is **solid cel-shaded meshes played like a flipbook**, not particles (only the smoke is particles).
+
+## Where it is in the game
+- **Numbers, timing, sounds:** `ReplicatedStorage.Shared.SukunaData`, `D.Flame`
+- **Damage and flight (server):** `ServerScriptService.Services.SukunaService`, `runFlame`
+- **Aim while drawing:** `Controllers.MoveController`
+- **Look:** `Shared.FugaFX`, helped by `Shared.FireMesh` (plays the drawings) and `Shared.CastKit` (camera, glow, flash frames)
+- **Sound + subtitle:** `Shared.SukunaFX`, section FLAME ARROW
+- **Animation:** `Shared.BlenderBossCasts`, `Flame` rows, 60 fps
+- **Fire drawings:** `ReplicatedStorage.MoveFX.Fire` (108 drawings in 21 sets, shared with World Cutting Slash)
+
+## Missing from this vault
+The game's code names these, but they were never pushed to `roblox-vault` (checked every commit, 2026-12-22). Ask the friend (`Ac3sz`) for them:
+- `Assets/Animation/flame_core.py`, `choreo.py` and the `.blend` with the action `SukunaFlameArrow_R6`
+- `Assets/VFX/Flame/` (the scripts that made the fire meshes and textures)
+
+**Without them:** numbers, timing, sounds, colours and effects can all still be changed in the game. The exported animation can be edited too, but only as raw frames. Remaking the fire meshes needs the originals.
+
+## Checked 2026-12-22
+Cast three times in the lobby with the dev kit: draw, voice subtitle, release and pillar all play, console clean. The shots did not go at the dummy, so damage was read from the code, not measured again.

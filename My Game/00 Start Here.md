@@ -1,9 +1,9 @@
 ---
 tags: [home]
-game: "[GAME NAME]"
-updated: 2026-12-12
+game: "Cursed Throne: Jujutsu Showdown"
+updated: 2026-12-22
 ---
-# 00 Start Here — [GAME NAME]
+# 00 Start Here — Cursed Throne: Jujutsu Showdown
 
 > [!important] Claude: read this note first, every chat, before doing anything else.
 
@@ -14,6 +14,21 @@ updated: 2026-12-12
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
+- [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
+- [x] **Animation engine v7 / v8** (2026-12-22, Rule 19): new Blender rig with real curves, 33 checks, new M1 combos for Sukuna and Yuki. In the game since version 364 (user: "Add those m1s to the game"). See [[Blender Animation Pipeline]].
+- [x] Spiral in the lobby sky removed (2026-12-22, Bug #54)
+- [x] **VFX standard set** (2026-12-22, Rule 18): [[VFX Standard (Fuga style)]]. Fuga is the minimum bar and the art style for all effects. Older effects (M1 hits, Yuki, Kamo, Reggie, Mai, Dismantle, Cleave) are below it; redo them only when the user asks.
+- [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files are still with the user's friend (`Ac3sz`), not in this vault.
+- [x] **Combat animation v6** (place version 346): Yuki's hand-plant back kick is the finisher again, new low stance, looser Sukuna punches, smooth stance to walk. See [[Combat Animation v5]]. Waiting for the user's review.
+- [x] **Combat animation v5** (v319, user's "Master prompt: animation overhaul"): new M1s for Yuki, Kamo, Reggie and Sukuna, all of Kamo's moves, Sukuna's idle / Dismantle / Cleave, combat stances, planted feet. Garuda moves better (same model). See [[Combat Animation v5]]. Waiting for the user's review; needs a 2-player test and a phone test. The prompt was cut off at "4.2 Sukuna": ask for the rest.
+- [x] **Noritoshi Kamo rework + real sounds + balance** (v308, "Project 2" phases 5-7): new Blender bow, four bow M1s, Piercing Blood / Blood Edge / Crimson Snare / Flowing Red Scale, all damage on the server. All generated combat SFX replaced with Creator Store audio + the user's own picks. Sukuna's Cleave waits for the grab sound. See [[Noritoshi Kamo]] and [[SFX Library]]. Waiting for the user's review; needs a 2-player test, a phone test and a listen.
+- [x] **Reggie Star replaces Aoi Todo** (v301): thrown-knife M1s, Rental Agreement, Collateral, Pinch Hitter, Final Invoice, all damage on the server. See [[Reggie Star]]. Waiting for the user's review; needs a 2-player test and a phone test.
+- [x] **Game title in the start menu** (v301), above Play / Credits. Mai's pistol charges are back to the original round look; Rejuvenation icon = voxel six-shooter chamber.
+- [x] **Pixel UI + smooth intro** (v294): `Shared.VoxelSkin` skins every game screen, 29 pixel icons. Waiting for the user's review; check phone, role reveal and event spin.
+- [x] **Start menu scenery** (v292): pixel shrine grounds fill the space round the shrine (`ShrineMenu.ShrineBackdrop`). Waiting for the user's review; check on a phone.
+- [x] **Yuki v9** (v290): gravity = violet spiritual pressure inside a dome, grey-violet view only inside it, whip cracks at 0.42 s, kick v5. Waiting for the user's review; needs a 2-player test.
+- [x] **Yuki v6** (v287): gravity = pressure beats (`gravity_press.py` meshes), kicks + whip on the new flow bake (`yuki_moves.py`), whip rolls hand to tip. Waiting for the user's review.
 - [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
 - [x] **Sukuna overhaul (2026-12-22, v345):** Fuga and World Cutting Slash completely redrawn from the anime clip and the Roblox reference as drawn cel-shaded meshes, both animations redone, small captions, camera, layered library sounds. Server unchanged. **Unpublished; needs a two-player test and a mesh permission check** ([[Bugs]] #85). See [[Changelog]] / [[REF - Fuga and WCS overhaul (2 videos)]].
 - [x] **World Cutting Slash, second pass (2026-12-21, v312):** new release (impact frames + giant arc), readable Sukuna and chant, no dead time before the cut, 8 sound layers, real aftermath. Server unchanged. Unpublished, needs a two-player test. See [[Changelog]].
@@ -76,11 +91,20 @@ updated: 2026-12-12
 - [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
+0000. **Sukuna's cuts, check first next time (2026-12-22):**
+    - **Look at the backflip slash (4th M1) in the game.** It runs without errors and carries him back 4 studs, but nobody has looked at it in Roblox yet: the user had to go.
+    - Listen to the new sounds. Test with a second player, on a phone and in a real round.
+    - **Publish** (only the user does that).
+    - Two Claudes work on Sukuna: the other one owns Flame Arrow (`FugaFX`, `SukunaFX`, `SukunaService`, `SukunaData`, `MoveController`, `RigAnimator`, `BlenderBossCasts`). Don't edit those without asking the user. The old Dismantle and Cleave code in there is dead and can go once Flame Arrow is merged.
+    - Ask the user: should the big Dismantle slash also turn people into ragdolls?
+000. **Waiting for the user's go (2026-12-22):**
+    - start using the lessons from the videos on effects (first idea: M1 hit effects),
+    - his answer on the look: Fuga shapes for the big things plus pixels for the small ones?
 00. **Shibuya Sukuna event:** Phases 1-3 done. **Waiting on the user** for:
     - approval before Phase 4 (arena build + teleportation).
     - turning on Game Settings > Security > Enable Studio Access to API Services, so real saving can be tested.
     - **Build Shibuya 2x bigger** (user, 2026-12-12): `EventConfig.Arena.SizeScale = 2`.
-    - The Kamo rework (poison/guided arrows, Red Scale, Crimson Binding) is paused; the KamoArrow model is already in Weapons.
+    - The Kamo rework is **done** (v308, [[Noritoshi Kamo]]); Crimson Binding became Crimson Snare.
 0. **M1 animation (2026-12-09):** before touching any animation, read [[TRAIN - Animation Lessons (read before animating)]]. Yuki punches are now **v8** (yuki8.py, v163). Todo and the original Yuki finisher are **v5**, made with `Assets/Animation/combos5.py` (rubber-band punches, Rule 17) + `r6_ik.py` (IK legs are done). Details and how to re-bake: [[REF - M1 v4 (Todo + Yuki rework)]]. Waiting on the user's verdict.
 0d. **Yuki v3 (v247) awaiting review:** moves re-done in Blender (`yuki_moves.py`, Rule 14 done); tune from the user's notes; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
 0a. **R6 + animation:** all character motion goes through `Shared.RigAnimator` + `Shared.AnimClips` (no uploaded animations). New clips go in AnimClips.
@@ -102,6 +126,7 @@ updated: 2026-12-12
 - [[Systems Index]] — one note per game system (in `Systems/`)
 - [[Scripts Index]] — one note per script (in `Scripts/`)
 - [[References Index]] — reference images, videos and links (in `References/`)
+- **`Library/`** — the central rules for animation and effects: [[ANIMATION_PRINCIPLES]] · [[VFX_PRINCIPLES]] · [[REFERENCE_BREAKDOWNS]] · [[ANIMATION_QUALITY_CHECKLIST]] · [[VFX_QUALITY_CHECKLIST]]
 - [[TRAIN - Animation Lessons (read before animating)]] — what the user's training videos teach (in `References/`)
 - [[Assets Index]]: 3D models and art (in `Assets/`)
 - [[Inbox]] — quick ideas, sort later
@@ -113,7 +138,7 @@ updated: 2026-12-12
    - Create a note in `References/` from [[_Reference Template]], named `REF - <short name>`, and add it to [[References Index]].
    - **Describe** what's in it, **study** it, and **break down how it would work in Roblox**: mechanics, UI, layout, style and scripting ideas.
    - **Research** anything you don't recognise (the game it's from, how a feature is usually built) and add what you find **with sources**.
-   - Add a short **"Takeaways for [GAME NAME]"** section.
+   - Add a short **"Takeaways for Cursed Throne: Jujutsu Showdown"** section.
    - **Link** the note to any related [[Systems Index|Systems]] notes (and add a backlink in those notes).
 3. **After every session**, update:
    - this note (What's done / What's next),
@@ -142,7 +167,10 @@ updated: 2026-12-12
    - Hits **land on the target in front** (a hook crashes into the target, it does not sweep past to the side: that reads as a slap).
    - Spins (back kicks etc.) turn the **whole body**, legs included.
 16. **Write to the vault without being asked** (user, 2026-12-09: "do i have to say to write it for you to write it?"). Rule 3 notes are part of every task, not an extra step. **Every video file the user sends goes into `References/Media/`**, with a note.
-17. **PUNCHES ARE RUBBER BANDS, NOT SWINGS** (user, 2026-12-09, "a very important lesson"): start down, tilt, pull back with the body following, load to the limit, then release like a cannon with the body following. The other hand is the momentum: forward on the load, yanked back on the release. Full lesson: [[TRAIN - Animation Lessons (read before animating)]] (lesson 0).
+17. **PUNCHES ARE RUBBER BANDS, NOT SWINGS** (user, 2026-12-09, "a very important lesson"): start down, tilt, pull back with the body following, load to the limit, then release like a cannon with the body following. The other hand is the momentum: forward on the load, yanked back on the release. Full lesson: [[TRAIN - Animation Lessons (read before animating)]] (lesson 0). **Again on 2026-12-22** ("you are still doing a slapping motion for the 2nd m1, it should be an actual punch"): a punch flies ALONG the arm, a slap flies across it. Cock the arm with the elbow behind the ribs and the fist already pointing at the target, then shoot it out in a straight line. An arm that swings round to the front is a slap. `look7.py` checks it.
+18. **EVERY EFFECT AT LEAST AS GOOD AS FUGA, IN THE SAME ART STYLE** (user, 2026-12-22): "i always want that to be the minimum bar of vfx quality", "always use that weird art style of the vfx i like it a lot unless said otherwise". Drawn cel-shaded meshes played like a flipbook, flat colours, cream highlight, dark rim, impact frames. **Read [[VFX Standard (Fuga style)]] before making or changing any effect** and go through its checklist.
+19. **ANIMATION ENGINE** (user's master prompt, 2026-12-22, full text: [[PROMPT - Animation Engine (2026-12-22)]]): never animate with whole-body snapshots. Every body part gets its own keys, with real curves in Blender. Look at rendered frames before calling anything good, score only with proof. **The preview rig is always the default Roblox R6 with the regular smile** (user, said twice). How: [[Blender Animation Pipeline]].
+20. **LIBRARY** (user's reference prompt, 2026-12-22, full text: [[PROMPT - Reference Learning (2026-12-22)]]): read [[ANIMATION_PRINCIPLES]] before any animation and [[VFX_PRINCIPLES]] before any effect, and finish with the matching checklist. Every new video: study it frame by frame, add it to [[REFERENCE_BREAKDOWNS]], merge the lessons (no new notes), give the user the five best techniques. **Do not put these improvements into the game until the user says go.**
 10. **Never write a loop that can run forever in execute_luau** (Studio freezes and must be force-closed). Check every loop count first, cap it (e.g. `math.min(n, 50)`), and add `task.wait()` in big loops.
 
 **Shikigami:** [[Garuda]], Yuki's circling bone serpent (Blender model and loop, `Shared.GarudaFollower`).
