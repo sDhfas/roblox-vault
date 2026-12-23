@@ -93,3 +93,11 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **Filming tests from outside:** save the camera at `Last + 5`, set your view, restore at `Camera - 3`. Then the aim stays the player's. `user_mouse_input` y is 58 px above the viewport y (top bar).
 - **Teleporting the test character:** set `ACGraceUntil` (server time + 4) on it first, or the anti-cheat puts it back.
 - **Finding library sounds:** search in the style of their descriptions ("Category: Swishes, Asset Type: Sound Effect"), take the ones by ProSoundEffects, record them once and measure where the hit is before setting Start.
+
+## Testing with several players, alone
+- **Real clients without clicking:** put a temporary Script into ServerScriptService that starts with `StudioTestService:GetTestArgs()`, then run `StudioTestService:ExecuteMultiplayerTestAsync(3, "MyTest")` from Edit. The script finds the players, forces a round (`MatchDebug`), deals damage with `DamageService.Deal`, asks the clients what they see through a RemoteFunction, and hands the result back with `EndTest(text)`. Takes about 80 seconds. Delete both scripts afterwards.
+- **"Rejoining" in Studio:** write a player's save under the id of the next test player (`DataDebug` setRaw, ids are -1, -2, -3 ...), then `StudioTestService:AddPlayers(1)`.
+- **Look at many effects at once:** build them on copies of your own character on a platform high above the map and take one picture per row. That is how the 20 auras were compared, and why the thin first version was noticed.
+
+## Energy round a body
+- **Let every face look inwards.** Roblox doesn't draw the back of a face, so only the half behind the body is visible, from every side. It looks like the auras in the anime and never covers the character.

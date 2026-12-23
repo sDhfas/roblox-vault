@@ -1,7 +1,7 @@
 ---
 tags: [home]
 game: "Cursed Throne: Jujutsu Showdown"
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 # 00 Start Here — Cursed Throne: Jujutsu Showdown
 
@@ -14,6 +14,7 @@ updated: 2026-12-22
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **[[Aura System]]** (2026-12-23, place version 390, **not published**): 20 auras, 4 crates, a meter that fills from damage to Sukuna, G turns the aura on. Crates are not on sale yet.
 - [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
 - [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
 - [x] **Animation engine v7 / v8** (2026-12-22, Rule 19): new Blender rig with real curves, 33 checks, new M1 combos for Sukuna and Yuki. In the game since version 364 (user: "Add those m1s to the game"). See [[Blender Animation Pipeline]].
@@ -91,6 +92,11 @@ updated: 2026-12-22
 - [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
+00000a. **Aura system, open points (2026-12-23):** full note [[Aura System]].
+    - The user decides: Robux prices, and whether Claude or he makes the four products. Until then the buttons say NOT ON SALE YET.
+    - Before publishing: questionnaire (paid random items) and mesh permissions ([[Bugs]] #89, together with #85).
+    - The user should listen to the 21 new sounds and look at all 20 auras. Phone test.
+    - Idea he hasn't answered yet: should every player get one free aura to start with?
 00000. **Flame Arrow, new wind-up: waiting for the user's pick (2026-12-22, 23:45).** He asked for both looks and said "wait for my approval to proceed". Clips: `References/Media/Flame Arrow 1 lava fire.mp4` and `Flame Arrow 2 see-through fire.mp4`.
     - It is in the open place but **not saved** (last saved version: 364).
     - After his pick: set `KaiData.Flame.Look`, test stun, 1.4x size and a second viewer, save, tell him to publish. See [[Flame Arrow]].
