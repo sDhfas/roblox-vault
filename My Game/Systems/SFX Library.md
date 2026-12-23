@@ -12,7 +12,7 @@ Back to [[Systems Index]] · since v308.
 - `start` / `stop` cut the silence, so the hit lands on the frame it is played. `loudness` is the measured level; everything is evened out to 430.
 - **Swap a sound:** put the new id in its row, measure its loudness, set start / stop to where the sound begins and ends.
 - Cutscene sounds: attributes on `ReplicatedStorage.CutsceneFX.Sounds` (`name`, `name_start`, `name_gain`).
-- Flame Arrow cues store their own ids.
+- Flame Arrow cues store their own ids. So do Dismantle and Cleave: `Shared.KaiData` (four takes of one slash, the long Dismantle recording under everything, great slash, flips, throw, fall).
 - Sounds were chosen by name and measurement, **not by ear**. The user has to listen.
 - The theme music is still the generated one.
 

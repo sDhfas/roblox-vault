@@ -18,6 +18,7 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | [[#6 Purple Orb]] | 0:23 | yes | calm before the hit, floor and wind |
 | [[#7 Excalibur Morgan]] | 0:23 | yes | camera rhythm, guide line |
 | [[#8 Astra 6.3]] | 0:25 | yes | **the pixel look** |
+| [[#9 These cuts]] | 1:22 | yes | how Sukuna cuts: black slashes, lazy body |
 
 ---
 ## 1 R6 Movement System
@@ -162,6 +163,19 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Square tunnel that spins fast, about 15 degrees per frame (1.5 to 2.0 s) | speed and depth with one simple shape | 8 to 10 square rings in a row, each turned a bit further | dashes, domain entry |
 | Impact frames in small groups, every frame a new picture: red negative, violet, cyan (0.5 s), later black and white, then violet (10.5 and 11.2 s) | the coloured one leads back into the scene | `K.ink`, then a flat wash | abilities |
 | One blue family: 75 to 80 % blue, only 3 to 4 % pink (measured) | busy but calm to look at | fixed palette per class | everybody |
+
+---
+## 9 These cuts
+`REF sukuna these cuts.mp4` (in `References/Media/`, sent by the user 2026-12-22 for Dismantle). Anime clip, 640 x 360. Used for [[Sukuna Cuts]].
+![[ref_kai.jpg]]
+
+| Technique | Why it works | How we do it | Who gets it |
+|---|---|---|---|
+| A cut is a black core with a hard white edge. It appears wide and soft and is sharp after about 4 frames (1.20 to 1.35 s) | reads as a slit in the picture, not as a light | `Kai` and `Cut` drawings, white-hot for 0.03 s, then ink | every slash of Sukuna |
+| Two lazy flicks of the fingers, body turned away (0.70 to 1.15 s) | he doesn't care, so he looks dangerous | small hand, no big wind-up | start of Dismantle |
+| Flips: tucked, then thrown wide open, laughing (21.7 to 23 s, 49.5 to 51.1 s) | two clear silhouettes per flip | `airR` / `airL` keys: tuck, then arms and legs out | Dismantle, 4th M1 |
+| The big one is a black torn mass with a straight front edge that breaks into slivers (41.5 to 42.05 s) | size without glow | `Great` set, 7 drawings | last cut of Dismantle |
+| Glint, then the whole picture white and black for 2 to 6 frames (45.7 to 46.4 s). Things fall apart half a second after the line (68.6 to 69.15 s) | the eye sees the cut first, the damage after | `ink()` on contact only, lines hang in the air and flare up at the throw | Cleave, Dismantle |
 
 ---
 ## Contradictions between the videos

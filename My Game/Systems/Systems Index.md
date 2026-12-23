@@ -15,4 +15,5 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Noritoshi Kamo]] | Waiting for review | KamoService, CasterKit, KamoController, Shared.KamoData / KamoBow / KamoFX / BlenderKamo | blood archer class |
 | [[SFX Library]] | Waiting for a listen | Shared.SFX, CutsceneFX.Sounds | all combat sounds, how to swap one |
 | [[Combat Animation v5]] | Waiting for review | Shared.CombatClips, RigAnimator, AnimClips, BlenderBossCasts, CombatController | stances, M1s, Kamo + Sukuna clips |
+| [[Sukuna Cuts]] | Waiting for review | KaiService, KaiClient, Shared.KaiData / KaiFX / SukunaClips / Ragdoll / GetUpClip | Dismantle, Cleave, last M1, ragdolls |
 | [[Flame Arrow]] | Done | SukunaService, SukunaFX, MoveController, Shared.SukunaData / FugaFX / FireMesh / CastKit | Sukuna move 3; source files missing |

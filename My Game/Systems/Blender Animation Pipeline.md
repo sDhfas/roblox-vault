@@ -1,12 +1,16 @@
 ---
 tags: [system, animation]
-status: v7 ready, NOT in the game yet
+status: v8, in the game since place version 364
 updated: 2026-12-22
 ---
 # Blender Animation Pipeline
 Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLES]] · checks: [[ANIMATION_QUALITY_CHECKLIST]] · the user's text: [[PROMPT - Animation Engine (2026-12-22)]]
 
-> [!warning] The v7 combos are finished in Blender but **not in the game**. The user said: do not modify the game until he says go.
+> [!important] Newest folder: `Assets/Animation/v8/` (2026-12-22, in the game). Same rig and rules as v7, plus:
+> - `air8.py`: flips, spins and arms in the air (the body may turn over completely, limbs are keyed as seen from the body).
+> - `sukuna8.py` (M1s, 4th = backflipping slash), `dismantle8.py`, `cleave8.py`, `held8.py` (the one in his hand), `getup8.py`.
+> - `look8.py <clip> sheet.jpg` = pictures and numbers, `pair8.py` = Sukuna and his victim together, `build8.py` = all `.blend` files, `export8.py` = the three Lua modules (`CombatClips`, `SukunaClips`, `GetUpClip`).
+> - How it plays in the game: [[Sukuna Cuts]].
 
 ## The three problems that were found and fixed (2026-12-22)
 | Problem | Proof | Fix |
@@ -55,11 +59,12 @@ Needs `pip install bpy opencv-python-headless numpy` outside of Blender. The `.b
 7. **Only when the user says go:** put it into `Shared.CombatClips`, set the hit times in the same step, test in Play.
 
 ## Still open
-- [ ] v7 combos into the game (hit frames moved by up to 0.007 s, exits are new)
-- [ ] Reggie, Kamo, Sukuna's casts and the stances are still v5 / v6 clips
+- [x] v7 combos into the game (version 364)
+- [x] Sukuna's Dismantle, Lunge and Cleave are new (v8)
+- [ ] Reggie, Kamo and the stances are still v5 / v6 clips
 - [ ] Clips for landing, stopping and starting (see [[REFERENCE_BREAKDOWNS]] 1)
 
 ## Older pipelines (history)
-- **v5 and v6:** `fight_core.py`, `combat_clips.py`, `export_clips.py`, see [[Combat Animation v5]]. Still what the game plays today.
+- **v5 and v6:** `fight_core.py`, `combat_clips.py`, `export_clips.py`, see [[Combat Animation v5]]. Reggie, Kamo and the stances still use them.
 - **v1 to v4:** `r6_anim.py`, `combos*.py`, `r6_ik.py`, baked to `Shared.BlenderClips`. The angle conversion is the same: Roblox (x, y, z) is Blender (x, -z, y), `CFrame.Angles` is Euler `ZYX`.
 - Reference: [[REF - JJS R6 M1 Animation Tutorial]].

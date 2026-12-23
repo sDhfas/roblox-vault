@@ -14,8 +14,9 @@ updated: 2026-12-22
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
 - [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
-- [~] **Animation engine v7** (2026-12-22, Rule 19): new Blender rig with real curves, 33 checks, new M1 combos for Sukuna and Yuki. **Finished in Blender, NOT in the game:** the user said to wait for his go. See [[Blender Animation Pipeline]].
+- [x] **Animation engine v7 / v8** (2026-12-22, Rule 19): new Blender rig with real curves, 33 checks, new M1 combos for Sukuna and Yuki. In the game since version 364 (user: "Add those m1s to the game"). See [[Blender Animation Pipeline]].
 - [x] Spiral in the lobby sky removed (2026-12-22, Bug #54)
 - [x] **VFX standard set** (2026-12-22, Rule 18): [[VFX Standard (Fuga style)]]. Fuga is the minimum bar and the art style for all effects. Older effects (M1 hits, Yuki, Kamo, Reggie, Mai, Dismantle, Cleave) are below it; redo them only when the user asks.
 - [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files are still with the user's friend (`Ac3sz`), not in this vault.
@@ -72,8 +73,13 @@ updated: 2026-12-22
 - [x] **Phase 3 — Sukuna assets + role reveal (2026-12-12, v157):** user-provided Roblox assets (head, shirt, pants, floating Mahoraga wheel) applied to the Sukuna player on round start. RoleRevealUI: darken/vignette/flash/shake for Sukuna, blue card for Sorcerers, red world FX on boss. Wheel uses spring-follow with bob and spin. Rule 14 deviation: SukunaReveal clip is keyframed, not Blender-baked.
 
 ## What's next
+0000. **Sukuna's cuts, check first next time (2026-12-22):**
+    - **Look at the backflip slash (4th M1) in the game.** It runs without errors and carries him back 4 studs, but nobody has looked at it in Roblox yet: the user had to go.
+    - Listen to the new sounds. Test with a second player, on a phone and in a real round.
+    - **Publish** (only the user does that).
+    - Two Claudes work on Sukuna: the other one owns Flame Arrow (`FugaFX`, `SukunaFX`, `SukunaService`, `SukunaData`, `MoveController`, `RigAnimator`, `BlenderBossCasts`). Don't edit those without asking the user. The old Dismantle and Cleave code in there is dead and can go once Flame Arrow is merged.
+    - Ask the user: should the big Dismantle slash also turn people into ragdolls?
 000. **Waiting for the user's go (2026-12-22):**
-    - put the v7 M1 combos (Sukuna, Yuki) into the game,
     - start using the lessons from the videos on effects (first idea: M1 hit effects),
     - his answer on the look: Fuga shapes for the big things plus pixels for the small ones?
 00. **Shibuya Sukuna event:** Phases 1-3 done. **Waiting on the user** for:

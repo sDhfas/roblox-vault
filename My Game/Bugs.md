@@ -10,7 +10,6 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Open
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
-| 55 | Sukuna's and Yuki's M1s spin the chest 113 to 189 degrees per hit, contact pose only visible for 0 to 1 frame | Play their M1 combo | `Shared.CombatClips` (v6) | Medium: fix is ready as v7, waits for the user's go | 2026-12-22 |
 | 46 | Yuki's and Sukuna's cooldowns clear when the player changes class (Reggie's and Kamo's don't) | Use a move, change class and back | YukiService, SukunaService | Low (ask the user first) | 2026-12-21 |
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
 | 11 | MCP screen_capture / video_capture time out (plugin version changed warning) | Any screenshot in Play or Edit | Studio Assistant plugin | Low (tooling) | 2026-12-08 |
@@ -18,6 +17,11 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Fixed
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 59 | Sukuna's head twitched after Cleave's throw | It was a neck crack plus a quick jump into his stance. Both out: one slow turn, the clip hands over to the stance while he still moves (`exit` / `out` in SukunaClips) | 2026-12-22 |
+| 58 | Slash drawings burned out into white light bars | Neon at full white glows too much. Drawn at a grey tint, white only for the first 0.03 s. Impact frames can't overlap any more | 2026-12-22 |
+| 57 | Thrown body hung in the air for 0.2 s and jerked for other players | The server sends its own stream of the fall, screens play it back a moment later (Shared.Ragdoll) | 2026-12-22 |
+| 56 | Sukuna shook with every cut of Cleave | He stands still now, only the victim takes the cuts | 2026-12-22 |
+| 55 | Sukuna's and Yuki's M1s spun the chest 113 to 189 degrees per hit, contact pose only visible for 0 to 1 frame | New combos v7 in the game (version 364) | 2026-12-22 |
 | 54 | Big pale spiral hanging in the sky over the lobby | `YukiMassDisk`, a leftover upload from the gravity field, sat loose in Workspace. No script used it. Moved to `ServerStorage.Backups` | 2026-12-22 |
 | 53 | Feet went up to 0.95 studs through the floor when stunned in the middle of a kick | Floor guard in RigAnimator lifts the hips by that much | 2026-12-21 |
 | 52 | The combat stance popped out in two frames when starting to walk | RigAnimator `stLeg` / `stTop`: legs change over first, chest and arms follow | 2026-12-21 |

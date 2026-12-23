@@ -6,6 +6,18 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 (evening) — Sukuna's cuts: Dismantle, Cleave, ragdolls, last M1, place version 364
+- **Why** (user, with the clip "These cuts"): last M1 a cut instead of a kick, slash effects as good as Flame Arrow, a longer Dismantle with more cuts and backflips "like hes having fun", Cleave with "more life and malice", thrown bodies as ragdolls. Full note: [[Sukuna Cuts]].
+- **Dismantle:** 8 small cuts (3 damage each) and one huge one (14) = 38. Was 12. Cooldown 8 s, was 5. He aims with the mouse the whole time, two backflips carry him back.
+- **Cleave:** same damage (8 x 3 + 10), cooldown 9 s. The arm comes up like an uppercut and takes the throat, he looks at them, cuts, tosses them aside.
+- **Ragdoll** for the one he throws: falls and rolls for 1.35 s, then picks himself up.
+- **Last M1:** a cut that reaches 30 studs, damage and stun unchanged (18). First a spin with a backhand cut, then on the user's wish a **backflipping slash**.
+- **M1 combos v7 of Sukuna and Yuki** are in the game too ("Add those m1s to the game").
+- **User's notes on the way, all done:** no sword, no jiggle while he cuts, 4th M1 faster (lands 0.23 s after the click), no head twitch after the throw.
+- **Tested solo:** damage, hit times, cooldowns, cancels, stun, death in his hand, 1.4x size, phase 2, dummy as Sukuna against the player. Console clean, no anti-cheat strikes.
+- **Not tested:** how the backflip slash looks in Roblox (it runs without errors), second player, phone, a real round. Sounds were measured, not heard. **Not published.**
+- Backups: `ServerStorage.Backups.BeforeCombatV7`, `BeforeSukunaV8`.
+
 ### 2026-12-22 — 2nd M1 is a real punch now (v7, not in the game yet)
 - User: "You are still doing a slapping motion for the 2nd m1, it should be an actual punch". Measured: Sukuna's arm swung 108 degrees round from the side, Yuki's 138 degrees from below.
 - Both rebuilt as straight punches: the hand is yanked back to the ribs while the 1st hit lands (elbow behind the body), then goes out in a straight line. The fist is now 19 and 22 degrees off the arm (a slap is 60 and more) and 0.03 studs off the line.
