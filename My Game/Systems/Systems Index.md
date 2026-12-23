@@ -17,3 +17,4 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Combat Animation v5]] | Waiting for review | Shared.CombatClips, RigAnimator, AnimClips, BlenderBossCasts, CombatController | stances, M1s, Kamo + Sukuna clips |
 | [[Sukuna Cuts]] | Waiting for review | KaiService, KaiClient, Shared.KaiData / KaiFX / SukunaClips / Ragdoll / GetUpClip | Dismantle, Cleave, last M1, ragdolls |
 | [[Flame Arrow]] | Done | SukunaService, SukunaFX, MoveController, Shared.SukunaData / FugaFX / FireMesh / CastKit | Sukuna move 3; source files missing |
+| [[Aura System]] | Waiting for review | AuraService, AuraCrateService, PurchaseService, Shared.Aura / AuraFX, AuraController / AuraHUD / AuraUI | 20 auras, 4 crates, meter, G |

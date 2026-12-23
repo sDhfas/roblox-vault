@@ -14,12 +14,14 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
 | 85 | The 108 fire / ink meshes (v345) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio for the uploader, and the pictures in [[Flame Arrow]] (version 346) show them on sDhfas's PC too. Not checked: other players in a live server | Join the published game with an account that is neither of the two and cast Fuga. No fire = no permission: paste `Assets/VFX/Flame/fire_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions. Also still open: a real two-client test of both moves | MoveFX.Fire | Medium until checked live | 2026-12-21 |
 | 88 | Sukuna's (and Yuki's) legs slide up into the torso when they drop low or turn: up to 0.94 studs in Dismantle, 0.72 in Cleave and Sukuna's M1s, 0.71 in Yuki's M1s, 0.74 in the get-up. User: "the legs are looking goofy they are like clipping within the body" | Run `python3 legs8.py` in `Assets/Animation/v8/`, or look at the hips in the moves | `SukunaClips`, `CombatClips`, `GetUpClip`. Flame Arrow is already fixed (`air8.py`, `Take.hips`) | Medium | 2026-12-22 |
+| 89 | The 174 aura and crate meshes (v390) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio. Not checked: other players in a live server | Join the published game with an account that is neither of the two and open the aura shop. Empty crate pictures = no permission: paste `Assets/VFX/Flame/aura_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions, together with the list of #85 | MoveFX.Aura | Medium until checked live | 2026-12-23 |
 
 ## Fixed
-Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 89.
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 91.
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 90 | Opening an aura crate threw an error every frame after the reveal (the rays were deleted, their loop kept running) | The loop checks that the rays still exist. Found in the first test, never in a saved version | 2026-12-23 |
 | 59 | Sukuna's head twitched after Cleave's throw | It was a neck crack plus a quick jump into his stance. Both out: one slow turn, the clip hands over to the stance while he still moves (`exit` / `out` in SukunaClips) | 2026-12-22 |
 | 58 | Slash drawings burned out into white light bars | Neon at full white glows too much. Drawn at a grey tint, white only for the first 0.03 s. Impact frames can't overlap any more | 2026-12-22 |
 | 57 | Thrown body hung in the air for 0.2 s and jerked for other players | The server sends its own stream of the fall, screens play it back a moment later (Shared.Ragdoll) | 2026-12-22 |

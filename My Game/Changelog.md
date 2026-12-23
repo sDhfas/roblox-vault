@@ -6,6 +6,16 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (00:30) — Aura system: 20 auras, 4 crates, meter, G. Place version 390, not published
+- **What** (user's prompt "Complete aura, crate & awakening system"): sorcerers wear an aura, fill a meter by hurting Sukuna, and G turns the aura on for 15 s. Full note: [[Aura System]].
+- **Changed on the way** (user): "drop the g moves i just wabted g to be how you use the aura". So no G attacks.
+- **Looks:** 20 different ones, 174 own drawn meshes. First version looked too thin in the game (only small flames at the legs), so each aura got its own energy round the whole body. It is always drawn behind the body and never covers it.
+- **Crates:** shop with all chances, inventory, opening with a reel like the class roll, collection with live preview. **Not on sale yet:** the four Robux products and their prices are the user's decision.
+- **New for the whole game:** `PurchaseService` handles all Robux receipts, `DamageService.AddModifier`.
+- **Tested** with three clients in a real round (38 checks passed), plus saving and simulated purchases. **Not tested:** phone, live server, real Robux, a listen.
+- **Version 390 also holds what else was open in the shared session:** the unfinished Flame Arrow wind-up (it was "not saved" until now, it still waits for the user's pick) and the start of the new class Ryu Ishigori. Nothing of that was changed.
+- Backup of the touched scripts: `ServerStorage.Backups.BeforeAura_20261222`.
+
 ### 2026-12-22 (22:50) — Second look at the eight training videos (Library)
 - Same eight videos as in the entry "Library from eight training videos", this time only what was missing: body animation, how the shapes are built, how fast they grow and die, Blender or Roblox. Five new picture sheets (`ref2_...`).
 - Where it is: "Second look" under every video in [[REFERENCE_BREAKDOWNS]] plus the building plan at the end, principles 12 to 17 and five timing rows in [[ANIMATION_PRINCIPLES]], the growth table in [[VFX_PRINCIPLES]], six new lines in the two checklists.

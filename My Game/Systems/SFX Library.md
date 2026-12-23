@@ -14,6 +14,7 @@ Back to [[Systems Index]] · since v308.
 - Cutscene sounds: attributes on `ReplicatedStorage.CutsceneFX.Sounds` (`name`, `name_start`, `name_gain`).
 - Flame Arrow cues store their own ids. So do Dismantle and Cleave: `Shared.KaiData` (four takes of one slash, the long Dismantle recording under everything, great slash, flips, throw, fall).
 - Sounds were chosen by name and measurement, **not by ear**. The user has to listen.
+- Aura and crate sounds (since v390): 21 rows at the top of `Shared.SFX` (`dog_growl` to `crate_open`), all from the Creator Store, start / stop / loudness measured in a playtest.
 - The theme music is still the generated one.
 
 ## The user's own picks (don't replace)
