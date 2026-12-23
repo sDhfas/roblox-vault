@@ -20,6 +20,9 @@ Not finished until every line is yes, or the reason is written down.
 - [ ] The big shape is full size on its first visible frame
 - [ ] Drawings swap 12 to 26 times a second and never leave an empty frame
 - [ ] Impact frames: right number for the size of the hit, every drawing different
+- [ ] Impact frames switch between bright and dark, never three bright ones in a row
+- [ ] A slash covers about two thirds of its arc on the first drawing
+- [ ] Between two stages the light really drops
 - [ ] Nothing important only fades out
 
 **World**

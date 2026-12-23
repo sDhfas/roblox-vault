@@ -8,6 +8,8 @@ Back to [[00 Start Here]] · lessons: [[ANIMATION_PRINCIPLES]] · [[VFX_PRINCIPL
 **How they were studied:** every video was opened frame by frame, cuts and loudness were measured by script. Nothing here comes from a tutorial voice: none of these videos explains how it was made. "How we do it" is therefore Claude's own plan, not what the makers did.
 Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 
+> [!info] **Second look, 2026-12-22 at night, from Ac3sz's side.** Same eight videos, this time only what was missing: what the BODIES do, how the shapes are built, and how fast they grow and die. Times are in the video. Numbers were measured by script unless it says "by eye".
+
 | Video | Length | Sound | Teaches |
 |---|---|---|---|
 | [[#1 R6 Movement System]] | 6:50 | yes | body timing on R6 |
@@ -45,6 +47,17 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 
 **Also seen, for later:** footstep and landing sounds per floor material, dust on sand and snow, stamina bar beside the body.
 
+### Second look: tilt and step length
+![[ref2_movement_tilt.jpg]]
+| What | Numbers |
+|---|---|
+| Running sideways (14.9 to 17.0 s) | the body tips INTO the run: about 14 degrees after 0.13 s, 20 to 25 after half a second, back to straight in 0.45 s (by eye, give or take 3) |
+| Head in the tilt | goes along only 5 to 10 degrees, so the eyes stay level |
+| Legs in the tilt | trail behind it, the outer leg swings out about 60 degrees (by eye) |
+| One full cycle, two steps | sprint 0.50 s, walk 0.97 s, crouch walk 1.1 to 1.2 s |
+| Jump (52.1 s) | no crouch before it. He is simply in the air, the arms float up to shoulder height on the way down |
+| Not measurable | crawl and climb cycles: no clear repeat in the picture |
+
 ---
 ## 2 Atomic Explosion
 `TRAIN vfx atomic explosion.mp4`, 30 fps. Plays twice (0:00 near, 0:12 far).
@@ -59,6 +72,13 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Lightning and stars at 8.2, red haze at 9, smoke until 11 | the end tells how big it was | keep 2 s of leftovers | Fuga |
 
 **Watch out:** at 6 to 8 s you can't see the player any more. Fine for a showcase, not for a fight.
+
+### Second look: why every stage feels huge
+- **The light falls between the stages:** 17 % of the picture lit, down to 6 %, then 43 % down to 18 %. Only about two fifths is left when the next stage starts.
+- A stage is at full size 0.2 to 0.3 s after its impact frame.
+- **One black block flies right past the camera** (6.6 to 7.25 s). One cheap part, and the whole blast has depth.
+- The raised rim of the crater stays as a black outline in front of the red haze (8.4 to 9.3 s).
+- The caster is tiny and dark. Nothing about his body can be learned here.
 
 ---
 ## 3 Comet Slash
@@ -79,6 +99,20 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Colour tells the time | no fade needed | one mesh per colour step | all slashes |
 | Breaks into shards | solid things break, they do not fade | 3 or 4 drawings with more and more holes | Dismantle, M1 arcs |
 | Fat in the middle, needle ends | speed in a still picture | crescent mesh, not a flat ribbon | M1 swing arcs |
+
+### Second look: how the slash is built (60 fps)
+![[ref2_comet_build.jpg]]
+| After the first drawing | Arc covered |
+|---|---|
+| 0.00 s | 188 of about 290 degrees (as seen in the picture): **two thirds are there on the very first drawing** |
+| 0.03 s | 248 |
+| 0.10 s | 276 |
+| 0.12 s | complete |
+
+- The picture clearly changes on about every second frame (15 changes in the first 26 frames).
+- **Five layers:** ragged bright edge outside with the spikes pointing backwards, smooth body, dark blue shadow inside, black streaks where the swing began, a thin needle at the tip that keeps sliding after the body has stopped.
+- **The next colour comes in two steps:** a thin line first (0.23 s), then the whole thing flips in one frame (0.33 s).
+- It dies from where the swing BEGAN. After 0.6 s the area halves about every tenth of a second. 95 % is gone after 1.1 s, the last sliver after 1.3 s.
 
 ---
 ## 4 Beam
@@ -104,6 +138,20 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Beam made of flowing chunks, not a smooth tube, on a picture that is 81 % dark | reads as energy with weight, the dark makes it glow | drawn chunk meshes that swap | Piercing Blood |
 | Flash to end it, 3 s of dots | the end is a beat too | one white shape for 3 frames | all beams |
 
+### Second look: how something big moves
+![[ref2_beam_creature.jpg]]
+| The creature | Time |
+|---|---|
+| rises behind him, head first, then chest | 3.28 to 4.1 s |
+| arms go wide and are held | 4.2 to 4.5 s |
+| throws itself forward, the hands hit the floor | 4.52 to 4.86 s |
+| **the body bounces up once, 0.15 s AFTER the hands** | 5.02 s |
+| settles | until 5.6 s |
+
+- The small caster stands in front of it the whole time. That is the only reason it looks giant.
+- The caster: weight to one side first (1.15 s), then the arm crosses his face and stays there 0.9 s. The glint comes after the arm is down.
+- **The beam starts too big:** 15 % of the picture on its first frame, about 10 % a third of a second later. Together with the grey wind strokes the first frame is 26 % full.
+
 ---
 ## 5 Fire Guy
 `TRAIN vfx fire guy.mp4`, 60 fps, by PidgeyDev. A whole ultimate as a cutscene.
@@ -118,6 +166,24 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Every hit in the air gets a small white star and a thin ring, camera stands still (21.1, 21.5 s) | many hits stay readable | cheap star and ring from the pool | Cleave, multi-hits |
 
 **Pixel moment:** 31.6 and 31.8 s, blocks and colour split. Good match for our look.
+
+### Second look: the best body animation of the eight
+![[ref2_fire_hold_snap.jpg]]
+| Time | Body |
+|---|---|
+| 0.07 to 0.33 s | drops into the stance in 0.26 s: front leg slides towards the camera, chest folds over it, hand to the floor. Then 0.4 s of hold with a tiny drift |
+| 14.6 to 15.3 s | a fist in his face, but no hit: it pushes him a little on every frame for 0.7 s. Then he smiles |
+| 15.5 to 16.1 s | kick: leg up in 0.13 s, held in front of the lens for 0.4 s, strike in about 4 frames |
+| 18.0 to 18.65 s | hangs behind the falling enemy for 0.6 s, gone in ONE frame, only rings stay |
+| 19.56 to 20.3 s | landing crouch held for 0.7 s, dust and floor pieces move around him |
+| 21.1 to 23.0 s | combo rhythm: hit flashes at 21.13, 21.48 and 21.98, then twelve in one second |
+| 26.3 to 27.1 s | dive kick: the foot leads, everything else trails. The glint sits on the foot |
+| 30.5 to 31.2 s | foot on the enemy for 0.7 s, and only THEN the big blast |
+
+- **Hold, snap, hold.** You see two poses and a smear, never the way between them.
+- **A held pose is never frozen.** It drifts a few degrees the whole time.
+- **The limb that hits points into the camera.** An R6 leg is only a block, but close to the lens it fills half the picture.
+- **A cloud ring at every change of direction in the air** (24.4, 24.9, 25.6 s) shows what pushed him.
 
 ---
 ## 6 Purple Orb
@@ -134,6 +200,11 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 
 **Also:** the subtitle types itself and the key word has the colour of the move. Fits our Fuga subtitle.
 
+### Second look
+- The floor slabs do not rise. They are simply up on the first frame after the black picture (19.78 s) and then slide outwards for almost a second. The wind strokes are gone after 0.5 s.
+- The camera hardly moves for 15 seconds, then circles him for one second (15.5 to 16.3 s). Because it is the first real move, everybody notices it.
+- He hardly moves at all. The stillness is the acting. His hands are too small in the picture to copy.
+
 ---
 ## 7 Excalibur Morgan
 `TRAIN vfx excalibur morgan.mp4`, 30 fps, by PidgeyDev.
@@ -149,6 +220,23 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 
 **Watch out:** from 4 to 8 s everything is white and pink, nothing can be read. We need darker gaps.
 
+### Second look: the camera shows the force going through the body
+![[ref2_excalibur_chain.jpg]]
+| Shot | Time |
+|---|---|
+| eyes | 9.8 to 11.3 s |
+| half body, sword held back | 11.5 to 12.1 s |
+| whole body from the side | 12.3 to 12.8 s |
+| **the foot comes down** in 0.3 s, dust, held 0.7 s | 12.8 to 13.85 s |
+| **the chest turns** | 13.9 to 14.5 s |
+| whip through the glasses (hides the cut) | 14.7 to 15.0 s |
+| **shoulder and stretched arm** | 15.1 to 15.9 s |
+| **wide shot: the lunge** | 16.0 s |
+
+- Foot, chest, shoulder, arm, blade: that is the order in which a real swing builds up. More than 6 s of wind-up shots, 0.2 s of strike.
+- **The flashes before the beam jump between bright and dark:** 83, 24, 1, 6, 92, 92, 2, 19, 52 % of the picture lit, frame by frame (17.2 to 17.47 s). The dark ones do half of the work.
+- Drawing the sword (1.4 to 2.0 s): the arm crosses his face, holds 0.4 s, then a red flash hides that the sword just appears.
+
 ---
 ## 8 Astra 6.3
 `TRAIN vfx astra pixel cutscene.mov`, 30 fps, TikTok by bbstudios4, small picture (360 px wide). The same scene three times.
@@ -163,6 +251,13 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 | Square tunnel that spins fast, about 15 degrees per frame (1.5 to 2.0 s) | speed and depth with one simple shape | 8 to 10 square rings in a row, each turned a bit further | dashes, domain entry |
 | Impact frames in small groups, every frame a new picture: red negative, violet, cyan (0.5 s), later black and white, then violet (10.5 and 11.2 s) | the coloured one leads back into the scene | `K.ink`, then a flat wash | abilities |
 | One blue family: 75 to 80 % blue, only 3 to 4 % pink (measured) | busy but calm to look at | fixed palette per class | everybody |
+
+### Second look
+- **The tunnel ends in the next scene:** the last square (2.05 s) is already the window to the new place. No cut needed.
+- Small first, wild later: cubes burst out of his chest (0.1 to 0.3 s), and only then the glitch bars come.
+- He turns his head slowly while everything round him is wild (0.7 to 1.1 s). One calm thing keeps the picture readable.
+- It ends on a still picture with only the pink star pulsing (6.2 to 7.0 s).
+- The scene is only 360 pixels wide, so poses can't be copied exactly from it.
 
 ---
 ## 9 These cuts
@@ -182,3 +277,22 @@ Files: `References/Media/Training/` (originals: Desktop, "ai training videos").
 - **Calm or constant fire?** Purple Orb and Beam wait before the hit, Excalibur and Astra never rest. We follow the calm ones: in a real fight people have to read the attack.
 - **Soft glow or flat shapes?** Atomic, Orb and Excalibur use a lot of soft glow. Our style is flat (Rule 18). Take their timing, not their glow.
 - **Round or square?** Only Astra is square. That is our choice for small pieces.
+
+---
+## Blender or Roblox? How we would build these
+Plan only, nothing of this is in the game. How to use the rig: [[Blender Animation Pipeline]].
+
+| Piece | Where | How |
+|---|---|---|
+| Body clips: stance drop, held kick, lunge, landing, start, stop | **Blender**, R6 rig v8 (`air8.py` for flips) | `load`, `drive`, `hit`, `hold`. Give every `hold` a second key 2 to 4 degrees further, so it drifts |
+| Feet that stay planted | **Blender** | foot controls of the rig (they work like IK). Foot key first, chest 3 to 6 frames later, arm last |
+| Something big (Garuda, a summoned creature) | **Blender** | hands land first, a bounce key on the body 9 frames later, then half a second of settling |
+| Slash, beam pieces, tunnel | **Blender**, one mesh per drawing | first drawing already two thirds of the arc. About 12 to 15 drawings for one slash, played by `FireMesh` |
+| Tilt while running | **Roblox code** | depends on the player's input, can't be baked: turn the root by the sideways speed, turn the head back by about two thirds |
+| Camera shots, flashes, glints, rings, dust | **Roblox** (`CastKit`) | simpler than Blender, same result |
+
+**Limits**
+- Shape keys and Blender particles do not come along into Roblox. Every stage of a shape has to be its own mesh.
+- A video shows pictures, not keys. The makers' curves and the sizes in studs are not visible, so ours are matched by eye and by time.
+- The long camera chains (Excalibur, Fire Guy) take control away from the player. Only for arrivals and the last hit of an ultimate.
+- R6 has no elbows and knees: the held kick works because the leg points at the camera, not because it bends.

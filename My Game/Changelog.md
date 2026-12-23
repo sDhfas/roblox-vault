@@ -6,6 +6,12 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-22 (22:50) — Second look at the eight training videos (Library)
+- Same eight videos as in the entry "Library from eight training videos", this time only what was missing: body animation, how the shapes are built, how fast they grow and die, Blender or Roblox. Five new picture sheets (`ref2_...`).
+- Where it is: "Second look" under every video in [[REFERENCE_BREAKDOWNS]] plus the building plan at the end, principles 12 to 17 and five timing rows in [[ANIMATION_PRINCIPLES]], the growth table in [[VFX_PRINCIPLES]], six new lines in the two checklists.
+- Small correction: the Comet slash lives 1.1 to 1.3 s, not exactly 1 s.
+- Nothing in the game was changed.
+
 ### 2026-12-22 (evening) — Sukuna's cuts: Dismantle, Cleave, ragdolls, last M1, place version 364
 - **Why** (user, with the clip "These cuts"): last M1 a cut instead of a kick, slash effects as good as Flame Arrow, a longer Dismantle with more cuts and backflips "like hes having fun", Cleave with "more life and malice", thrown bodies as ragdolls. Full note: [[Sukuna Cuts]].
 - **Dismantle:** 8 small cuts (3 damage each) and one huge one (14) = 38. Was 12. Cooldown 8 s, was 5. He aims with the mouse the whole time, two backflips carry him back.

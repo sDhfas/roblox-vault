@@ -33,6 +33,9 @@ The punch checks are for punches and kicks. They do not fit Kamo's bow.
 - [ ] The path of the fist is one clean curve, dots get wider towards the hit
 - [ ] Load, drive, contact, follow-through and recovery are five different pictures
 - [ ] Other hand does something useful, both arms never mirror each other
+- [ ] Every held pose drifts a little, nothing freezes
+- [ ] The force starts at the foot: foot, chest, shoulder, arm
+- [ ] The travel between two strong poses is 2 to 4 frames
 - [ ] Could you tell which character it is without the skin?
 - [ ] Name the three worst things. Fix them. Look again.
 

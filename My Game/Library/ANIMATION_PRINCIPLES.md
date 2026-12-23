@@ -22,6 +22,12 @@ Back to [[00 Start Here]] · checks: [[ANIMATION_QUALITY_CHECKLIST]] · where it
 | 9 | **Arms are late to stop** | Loose weight | about 6 to 8 frames after the body has stopped |
 | 10 | **The head stays on the enemy** | Anchor for the eye | 0 to 5 degrees of play, except in spins |
 | 11 | **A punch flies along the arm** | The front end of the arm hits. If the arm swings round and its side comes first, it is a slap (the user has said it more than once) | elbow behind the ribs, fist pointing at the target, then a straight line. Under 30 degrees between fist path and arm |
+| 12 | **Hold, snap, hold** | People remember poses, not the way between them | strong pose, 2 to 4 frames of travel, strong pose. In a cutscene hold 0.4 to 0.7 s, in a fight 6 to 12 frames (Fire Guy 15.5, 18.0, 19.6 s) |
+| 13 | **A held pose drifts** | A frozen body looks like lag | a second key 2 to 4 degrees further at the end of every hold |
+| 14 | **Force climbs from the floor** | A swing without a foot has no weight | foot down, chest turns, shoulder, arm, weapon. Never start a heavy hit in the hand (Excalibur 12.8 to 16.0 s). Starting to run is the other way round, see 2 |
+| 15 | **Big things bounce late** | The delay is the weight | hands or feet land, the body goes up once about 9 frames later, then 30 frames of settling (Beam 4.86 and 5.02 s) |
+| 16 | **Press before the blast** | Waiting makes the hit bigger | last hit of an ultimate: contact held for up to 0.7 s, then the explosion (Fire Guy 30.5 s) |
+| 17 | **Tip into the run, keep the head level** | Speed shows in the body, the face stays readable | sideways: 14 degrees after 8 frames, 20 to 25 after 30, back in 27. Head only 5 to 10 |
 
 ## 2. Timing table (60 fps)
 | Move | Load | Drive to contact | Contact visible | Back to ready | From |
@@ -33,6 +39,11 @@ Back to [[00 Start Here]] · checks: [[ANIMATION_QUALITY_CHECKLIST]] · where it
 | Stop running | brake step | - | - | 24 to settle | Movement System 16.5 s |
 | Landing | - | 6 down | - | 18 up, arms 6 later | Movement System 52.8 s |
 | Sprint | one step every 14, whole cycle 28 | | | | Movement System 11 to 12 s |
+| Walk | whole cycle 58 | | | | Movement System 26 to 28 s |
+| Crouch walk | whole cycle 66 to 72 | | | | Movement System 101 to 107 s |
+| Drop into a stance | - | 16 | held 24, drifting | - | Fire Guy 0.07 to 0.85 s |
+| Kick into the camera | leg up 8 | held 24, then 4 to contact | - | - | Fire Guy 15.5 to 16.1 s |
+| Combo in the air | - | - | - | hits after 21 and 30, then one every 5 | Fire Guy 21.1 to 23.0 s |
 
 These are starting points. Damage times in the game stay where they are.
 
@@ -45,6 +56,7 @@ These are starting points. Damage times in the game stay where they are.
 - **Low comes from a wide stance.** Pushing the hips down makes the legs come out of the back. Limit: 0.35 studs.
 - **Sukuna** wears stiff trousers: keep his legs under him.
 - **Straight up is a bad angle for an arm** (it spins round itself). Go round the side.
+- **Point the hitting limb at the camera** in arrivals and finishers. A straight block looks boring from the side and huge from the front.
 
 ## 4. Curves
 `Take` in `r6lib.py` has six kinds of key. Pick one on purpose:

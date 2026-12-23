@@ -36,6 +36,17 @@ They fit together, because both live on hard edges, flat colours and few frames:
 
 Small moves (M1): cue, contact, leftover. Nothing else.
 
+### How fast a shape grows and dies (measured, 2026-12-22)
+| Shape | Grows | Dies |
+|---|---|---|
+| Slash (Comet) | two thirds on the first drawing, complete after 0.12 s | from the start of the swing: black first, then half the area every 0.1 s |
+| Beam | first frame about 1.5 times too big, normal size after a third of a second | flash, then a third of the light within 0.1 s, dots for 3 s |
+| Blast stage (Atomic) | full after 0.2 to 0.3 s | falls to about two fifths before the next stage starts |
+| Floor slabs (Orb) | none: up on the first frame | slide outwards for a second |
+
+- **A slash has five layers:** ragged bright edge outside, body, dark shadow inside, black streaks at the start, needle at the tip that slides on.
+- **Change the colour in two steps:** a thin line of the new colour, then everything in one frame.
+
 ## 3. Impact frames (measured in six videos)
 | Hit | Drawings | Each one held | Together |
 |---|---|---|---|
@@ -46,6 +57,7 @@ Small moves (M1): cue, contact, leftover. Nothing else.
 - Every drawing is **different**: black, white, one colour, the negative, a close-up. Two frames of the same picture is a freeze, not an impact.
 - A strong pair: black and white silhouette, then the same picture in one colour (Astra).
 - `K.ink` makes the black, white and negative ones. Reduced Motion must switch all of them off.
+- **Bright and dark take turns.** Excalibur, frame by frame: 83, 24, 1, 6, 92, 92, 2, 19, 52 % of the picture lit. Two bright ones after each other are the maximum.
 
 ## 4. Colour
 - **One colour family and one accent.** Astra: 75 to 80 % blue, 3 to 4 % pink. Beam: pink on a picture that is 81 % dark. Atomic: orange and magenta.
@@ -55,9 +67,14 @@ Small moves (M1): cue, contact, leftover. Nothing else.
 
 ## 5. Sound and camera
 - The low hit sound starts on the first impact frame. The drop before it matters as much.
+- **Don't copy the sound timing of the training videos.** Measured on the six hits with a clear jump in loudness: five start 30 to 170 ms after the picture (Fire Guy 16.1, 18.65, 21.1 s, Beam 17.5 s, Atomic 4.47 s), one 20 ms before. Ours belong on the same frame.
 - **Cut on a wipe:** a leg, sword or white screen covers the picture, the camera changes behind it.
 - Close, wide, close. A wide shot after two close-ups makes the blast look bigger.
 - Only the caster gets camera moves. Everybody else keeps control.
+- **One dark thing close to the camera** (a flying block, a shoulder) gives a big blast depth.
+- **A thin cloud ring at every change of direction** in the air shows what pushed him.
+- **A tunnel or frame can open into the next scene.** Then you need no cut.
+- One calm thing in a wild picture: a slow head turn, a still body.
 
 ## 6. In Roblox
 | Want | Use |
