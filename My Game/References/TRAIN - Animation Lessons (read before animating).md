@@ -68,7 +68,13 @@ The narration in the long videos was transcribed offline (pocketsphinx). The tra
 - **What fixed it:** one stance for the whole combo. Feet planted. Torso turns 5 to 25 degrees. Only the working hand travels, and in a straight line.
 - **Still distinct:** shots differ in height, draw length and weight shift, not in choreography.
 - **Rule of thumb:** if a part moves and it does not load, throw or balance the attack, take the movement out.
-- **R6 trick:** arms can't bend, so pull the arm back along itself and shoot it out. Legs can't bend, so slide them into the hips when the body drops.
+- **R6 trick:** arms can't bend, so pull the arm back along itself and shoot it out. Legs can't bend either: get low by standing WIDE. (The old advice here, sliding the legs up into the hips, is wrong. User, 2026-12-22: "the legs are looking goofy they are like clipping within the body".)
+- **Second time, same complaint (Sukuna's Flame Arrow, 2026-12-22, his words: "a weird little leprecaun dance").** Now Rule 21 in [[00 Start Here]]. What did it this time:
+    - his hands rolled round and round each other while he formed the fire (looks like "wheels on the bus");
+    - his body sank and rose on every press, three times in two seconds, and his chest rocked from side to side with it;
+    - his head nodded on every beat; two extra steps in the middle.
+- **What fixed it:** one step, then planted. Palm over palm, hands only move apart. One dip on the slam, one on the crush, otherwise he rises slowly. Head level, eyes on the enemy. Twice as slow. The growing fire does the work.
+- **`dance8.py` counts it:** how often the chest goes up and down, tilts left and right, how often the head nods, how many steps. Run it on every clip.
 
 ### 5. How to keep improving (from the Devgrams + Draco talk)
 - Study **real references** (fighting games, movies, sports, real life). Copy the posing and timing, then make it your own.
