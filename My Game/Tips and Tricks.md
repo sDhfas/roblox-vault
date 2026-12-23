@@ -68,6 +68,7 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
   3. In Play, read limb positions numerically with `HRP:PointToObjectSpace`. Screenshots of dark avatars are hard to read.
 
 ## Roblox runtime
+- **`PlayerGui` is emptied at every spawn,** and every round start and end spawns everybody. Only ScreenGuis with `ResetOnSpawn = false` stay. Keys (InputContext), folders and values belong into `PlayerScripts`.
 - **Move many parts with one `workspace:BulkMoveTo(parts, cframes)`.** Never set `.CFrame` in a loop.
 - **Distance LOD:** hide far-away pieces, and update at half rate in the middle distance.
 - **Smooth the follow target** (`centre += (target - centre) * (1 - exp(-dt*7))`). The creature trails a beat behind, and it feels alive.
@@ -95,6 +96,7 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **Finding library sounds:** search in the style of their descriptions ("Category: Swishes, Asset Type: Sound Effect"), take the ones by ProSoundEffects, record them once and measure where the hit is before setting Start.
 
 ## Testing with several players, alone
+- **Test keys as keys, and once more after a respawn.** A test tool that calls the function directly skips the key. `user_keyboard_input` presses the real one. In the windows of a test with several clients a script can press it: `InputAction:Fire(true)`, then `Fire(false)`.
 - **Real clients without clicking:** put a temporary Script into ServerScriptService that starts with `StudioTestService:GetTestArgs()`, then run `StudioTestService:ExecuteMultiplayerTestAsync(3, "MyTest")` from Edit. The script finds the players, forces a round (`MatchDebug`), deals damage with `DamageService.Deal`, asks the clients what they see through a RemoteFunction, and hands the result back with `EndTest(text)`. Takes about 80 seconds. Delete both scripts afterwards.
 - **"Rejoining" in Studio:** write a player's save under the id of the next test player (`DataDebug` setRaw, ids are -1, -2, -3 ...), then `StudioTestService:AddPlayers(1)`.
 - **All 20 auras in one picture:** `AuraFX.Preview` into 20 ViewportFrames in a grid. For one moment of G: press all at once, wait 0.35 s, clone the grid (a clone stands still) and take the picture. With `s.own = true`, the camera behind the body and a red block 14 studs ahead you see at once which effect hides the boss from the player.

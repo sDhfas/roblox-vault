@@ -21,6 +21,7 @@ Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joine
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 97 | G did nothing after the character had spawned again: after every round start, round end and death, often from the start (versions 390 to 419) | The key (an InputContext) was stored in `PlayerGui`, and Roblox empties that at every spawn. It lives in `PlayerScripts` now (`AuraController`). Tested with the real key after dying, after a round and in two rounds in a row | 2026-12-23 |
 | 96 | When a player pressed G, the big shrine (Malevolent Shrine), the slot machine (Jackpot) and Rika's hands stood between him and his own camera for more than a second. The clapping hands of Boogie Woogie hid the boss again and again | On the player's own screen they stand beside him or higher up now (`s.own` in the looks). Everybody else sees them where they were | 2026-12-23 |
 | 95 | Every message in the aura screens left a dark outline of its text behind, over the buttons (versions 390 to 409) | The outline did not fade with the text. Messages have their own box at the top right now and it goes away completely (`AuraUI`) | 2026-12-23 |
 | 94 | Ryu's second muzzle ring appeared behind him instead of in front of him | Sign turned round in `RyuFX`. Found with the new effect preview (`Assets/VFX/Preview`) | 2026-12-23 |

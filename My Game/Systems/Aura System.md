@@ -15,7 +15,7 @@ Back to [[Systems Index]] · since place version 390, crates on sale and dev men
 ## How it works
 - **Wearing it** (always): a small version of the look and the small bonuses. The energy round the legs rises with the meter, so everybody can see who is almost ready.
 - **Meter:** only health that Sukuna really lost to you counts, half a percent per point of damage, so 200 damage fill it. At most 14% per hit and 24% per second. Team mates, dummies, NPCs and hits you take give nothing. It starts at 0 every round and is empty again after a defeat.
-- **G** (gamepad: D-pad up, phone: tap the sign): only a living sorcerer in a round, with an aura on and 100%. Lasts 15 s, then the meter fills again.
+- **G** (gamepad: D-pad up, phone: tap the sign): only a living sorcerer in a round, with an aura on and 100%. Lasts 15 s, then the meter fills again. The key is an InputContext in `PlayerScripts`. Never put it into `PlayerGui`, Roblox empties that at every spawn ([[Bugs]] #97).
 - **Sukuna has no aura**, no meter and no bonuses, also when somebody becomes Sukuna in the middle of a round or uses the dev kit.
 - Auras can only be changed outside a round.
 - The server decides everything. The client sends "G was pressed" and nothing else.
@@ -100,6 +100,7 @@ Definition in `Auras`, a place and a chance in `Odds.Crates`, an icon in `Icons`
 - **Purchases:** one test purchase through the real Roblox window in Studio (it costs nothing there) and simulated receipts for all four products. Each gives its own crate, the same receipt twice gives one.
 - **Free crate and dev menu:** three clients. A new player and an old save get the free crate, nobody gets it twice, a normal player sees no dev menu and the server refuses all its buttons.
 - **Decoration only:** all 20 auras turned on, once standing still and once punching. The own arm goes 2.7 studs forward, no hand, fist, dog or weapon of an aura moves with it. With a boss in a real round: bonuses exactly as before, nothing drawn on him, nothing that can be hit or touched.
+- **The real G key** (after [[Bugs]] #97): all 20 auras, after dying, after a round, while sprinting, and in two rounds in a row with three clients.
 - **Speed:** all 20 auras on at once with all turn-on effects: 60 frames per second on Ac3sz's PC.
 - **Not tested:** a phone, a live server, real Robux, ten real players, how it all sounds (measured, not heard).
 
