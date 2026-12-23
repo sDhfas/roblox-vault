@@ -6,7 +6,7 @@ updated: 2026-12-22
 # Flame Arrow (Fuga)
 Back to [[Systems Index]] · sounds: [[SFX Library]] · animation: [[Blender Animation Pipeline]]
 
-Sukuna's move 3. Written down from the live game (scripts + test casts, place version 346), because the source files are not in this vault.
+Sukuna's move 3. Written down from the live game (scripts + test casts, place version 346), because the source files were not in this vault yet. They are now, see [[#Source files]].
 
 ![[flame_arrow_release.jpg]]
 ![[flame_arrow_draw.jpg]]
@@ -51,12 +51,13 @@ The fire is **solid cel-shaded meshes played like a flipbook**, not particles (o
 - **Animation:** `Shared.BlenderBossCasts`, `Flame` rows, 60 fps
 - **Fire drawings:** `ReplicatedStorage.MoveFX.Fire` (108 drawings in 21 sets, shared with World Cutting Slash)
 
-## Missing from this vault
-The game's code names these, but they were never pushed to `roblox-vault` (checked every commit, 2026-12-22). Ask the friend (`Ac3sz`) for them:
-- `Assets/Animation/flame_core.py`, `choreo.py` and the `.blend` with the action `SukunaFlameArrow_R6`
-- `Assets/VFX/Flame/` (the scripts that made the fire meshes and textures)
+## Source files
+Missing here until 2026-12-22, 22:23, because the sync from Ac3sz's PC was stuck. Now in the vault:
+- **Animation:** `Assets/Animation/flame_core.py` (poses and timing, v3), `flame_export.py`, and the finished export `SukunaFlameArrow.lua`. `SukunaWalk_R6.py` builds them into `SukunaWalk_R6.blend`, action `SukunaFlameArrow_R6`. The `.blend` still holds an older version: run the script in Blender once.
+- **Fire drawings:** `Assets/VFX/Flame/fire_meshes/`. Start with the `README.md` there. `choreo.py` is in the same folder.
+- **References:** [[REF - Fuga and WCS overhaul (2 videos)]]
 
-**Without them:** numbers, timing, sounds, colours and effects can all still be changed in the game. The exported animation can be edited too, but only as raw frames. Remaking the fire meshes needs the originals.
+Numbers, timing, sounds and colours can be changed in the game without any of these. Redrawing the fire needs them.
 
 ## Checked 2026-12-22
 Cast three times in the lobby with the dev kit: draw, voice subtitle, release and pillar all play, console clean. The shots did not go at the dummy, so damage was read from the code, not measured again.

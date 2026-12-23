@@ -19,9 +19,11 @@ updated: 2026-12-22
 - [x] **Animation engine v7 / v8** (2026-12-22, Rule 19): new Blender rig with real curves, 33 checks, new M1 combos for Sukuna and Yuki. In the game since version 364 (user: "Add those m1s to the game"). See [[Blender Animation Pipeline]].
 - [x] Spiral in the lobby sky removed (2026-12-22, Bug #54)
 - [x] **VFX standard set** (2026-12-22, Rule 18): [[VFX Standard (Fuga style)]]. Fuga is the minimum bar and the art style for all effects. Older effects (M1 hits, Yuki, Kamo, Reggie, Mai, Dismantle, Cleave) are below it; redo them only when the user asks.
-- [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files are still with the user's friend (`Ac3sz`), not in this vault.
+- [x] **[[Flame Arrow]] documented** (2026-12-22). Its Blender and VFX source files came in with the sync of the same evening (`Assets/Animation/flame_core.py`, `Assets/VFX/Flame/`).
 - [x] **Combat animation v6** (place version 346): Yuki's hand-plant back kick is the finisher again, new low stance, looser Sukuna punches, smooth stance to walk. See [[Combat Animation v5]]. Waiting for the user's review.
+- [x] **Sukuna overhaul (2026-12-22, v345):** Fuga and World Cutting Slash completely redrawn from the anime clip and the Roblox reference as drawn cel-shaded meshes, both animations redone, small captions, camera, layered library sounds. Server unchanged. **Unpublished; needs a two-player test and a mesh permission check** ([[Bugs]] #85). See [[Changelog]] / [[REF - Fuga and WCS overhaul (2 videos)]].
 - [x] **Combat animation v5** (v319, user's "Master prompt: animation overhaul"): new M1s for Yuki, Kamo, Reggie and Sukuna, all of Kamo's moves, Sukuna's idle / Dismantle / Cleave, combat stances, planted feet. Garuda moves better (same model). See [[Combat Animation v5]]. Waiting for the user's review; needs a 2-player test and a phone test. The prompt was cut off at "4.2 Sukuna": ask for the rest.
+- [x] **World Cutting Slash, second pass (2026-12-21, v312):** new release (impact frames + giant arc), readable Sukuna and chant, no dead time before the cut, 8 sound layers, real aftermath. Server unchanged. Unpublished, needs a two-player test. See [[Changelog]].
 - [x] **Noritoshi Kamo rework + real sounds + balance** (v308, "Project 2" phases 5-7): new Blender bow, four bow M1s, Piercing Blood / Blood Edge / Crimson Snare / Flowing Red Scale, all damage on the server. All generated combat SFX replaced with Creator Store audio + the user's own picks. Sukuna's Cleave waits for the grab sound. See [[Noritoshi Kamo]] and [[SFX Library]]. Waiting for the user's review; needs a 2-player test, a phone test and a listen.
 - [x] **Reggie Star replaces Aoi Todo** (v301): thrown-knife M1s, Rental Agreement, Collateral, Pinch Hitter, Final Invoice, all damage on the server. See [[Reggie Star]]. Waiting for the user's review; needs a 2-player test and a phone test.
 - [x] **Game title in the start menu** (v301), above Play / Credits. Mai's pistol charges are back to the original round look; Rejuvenation icon = voxel six-shooter chamber.
@@ -29,9 +31,6 @@ updated: 2026-12-22
 - [x] **Start menu scenery** (v292): pixel shrine grounds fill the space round the shrine (`ShrineMenu.ShrineBackdrop`). Waiting for the user's review; check on a phone.
 - [x] **Yuki v9** (v290): gravity = violet spiritual pressure inside a dome, grey-violet view only inside it, whip cracks at 0.42 s, kick v5. Waiting for the user's review; needs a 2-player test.
 - [x] **Yuki v6** (v287): gravity = pressure beats (`gravity_press.py` meshes), kicks + whip on the new flow bake (`yuki_moves.py`), whip rolls hand to tip. Waiting for the user's review.
-- [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
-- [x] **Sukuna overhaul (2026-12-22, v345):** Fuga and World Cutting Slash completely redrawn from the anime clip and the Roblox reference as drawn cel-shaded meshes, both animations redone, small captions, camera, layered library sounds. Server unchanged. **Unpublished; needs a two-player test and a mesh permission check** ([[Bugs]] #85). See [[Changelog]] / [[REF - Fuga and WCS overhaul (2 videos)]].
-- [x] **World Cutting Slash, second pass (2026-12-21, v312):** new release (impact frames + giant arc), readable Sukuna and chant, no dead time before the cut, 8 sound layers, real aftermath. Server unchanged. Unpublished, needs a two-player test. See [[Changelog]].
 - [x] **Fuga v3 (2026-12-13, v284):**
   - formation animation re-authored from the anime reference (Sukuna only);
   - the column is built from Blender meshes (fluted shell, ground skirt, capsule) + a streak texture, matched to the Roblox reference;
@@ -45,6 +44,7 @@ updated: 2026-12-22
 - [x] **Anime Fuga explosion (2026-12-13, v271):** rebuilt from the Shibuya clip. Cel-shaded stages: engulf → red crust → white sun → pillars, golden arc fountain, flame rivers, shards → red aftermath. New Cel* textures. Visual radius 56 (damage radius still 26). Unpublished. See [[Changelog]] / [[REF - Fuga Shibuya explosion]]
 - [x] **Fuga upgrade (2026-12-13, v268):** "Fuga" subtitle over Sukuna at 1.5 s, voice slot (`SukunaData.Flame.Voice.Id` — still EMPTY, needs a clip you own), cinematic explosion (visual radius 46, damage radius still 26). Unpublished. See [[Changelog]]
 - [x] **Flame Arrow revamp (2026-12-13, v264):** two-stage Blender cast (cocky ignition → bow draw → recoil release), draw 2.1 s, horizontal-only aim (SukunaAim, AimLock), real layered flipbook fire (FurnaceMaps Lick/Ball/SmokeFB/FireJet/Ember), new FlameArrowSFX atlas. Blender v4 run done. See [[Changelog]]
+- [x] **Yuki v5** (v251): grounded kick (no more dancing), Blender gravity needles + glyph ring (`ReplicatedStorage.YukiFXKit`, uploads in `Assets/GravityFX`).
 - [x] **Yuki v4** (v249): gravity field like [[REF - Yuki Gravity Field]] (slab ring, streaks, flares, bigger, victims' screen darkens + shakes, Yuki hasted M1s + -15% cooldowns in it), kicks + whip re-animated with tilt / hop / crunch + hitstop.
 - [x] **Yuki revamp** (v247): Blender clips (Shared.BlenderYuki), cannon kick, Star Rage: **Gravity** well (pins enemies, roots Yuki 1 s), overhead lash, constriction that slithers + wraps, all VFX purple. Waiting for the user's review. See [[Changelog]].
 - [x] **Sukuna slash VFX rework (2026-12-13, v246):** razor needles with white/red flicker + collapse, red slits, starbursts, glints, floor scars instead of dust; from the user's 2 videos: [[REF - Sukuna Slash VFX (2 videos)]]. Not published yet.
@@ -105,6 +105,10 @@ updated: 2026-12-22
     - turning on Game Settings > Security > Enable Studio Access to API Services, so real saving can be tested.
     - **Build Shibuya 2x bigger** (user, 2026-12-12): `EventConfig.Arena.SizeScale = 2`.
     - The Kamo rework is **done** (v308, [[Noritoshi Kamo]]); Crimson Binding became Crimson Snare.
+00b. **From Ac3sz: Fuga and World Cutting Slash (v345), came in with the sync of 2026-12-22.** Start at [[Changelog]], v345.
+    - Play both moves with a second player. They were only ever tested solo.
+    - Check the fire in a live server ([[Bugs]] #85). In Studio it shows on both PCs.
+    - The `.blend` still holds the older versions of both animations: run `Assets/Animation/SukunaWalk_R6.py` in Blender once.
 0. **M1 animation (2026-12-09):** before touching any animation, read [[TRAIN - Animation Lessons (read before animating)]]. Yuki punches are now **v8** (yuki8.py, v163). Todo and the original Yuki finisher are **v5**, made with `Assets/Animation/combos5.py` (rubber-band punches, Rule 17) + `r6_ik.py` (IK legs are done). Details and how to re-bake: [[REF - M1 v4 (Todo + Yuki rework)]]. Waiting on the user's verdict.
 0d. **Yuki v3 (v247) awaiting review:** moves re-done in Blender (`yuki_moves.py`, Rule 14 done); tune from the user's notes; body plates on Garuda still look chunky; whole Garuda is ~4.8k tris (rule: ~3k near). Publish the place.
 0a. **R6 + animation:** all character motion goes through `Shared.RigAnimator` + `Shared.AnimClips` (no uploaded animations). New clips go in AnimClips.
