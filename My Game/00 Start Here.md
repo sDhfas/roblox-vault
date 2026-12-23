@@ -105,7 +105,8 @@ updated: 2026-12-23
     - Listen to the sounds of the four new classes, tell Claude which ones are wrong.
     - Flame Arrow, third body: is it loose enough now? `References/Media/Flame Arrow 3 flowing body.mp4`. Damage, 1.4x size and being stunned in the middle are tested by numbers, how a broken-off cast looks is not.
     - **Publish** (only the user does that). Version 403 also holds the aura system of the other Claude, whose shop still says NOT ON SALE YET.
-    - Then the leg clipping in Dismantle, Cleave, the M1s and the get-up ([[Bugs]] #88), and the open points in `optimization/known-issues.md`.
+    - **Yes or no:** Sukuna's and Yuki's legs without the clipping ([[Bugs]] #88). Ready, not in the game, because he approved those clips the way they are. Film: `References/Media/Legs before and after.mp4`. How to put it in: `Assets/Animation/v8/legs fixed/README.md`.
+    - Then the open points in `optimization/known-issues.md`.
 0000. **Sukuna's cuts, check first next time (2026-12-22):**
     - **Look at the backflip slash (4th M1) in the game.** It runs without errors and carries him back 4 studs, but nobody has looked at it in Roblox yet: the user had to go.
     - Listen to the new sounds. Test with a second player, on a phone and in a real round.

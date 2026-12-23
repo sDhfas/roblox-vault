@@ -16,6 +16,7 @@ Back to [[00 Start Here]] · Rule 14 and 19 · principles: [[ANIMATION_PRINCIPLE
 >   - `balance8.py`: is his weight between his feet. Aim for more than 0.12 studs of room.
 >   - `dance8.py`: how often he bobs, rocks, nods, steps (Rule 21).
 > - `Take.hips` in `air8.py` now moves the hips to where both legs fit at full length. Get him low by putting the feet wide apart, not with crouch. `TURN = 8` lets the legs turn with the chest.
+> - **`legfit.py` (2026-12-23) does the same for a finished clip:** `with legfit.on(): t = module.make()`, then `legfit.feet_turn(t)`. It finds one smooth little shift of the hips for the whole clip, so nothing jerks. Turns of body, head and arms, hits and flips stay as they are. A landing and the crouch before a jump may still push the legs in a little, that is where the weight comes from. `legs8fix.py` did it for six clips, results in `v8/legs fixed/`, **not in the game yet**.
 
 > [!important] Newer still: `Assets/Animation/v9/` (2026-12-23, the 34 clips of [[Four New Classes]]). Same rig and rules as v8, complete in itself:
 > - `ryu9.py`, `kashimo9.py`, `choso9.py`, `mecha9.py`: one function per clip. Copy one of them for a new character.

@@ -11,4 +11,4 @@
 
 ## Open, low priority
 1. About 130 ms server hitch when the arena is cloned at round start. It is behind the black screen. Loading it in pieces during the intermission would hide it completely.
-2. The legs of older clips (Dismantle, Cleave, Sukuna M1, Yuki M1, get up, lunge) still dip into the body by up to 0.9 studs (Bug 88). The new fit from the Flame Arrow would fix them.
+2. The legs of older clips (Dismantle, Cleave, Sukuna M1, Yuki M1, get up, lunge) still dip into the body by up to 0.9 studs (Bug 88). The fix is ready since 2026-12-23, it waits for the user's yes: Assets/Animation/v8/legs fixed/README.md.

@@ -14,6 +14,7 @@ Newest first.
 - **Also fixed:** effects of all characters piled up while a player's window was minimized ([[Bugs]] #91).
 - **Tested** with simulated players: 48 of 48 checks with the old classes before the new ones came in, then 42 of 43 with the four new ones and 46 of 48 with the old ones again. The three misses all come from the PC's screen being off (nothing gets drawn then), not from the game. **Never seen in Roblox:** Mechamaru's effects and the punches of the four new classes, only in a preview outside Roblox.
 - **Backups:** version 377 before everything, 384 after the optimization and before the new classes, 401 before the last change to the punches.
+- **Ready, not in the game:** Dismantle, Cleave, the lunge, Sukuna's and Yuki's M1s and the get-up with legs that no longer slide up into the body ([[Bugs]] #88). Film: `References/Media/Legs before and after.mp4`. Also the four fighting stances ([[Four New Classes]]). Both wait for the user's yes.
 
 ### 2026-12-23 (00:30) — Aura system: 20 auras, 4 crates, meter, G. Place version 390, not published
 - **What** (user's prompt "Complete aura, crate & awakening system"): sorcerers wear an aura, fill a meter by hurting Sukuna, and G turns the aura on for 15 s. Full note: [[Aura System]].
