@@ -6,6 +6,11 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (13:52) — Mahoraga's aura without the sword, Yuta's G with his own hands. Place version 417, not published
+- **Mahoraga (Adaptation)** (user: "remove the sword in mahoragas aura because it feels unecessary"): only the wheel over the head and the wheel of light behind him are left.
+- **Yuta (Queen of Curses)** (user: "instead of having biggers hands come down to hug him use the ones in the aura already have them enlarge for the g animation than shrink back"): no second pair of hands. The two on his shoulders grow to almost twice their size in 0.3 s, hold him, and are back to normal after 1.5 s. Their fingertips stay on his shoulders the whole time, so they never cover his face.
+- **Tested** in the lobby: always exactly two hands, from the front and from the own camera. Backup: `ServerStorage.Backups.BeforeAuraHands_20261223`.
+
 ### 2026-12-23 (13:46) — Auras are decoration only, "boss" instead of "Sukuna", Yuta's aura without halos. Place version 416, not published
 - **Why** (user): "i like the auras design but one thing i would like changed is that the auras dont affect gameplay so for example rikas arms shoudnt punch ... go over every aura and make sure none of them are like that ... i want the actual effects to be just cosmetic". The bonuses stay as they are.
 - **Nothing reacts to your attacks any more**, in all 20. Before, an aura knew about every swing and every hit. Now `Shared.AuraFX` doesn't tell it.

@@ -40,9 +40,9 @@ Always -> while it is on.
 | | Captivating Tide (Dagon) | Epic | 20% | moves +7% -> +20%, cooldowns -5% -> -12% |
 | | Iron Mountain (Jogo's domain) | Epic | 13% | +12% -> +30% while you are below 40% HP, damage from boss -3% -> -10% |
 | | Idle Transfiguration (Mahito) | Legendary | 5% | damage +6% -> +14%, damage from boss -6% -> -16%, +2% more per hit while on |
-| Special Grade | Adaptation (Mahoraga) | Epic | 36% | every hit you take makes the next one weaker (2% -> 5% each), damage +4% -> +14% |
+| Special Grade | Adaptation (Mahoraga): the wheel, no sword | Epic | 36% | every hit you take makes the next one weaker (2% -> 5% each), damage +4% -> +14% |
 | | Jackpot (Hakari) | Epic | 28% | meter gain +10%, starts at 20%, 5 HP/s and speed +14% while on |
-| | Queen of Curses (Yuta): her hands on your shoulders, her ring on a chain round your neck, no halos | Legendary | 19% | damage +8% -> +22%, stays on 15% longer |
+| | Queen of Curses (Yuta): her hands on your shoulders (G: the same two grow and shrink back), her ring on a chain round your neck, no halos | Legendary | 19% | damage +8% -> +22%, stays on 15% longer |
 | | Malevolent Shrine (Sukuna) | Legendary | 13% | moves +9% -> +26%, +5% -> +14% below 35% HP |
 | | Limitless (Gojo) | Mythic | 4% | cooldowns -10% -> -25%, damage from boss -6% -> -20%, damage +10% while on |
 

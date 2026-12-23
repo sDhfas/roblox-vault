@@ -5,7 +5,7 @@ tags: [asset, vfx, aura]
 Back to [[Systems Index]] · used by [[Aura System]]
 
 Python scripts that draw every piece of the 20 auras and the four crates as solid cel-shaded meshes, in the same art style as the fire (`../fire_meshes`).
-In the game: `ReplicatedStorage.MoveFX.Aura`, 174 MeshParts, played by `Shared.AuraFX`.
+In the game: `ReplicatedStorage.MoveFX.Aura`, 173 MeshParts, played by `Shared.AuraFX`.
 
 | Script | Draws | File one folder up |
 |---|---|---|
@@ -32,6 +32,6 @@ Every face of those meshes looks **inwards**. Roblox doesn't draw the back of a 
 - The importer turns every mesh 180 degrees around Y. `Shared.AuraFX.Kit` undoes it.
 - Neon shows colours brighter than they are set. `neon()` in `auralib.py` and `Kit.glow()` in the game hold the measured correction.
 - Grey drawings (Shade, Wisp, RuleRing, WheelG, Twin, Burst, Shard, ZBolt) are tinted with Part.Color. All others have their own colours, leave them white.
-- `Crown` and `WRing` (the old halos of Queen of Curses) are out of the game since 2026-12-23, copies in `ServerStorage.Backups.BeforeAuraCosmetic_20261223`.
+- `Crown` and `WRing` (the old halos of Queen of Curses) and `ExSword` (Mahoraga's sword) are out of the game since 2026-12-23, copies in `ServerStorage.Backups.BeforeAuraCosmetic_20261223`.
 - `FlameA` and `FlameB` are still in `AuraFx4.glb` / `AuraFx5.glb`, the game doesn't use them any more.
 - `mesh_ids.txt` = every mesh in use, ready to paste into the game's asset permissions (see [[Bugs]] #89).
