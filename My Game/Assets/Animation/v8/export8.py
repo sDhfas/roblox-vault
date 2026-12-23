@@ -6,8 +6,8 @@ import glob, os, re, math, r6lib as A, combat_clips as C, export_clips as X, ins
 from types import SimpleNamespace as NS
 from export7 import back
 from fight_core import R, FPS
-HIS = ("SukunaM1", "Dismantle", "Lunge", "Cleave", "CleaveHeld"); LOCK = ("Dismantle", "Lunge", "CleaveHeld"); OUT = {"Cleave": (126, .65), "Dismantle": (238, .5)}   # OUT: from this frame he settles into his swaying stance, over so many seconds (settle first and hand over after = a second little move of the head, reads as a twitch)
-NAMES = {"Dismantle": lambda i: "cut%d" % (i + 1), "Lunge": lambda i: "low", "Cleave": lambda i: ("grab", *("cut%d" % k for k in range(1, 9)), "toss")[i], "CleaveHeld": lambda i: "grab"}
+HIS = ("SukunaM1", "Dismantle", "Lunge", "Cleave", "CleaveHeld", "Flame"); LOCK = ("Dismantle", "Lunge", "CleaveHeld"); OUT = {"Cleave": (126, .65), "Dismantle": (238, .5), "Flame": (420, .5)}   # OUT: from this frame he settles into his swaying stance, over so many seconds (settle first and hand over after = a second little move of the head, reads as a twitch)
+NAMES = {"Dismantle": lambda i: "cut%d" % (i + 1), "Lunge": lambda i: "low", "Cleave": lambda i: ("grab", *("cut%d" % k for k in range(1, 9)), "toss")[i], "CleaveHeld": lambda i: "grab", "Flame": lambda i: ("clap", "release")[i]}
 def tidy(s): return re.sub(r"(\d\.\d{4})\d+", r"\1", s)
 GETUP = """-- ReplicatedStorage/Shared/GetUpClip (ModuleScript, GENERATED - do not hand-edit) - 2026-12-22
 -- Picking himself up off the floor: hands down, one knee, stands, shakes it off. Blender R6 rig: vault Assets/Animation/v8/getup8.py,
@@ -52,7 +52,7 @@ def main():
         for n, (f, o) in OUT.items(): s = s.replace("\t%s = { loop = false," % n, "\t%s = { loop = false, exit = %g, out = %g," % (n, f / FPS, o))
         assert s.count(tail) == 1; s = s.replace(tail, "events = raw.events, lockLegs = raw.lock%s })" % (", exit = raw.exit, fadeOut = raw.out" if title == "SukunaClips" else "")); s = tidy(s); return s, info
     s1, i1 = write(rest, None, ("YukiM1", "KamoM1", "ReggieM1"), "CombatClips", "export_clips.py; Yuki's M1 from clips/YukiM1.blend -> export8.py (v8, 2026-12-22). Sukuna's clips live in Shared.SukunaClips now.")
-    s2, i2 = write(his, None, ("SukunaM1",), "SukunaClips", "export8.py (v8, 2026-12-22): clips/SukunaM1, Dismantle, Lunge, Cleave, CleaveHeld .blend.")
+    s2, i2 = write(his, None, ("SukunaM1",), "SukunaClips", "export8.py (v8, 2026-12-22): clips/SukunaM1, Dismantle, Lunge, Cleave, CleaveHeld, Flame .blend.")
     # the body hanging from his fist: frame (from the grab), where his fist is, how the body is turned (his own space, scale 1). Every second frame.
     path = cleave8.carry(new["Cleave"][0]); F = [q for q in path if (q[0] - 7) % 2 == 0 or q[0] == cleave8.TOSS]; H = []
     for f, h, M in F: e = A._eul(M); H.append("{%d,%s,%s}" % (f, ",".join(X.num(v, 2) for v in h), ",".join(X.num(v, 1) for v in e)))
