@@ -100,7 +100,7 @@ Definition in `Auras`, a place and a chance in `Odds.Crates`, an icon in `Icons`
 - **Purchases:** one test purchase through the real Roblox window in Studio (it costs nothing there) and simulated receipts for all four products. Each gives its own crate, the same receipt twice gives one.
 - **Free crate and dev menu:** three clients. A new player and an old save get the free crate, nobody gets it twice, a normal player sees no dev menu and the server refuses all its buttons.
 - **Decoration only:** all 20 auras turned on, once standing still and once punching. The own arm goes 2.7 studs forward, no hand, fist, dog or weapon of an aura moves with it. With a boss in a real round: bonuses exactly as before, nothing drawn on him, nothing that can be hit or touched.
-- **The real G key** (after [[Bugs]] #97): all 20 auras, after dying, after a round, while sprinting, and in two rounds in a row with three clients.
+- **The real G key** (after [[Bugs]] #97): all 20 auras, after dying, after a round, while sprinting. With three clients, two rounds in a row, a script pressed the same key binding.
 - **Speed:** all 20 auras on at once with all turn-on effects: 60 frames per second on Ac3sz's PC.
 - **Not tested:** a phone, a live server, real Robux, ten real players, how it all sounds (measured, not heard).
 

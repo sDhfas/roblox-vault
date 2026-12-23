@@ -10,7 +10,7 @@ Newest first.
 - **What was wrong** (user: "when i click G now the auras dont activate as they should"): the G key was stored in the player's `PlayerGui`. Roblox empties that every time a character spawns, so the key was deleted at every round start, round end and death, often already in the lobby ([[Bugs]] #97). It was like that since the first version of the auras (390), not because of today's changes.
 - **Why nobody noticed:** the earlier tests turned auras on with a test tool, not with the key. The sign AURA READY, the round picture beside the bar and the dev menu don't need the key, they always worked.
 - **Fix:** the key lives in `PlayerScripts` now, one line in `AuraController`. Nothing else changed.
-- **Tested with the real G key:** all 20 auras, after dying, after a whole round, while sprinting, and the way of a new player (open the free crate, equip, G). Three clients, two rounds in a row: nothing below 100%, on at 100%, nothing for the boss, everybody sees it. Clicking the sign and the picture works too.
+- **Tested with the real G key:** all 20 auras, after dying, after a whole round, while sprinting, and the way of a new player (open the free crate, equip, G). Three clients, two rounds in a row (there a script pressed the same key binding): nothing below 100%, on at 100%, nothing for the boss, everybody sees it. Clicking the sign and the picture works too.
 - Backup: `ServerStorage.Backups.BeforeAuraKey_20261223`.
 
 ### 2026-12-23 (13:52) — Mahoraga's aura without the sword, Yuta's G with his own hands. Place version 417, not published
