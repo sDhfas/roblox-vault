@@ -10,7 +10,11 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Open
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
-| 99 | The whole lobby stays dark after trying several classes one after the other. Four colour filters named `InkDim` were still switched on (seen by Claude while the user played, 16:10) | Use the big moves of Ryu, Kashimo or Mai's new form and change class with the dev buttons right after pressing them | `Shared.InkKit` (`N.dim`), called by RyuFX, KashimoFX, AmberFX, KagariFX and others. It looks like `close()` is never called when the wind-up is cut off by the class change. For the Claude who made these effects | Medium | 2026-12-23 |
+| 129 | Whoever falls out of the city is not put back (in the quarry he is) | Get over the invisible edge, for example thrown by a boss | MapService / city | Medium | 2026-12-24 |
+| 128 | Phones: the card "1 FREE CRATE" covers the first two moves, the AURAS button stands where the right thumb is | iPhone 13 in the emulator | AuraHUD / LobbyCrates | Medium | 2026-12-24 |
+| 127 | Pressing a move that needs a target looks through the whole world for one, and moves can be pressed while stunned (the server refuses them) | Yuki's Constriction, Sukuna's Cleave | MoveController (belongs to the other Claude) | Low | 2026-12-24 |
+| 126 | Joining builds 8,503 screen objects of the shop and 1,279 of the quick menus at once, nobody has opened them yet | Join, count PlayerGui | ShopUI, QuickMenus | Medium (slow phones) | 2026-12-24 |
+| 125 | 14 pictures of the quarry and 2 of the petals can't be loaded, the output is full of it. The numbers are in [[Night Report 2026-12-24]] | Play a round in the quarry | Maps.QuarryArena | High (before publishing) | 2026-12-24 |
 | 46 | Yuki's and Sukuna's cooldowns clear when the player changes class (Reggie's and Kamo's don't) | Use a move, change class and back | YukiService, SukunaService | Low (ask the user first) | 2026-12-21 |
 | 28 | v160 uses Studio_PlayerData_v1 for tests. Real DataStore saving can't be tested in Studio: Game Settings > Security > **Enable Studio Access to API Services** is OFF (DataService uses an in-memory stand-in in Studio until it is on) | Play in Studio | DataService | Medium (testing) | 2026-12-12 |
 | 85 | The 108 fire / ink meshes (v345) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio for the uploader, and the pictures in [[Flame Arrow]] (version 346) show them on sDhfas's PC too. Not checked: other players in a live server | Join the published game with an account that is neither of the two and cast Fuga. No fire = no permission: paste `Assets/VFX/Flame/fire_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions. Also still open: a real two-client test of both moves | MoveFX.Fire | Medium until checked live | 2026-12-21 |
@@ -18,11 +22,36 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 89 | The 174 aura and crate meshes (v390) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio. Not checked: other players in a live server | Join the published game with an account that is neither of the two and open the aura shop. Empty crate pictures = no permission: paste `Assets/VFX/Flame/aura_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions, together with the list of #85 and the 8 meshes of the dagger ([[Donation Box]], `Assets/VFX/Flame/donation_box/mesh_ids.txt`) | MoveFX.Aura | Medium until checked live | 2026-12-23 |
 
 ## Fixed
-Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 97.
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 130.
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 124 | The hit flash of all classes could throw an error in a big fight (`InkMesh:127`), then that flash stayed away | Came in the same afternoon and was found by the test with four clients: an effect made in the middle of a step was younger than nothing and asked for picture 0 (`InkKit.flash`). Never in a published version | 2026-12-24 |
+| 123 | Glowing cubes flew right into the camera and covered half of the picture | They get smaller close to the lens (`InkKit`) | 2026-12-24 |
+| 122 | Kagari's entrance: the head flew in a circle over her hand when she lifted it | It hangs and swings a little (`KagariFilm`) | 2026-12-24 |
+| 121 | `CastKit:76: attempt to index nil with 't0'` | One effect waited in the middle of the loop while another round of it ran. The loop looks again now | 2026-12-24 |
+| 120 | Sorcerer Killer: the blade rolled over after every stroke | The rest pose had the edge on the other side: [[Sorcerer Killer - Weapons]] | 2026-12-24 |
+| 119 | Kagari could not walk (24 Dec, about 11:45 to 14:30) | A piece of her hair was anchored in the model. `CharacterLook` lets go of every part now | 2026-12-24 |
+| 118 | Films did not cover the whole screen on phones with a notch, the halves of the title and the ink lines stood beside their place | `ScreenInsets = None` (`KagariFilm`, `KagariFX`) | 2026-12-24 |
+| 117 | Sounds were cut off in the middle when much happened at once | A limiter on the group of all effect sounds: 0.864 % -> 0.049 % of the time (`SFX`) | 2026-12-24 |
+| 116 | Stones that flew up looked like speckled dice | Splinters and wedges in the tone of the floor (`ReggieFX.Kit.chunks`) | 2026-12-24 |
+| 115 | The fire at the muzzle of Mai's guns ran after the recoil | It belongs to the barrel now (`MaiGun`) | 2026-12-24 |
+| 114 | Phones: the M1 button lay over the fourth move and the awakening | One place for all round buttons: `TouchLayout` | 2026-12-24 |
+| 113 | Phones: RUN lay on the jump button | It stands above the jump button now (`MovementController`, `TouchLayout`) | 2026-12-24 |
+| 112 | A round could stay without services if one of them failed while starting | `Main` starts each service on its own. One that fails says so in the output, the others still start | 2026-12-24 |
+| 111 | Kagari / Iwao: stones flew out of the heads of whoever stood in the way of a hit on the ground | The search for the floor leaves out everybody with a Humanoid (`InkKit.floor`) | 2026-12-24 |
+| 110 | Mai lost shots of the rifle: rounds that reached the server a little too close together were thrown away, the server thought the rifle still had ammunition and refused the revolver for up to 14 s | Every round is counted, the pace is checked with a small reserve (`MaiService`) | 2026-12-24 |
+| 109 | `MaiGun:747: attempt to index nil with 'CFrame'` on every client when Mai's body was exchanged in the middle of a shot | The gun waits for its handle (`MaiGun`) | 2026-12-24 |
+| 108 | A boss's stun did not stop Mai and Yuki: they went on shooting and kicking | Both listen to `StunnedUntil` now, what Mai calls meanwhile comes afterwards | 2026-12-24 |
+| 107 | Normal players could hold a boss or each other: nearly every hit had a hidden stun (4th punch 1.6 s, Reggie's house 1 s, bat 0.7 s, whip 0.6 s) | Only bosses stun, everything else slows: [[Only Bosses Stun]] | 2026-12-24 |
+| 106 | Smoke and stones of the new effects looked like lumps of coal at night | Drawings are unlit and take the tone of the floor under them | 2026-12-24 |
+| 105 | Lobby: one could look into the houses and lanterns from below and behind, all paper lanterns were inside out | Houses and lanterns rebuilt as closed meshes, checked with millions of rays from everywhere a camera can be: 2.9 % -> 0.3 % of all views | 2026-12-24 |
+| 104 | Lobby: a pit beside the front gate, a wall end in the air, a gap behind the storehouse | Filled and solid | 2026-12-24 |
+| 103 | The camera went through walls and floors in the lobby and the city | `CameraWalls` | 2026-12-24 |
+| 102 | Kamo's bow was missing for a moment after a spawn, or stayed at the old body | The bow waits for the body (`KamoBow`) | 2026-12-24 |
+| 101 | Thin drawn effects (cracks, lightning, slashes) fell to splinters a few studs away or with low graphics | `RenderFidelity` Precise for all 1,730 drawings. 22 drawings of Fuga in `MoveFX.Fire` are still on Automatic (not mine to change) | 2026-12-24 |
 | 100 | On phones and small windows the BACK button of the shop, the aura page and the roll station did nothing: nobody could close them | Roblox's own buttons (menu, chat, more) lie over the top left corner and swallow every click there. Screenshots don't show them. `UITheme.freeX` moves the button to the right of them. Every new full screen menu needs it | 2026-12-23 |
+| 99 | The whole lobby stayed dark after several classes one after the other: four filters named `InkDim` were still on | A filter takes itself away after 9 s at the latest, whatever happens to the one who switched it on (`InkKit.dim`) | 2026-12-24 |
 | 98 | Signs in the lobby (shop, crates, daily spins) had the old font again after the player had been far away and came back | Roblox takes far things away and brings new copies back, and those were not skinned. `VoxelSkin.Again` skins them again (`VoxelUI`) | 2026-12-23 |
 | 97 | G did nothing after the character had spawned again: after every round start, round end and death, often from the start (versions 390 to 419) | The key (an InputContext) was stored in `PlayerGui`, and Roblox empties that at every spawn. It lives in `PlayerScripts` now (`AuraController`). Tested with the real key after dying and after a round, and with a scripted press in two rounds in a row | 2026-12-23 |
 | 96 | When a player pressed G, the big shrine (Malevolent Shrine), the slot machine (Jackpot) and Rika's hands stood between him and his own camera for more than a second. The clapping hands of Boogie Woogie hid the boss again and again | On the player's own screen they stand beside him or higher up now (`s.own` in the looks). Everybody else sees them where they were | 2026-12-23 |

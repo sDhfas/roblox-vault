@@ -139,3 +139,15 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **Another light for one map:** change Lighting on the client only while the camera is there, and put the old numbers back afterwards. The other scripts only touch the exposure during films.
 - **Imported .glb files** come in turned by 180 degrees and centred. Place them with `CFrame.new(middle) * CFrame.Angles(0, math.pi, 0)`.
 - **Teleports in tests** need the attribute `ACGraceUntil` on the character first, or the anti-cheat puts you back.
+
+## Weapons, films and tests (2026-12-24)
+- **"He flips his blade"**: measure how far the weapon rolls round its own length after a stroke (`run20.py`, line "roll"). Over about 40 degrees in four frames one sees it. A rest pose needs a second one with the edge turned over, take the nearer one.
+- **A script may not be longer than 200,000 letters** (`Source` refuses it). Split generated clip modules.
+- **Look at effects from close by as well.** A burst that looks like sparks from the side is a wall of grey leaves two studs away.
+- **Points that start in one spot and spread evenly look like a flower.** Thin tail, thick end in front, uneven length, two or three main directions.
+- **Somebody who is pulled or thrown arrives later on every other screen** (0.1 to 0.2 s). Leave that much time before the next hit, or the hit lands on nothing.
+- **A weight on a string flies over the hand** when the hand moves fast. For things that hang: a direction with a spring, and a limit.
+- **Filming:** Studio's window has to be open (not minimized), it may stand behind another one. A white picture at the start tells the time in the film. 30 s is the longest.
+- **Several players on one PC:** `StudioTestService:ExecuteMultiplayerTestAsync(n, args)` with `ServerStorage.Backups.TestTools_20261224.NightSuite` and `NightSuiteClient` (put them in ServerScriptService and StarterPlayerScripts, switch them on, take them out again afterwards). Bots with every class play whole rounds and report damage, errors, speed and what is left over.
+- **An anchored part inside an accessory holds the whole body.** After putting accessories on by script, let go of every part.
+- **Pictures of a hotbar that changes:** the hotbar builds itself anew when the attribute `Kit` of the player changes. Setting it to something else and back on the client is enough.

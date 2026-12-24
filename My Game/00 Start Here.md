@@ -14,6 +14,7 @@ updated: 2026-12-24
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **The big overhaul before the release** (2026-12-24, place version 576, **not published**): [[Night Report 2026-12-24]]. Lobby faster and closed, Grand Patron out, **[[Kagari]]** as the boss of the quarry, **[[Sorcerer Killer - Weapons]]** (new strokes, three abilities per weapon, keys Z X C), Kamo, Mai, Reggie, Mechamaru, Yuki, Kashimo and Sukuna's entrance reworked, **[[Only Bosses Stun]]**. Tested with 3 to 6 clients on one PC. Waiting for the user's look.
 - [x] **[[Quarry Map]]** (2026-12-24, place version 509, **not published**): a second map for the rounds, the quarry from the user's four pictures. Three levels, cave under a huge overhang, fallen stone beam, daylight. Rounds draw between city and quarry, the Shibuya Incident stays in the city. Dev button MAP under FORCE START. Waiting for the user's look.
 - [x] **[[Four New Classes]]** (2026-12-23, place version 403, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, own M1 combos, in the class roll. Waiting for the user's look.
 - [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
@@ -97,6 +98,13 @@ updated: 2026-12-24
 - [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
+00000000. **Before publishing (2026-12-24):** the list with reasons is in [[Night Report 2026-12-24]], part 8.
+    - Do all meshes and pictures load for an account that has nothing to do with the game ([[Bugs]] #85, #89, #125)?
+    - Does saving work in a live server?
+    - Questionnaire: paid random items, and violence (the cut-off head in Kagari's entrance).
+    - One round with real people, one of them on a phone.
+    - Listen to the new sounds (Sorcerer Killer, Kagari, Mai, Kamo). Claude can't hear them.
+    - Ideas for more players and for things to sell: parts 6 and 7 of the report. Nothing of it is built, the user decides.
 0000000. **Quarry map, open points (2026-12-24):** full note [[Quarry Map]].
     - The user should look at it (MAP: QUARRY, then FORCE START), then a round with several people. Only tested alone, as the boss.
     - Phone test and LOW graphics.

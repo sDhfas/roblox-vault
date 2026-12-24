@@ -6,6 +6,23 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-24 (01:51 to the afternoon) — The big overhaul before the release. Place versions 493 to 576, not published
+Full report with all numbers: [[Night Report 2026-12-24]]. Copies of the place on sDhfas's PC: `Claude outputs/Place backups/`.
+
+- **Sorcerer Killer** (user, 14:21: "he like flips his blade ... doesnt have 3 special abilities per weapon"): the flip is gone, new strokes for katana, dagger and staff, three abilities for each weapon, the hotbar changes with the weapon, keys Z, X, C, real blade sounds. [[Sorcerer Killer - Weapons]].
+- **New boss: [[Kagari]]** on the quarry map. First version in the night, then changed on the user's word: catalog head and clothes, faster, flash steps and stabs, own dash, real sword sounds, a new entrance.
+- **Taken out on the user's word:** the fist fighter Iwao, our own model of Kagari, gloves and belts, the excavator in the quarry. All in `ServerStorage.Backups`.
+- **Lobby, second pass:** all houses rebuilt as fewer, closed meshes (no more looking through from below or behind), new shut front gate, the pit and the floating wall end beside it are closed, hidden trees out, the camera stays out of walls (`CameraWalls`). Draw calls at the spawn 552 -> 434.
+- **Grand Patron is out** of the game (class, roll, screens, services). Kurogane is shown as **Sorcerer Killer** (only the shown name).
+- **Kashimo's face:** no cone any more, an open mouth of lightning inside his face. **Sukuna walks in** with a new clip, his own way and four camera shots.
+- **Kamo, Mai, Reggie Star, Mechamaru, Yuki** reworked: new bow and guns, own gear and goods, new clips, every effect drawn new in the class's own style ([[Drawn Effects (Ink)]]). Damage and timing as before, except Mai (below).
+- **Balance, Mai:** assault rifle 3 -> 2.5 a round, rocket 70 -> 52 (splash 25 -> 18), cooldowns of sniper 35 -> 30 s and rocket 40 -> 34 s.
+- **Only bosses stun** (user, 09:48): [[Only Bosses Stun]].
+- **Fixed on the way:** [[Bugs]] #99 and #101 to #124.
+- **Tested:** rounds with 3 to 6 clients on one PC, all classes, both maps, one player leaves, one dies, boss beaten, boss leaves. Every error that turned up is fixed.
+- **Not tested:** a real phone, a live server, real people, more than 6 players, how the new sounds sound.
+- **For the friend:** [[Night Report 2026-12-24#For the friend]].
+
 ### 2026-12-24 (00:59) — A second map: the quarry. Place version 509, not published
 - **What** (user: "follow this prompt for a SECOND map dont replace the old one"): a stone quarry from his four pictures, with three levels to fight on, a cave under a huge overhang where the boss walks out, a fallen stone beam as a bridge, crane, digger, hut, forest and hills. Full note: [[Quarry Map]].
 - **Rounds draw their map now:** city or quarry, never the same one more than twice in a row. The Shibuya Incident is always the city. Developers choose with the button **MAP** under FORCE START.

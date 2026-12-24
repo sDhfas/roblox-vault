@@ -1,5 +1,8 @@
 # Kurogane • R6 weapons and movement
 
+> [!note] 2026-12-24, afternoon
+> His strokes, the abilities with a weapon in his hand and the keys are new: [[Sorcerer Killer - Weapons]]. The table of strokes and "a successful special cast clears the equipped weapon" below are the state before. Walk, run, guard, idle and the way he draws are unchanged.
+
 The editable Blender project and Studio sources are in [outputs/Kurogane](file:///C:/Users/doosm/Documents/Codex/2026-12-12/s/outputs/Kurogane). Kurogane.blend contains the R6 pose rig with timeline markers at 60 fps. The silent preview shows the three M1 chains with proxy weapons. Roblox supplies the shoulder creature, final models, effects, hit stop, terrain correction and chain inertia.
 
 ## Controls

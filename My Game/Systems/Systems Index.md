@@ -22,3 +22,7 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Quarry Map]] | Waiting for review | MapService, QuarryController, DevMap, QuarryBuilder | the second map, how rounds pick a map, what a new map needs |
 | [[Donation Box]] | Waiting for review | DonationService, DonateController, Shared.Donate | donation box in the lobby, six amounts, TOP DONATORS board |
 | [[Aura System]] | Waiting for review | AuraService, AuraCrateService, PurchaseService, Shared.Aura / AuraFX, AuraController / AuraHUD / AuraUI | 20 auras, 4 crates for Robux, one free, meter, G, dev menu |
+| [[Sorcerer Killer - Weapons]] | Waiting for review | KuroService, KuroLoadout, Shared.KuroData / KuroFX / KuroMoves / KuroMotion / BlenderKuro, 2, 3 | katana, dagger, staff: strokes, three abilities each, hotbar follows the weapon |
+| [[Kagari]] | Waiting for review | KagariService, KagariRound, Shared.KagariData / KagariFX / KagariFilm / KagariDash / BlenderKagari, 3, 4 | the boss of the quarry |
+| [[Only Bosses Stun]] | Done | StatusService (Slow, Drag), CasterKit | the user's rule, how slows work |
+| [[Drawn Effects (Ink)]] | Done | Shared.InkKit / InkMesh, MoveFX.Ink | the drawings every class uses, rules for new ones |
