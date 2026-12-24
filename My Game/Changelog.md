@@ -6,6 +6,11 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (19:37) — Donation box smaller and back on the pad, the lucky cat is out. Place version 467, not published
+- **What** (user: "scale the crate down a little and remove the cat entirely"): the box with the dagger is 85% of its size and stands on the donate pad again, under the DONATE sign.
+- **For the friend:** the gold lucky cat is not in the lobby any more. Its red and dark parts and its collider went to `ServerStorage.Backups.LuckyCat_20261223`, together with the old gold mesh of the pads. The gold rings and the loose coins are still there, in a new mesh without the cat. **If you export the pads again, leave the cat out**, or it stands inside the box.
+- **Checked** in a playtest: E opens the donation window, the new mesh loads.
+
 ### 2026-12-23 (19:32) — Donation box: the user's own dagger with its chain. Place version 466, not published
 - **What** (user: "i made my own model replace yours with this one and have it stuck in the box", then "tone the size down it should just be inside the box ... it should have the size of a dagger"): his `ChainTanto.blend` is in the game, dagger size, stuck in the lid, the chain hangs over the front edge. Full note: [[Donation Box]].
 - **For the friend:** your lucky cat and the box stood in the same place on the donate pad. The cat stayed, the box stands right beside it now, in front of the pillar between the boards. If you change the pads again, please leave `Lobby.DonationBox` where it is or move it as a whole.
