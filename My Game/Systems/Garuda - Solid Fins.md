@@ -21,3 +21,7 @@ The skull and plates now use the reference image's stone gray shading with compe
 ## Neutral palette v11
 
 One neutral gray (#7C7C7C) now covers the skull, grooves, prongs, plates and tail. The fins retain lavender facets sampled from the Blender preview, and the original eye details remain visible. No lighting compensation or alternating plate colors. The running client confirmed 59 gray parts, 52 fin parts and 6 eye details. The backup is backup/GarudaFollower-v10.luau.
+
+## Blender head and shading v12
+
+The skull now has a raised crown and brow, layered orbital rims, bright pupils, cheek ridges and a dark underjaw. Alternating gray plates and overlapping underside scales follow the 36 original samples. This build has 157 parts. Studio Edit and a local playtest were checked. Blender source, export data and previews are in outputs/ClassRemaster/Skull. Restore both ClassArt and GarudaFollower from the before-sculpt files together if rolling back.
