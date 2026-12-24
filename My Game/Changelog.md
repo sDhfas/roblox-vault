@@ -6,6 +6,13 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (19:32) — Donation box: the user's own dagger with its chain. Place version 466, not published
+- **What** (user: "i made my own model replace yours with this one and have it stuck in the box", then "tone the size down it should just be inside the box ... it should have the size of a dagger"): his `ChainTanto.blend` is in the game, dagger size, stuck in the lid, the chain hangs over the front edge. Full note: [[Donation Box]].
+- **For the friend:** your lucky cat and the box stood in the same place on the donate pad. The cat stayed, the box stands right beside it now, in front of the pillar between the boards. If you change the pads again, please leave `Lobby.DonationBox` where it is or move it as a whole.
+- The picture of the six donation products shows the box without a blade now.
+- Coins land on the ground wherever the box stands (`DonateController`).
+- **Checked** in a playtest: all meshes load, E opens the window, a donation goes on the new board, nothing touches the box.
+
 ### 2026-12-23 (18:18) — Donation box and a working TOP DONATORS board. Place version 459, not published
 - **What** (user: "create a fully functional donation box ... make tyhe leaderboard work"): the small stand under the DONATE sign is a big shrine offering box now, with a cursed blade driven through it. Press E, pick an amount, done. Full note: [[Donation Box]].
 - **The blade is our own design**, not the one from the anime. It stays that way.
