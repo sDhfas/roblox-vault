@@ -6,6 +6,14 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (18:18) — Donation box and a working TOP DONATORS board. Place version 459, not published
+- **What** (user: "create a fully functional donation box ... make tyhe leaderboard work"): the small stand under the DONATE sign is a big shrine offering box now, with a cursed blade driven through it. Press E, pick an amount, done. Full note: [[Donation Box]].
+- **The blade is our own design**, not the one from the anime. It stays that way.
+- **Six new products on Roblox:** 10 / 50 / 100 / 500 / 1,000 / 5,000 Robux. They can't be deleted any more, only taken off sale.
+- **The board** shows the ten biggest donators of all servers with face, name and total.
+- **For the friend, two things in the lobby were moved:** the DONATE sign hangs higher (it covered the board), and the cherry tree `SakuraWeepingB` behind the board stands 8.5 studs further back, one of its branches hung through the board over the names.
+- **Tested** in Studio with two free test donations. Not tested: real Robux and a live server.
+
 ### 2026-12-23 (18:01) — Cash is called Gold. Place version 454, not published
 - **What** (user: "rename it to gold"): every text a player can read. Shop, locker, aura crates, roll station, results after a round, messages, the prizes on the lobby wheel.
 - **On Roblox too:** the six packs are called 500 Gold to 35,000 Gold, the descriptions of three bundles and two gamepasses say Gold. Prices and ids are the same.
