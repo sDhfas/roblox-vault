@@ -26,3 +26,4 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Kagari]] | Waiting for review | KagariService, KagariRound, Shared.KagariData / KagariFX / KagariFilm / KagariDash / BlenderKagari, 3, 4 | the boss of the quarry |
 | [[Only Bosses Stun]] | Done | StatusService (Slow, Drag), CasterKit | the user's rule, how slows work |
 | [[Drawn Effects (Ink)]] | Done | Shared.InkKit / InkMesh, MoveFX.Ink | the drawings every class uses, rules for new ones |
+| [[Options Card and Guide]] | Waiting for review | MusicController, Shared.Comfort, OptionsService, LobbyWelcome, FallGuard | sound and camera shake for players, three lines for new players, the net under the city |

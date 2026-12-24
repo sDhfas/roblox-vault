@@ -43,5 +43,5 @@ After a stroke the edge pointed down, but the rest pose had the edge up. So the 
 
 ## Tested
 - Alone on dummies: every stroke and ability by damage, stun at two moments of every ability, pistol with every weapon, stow, change, other class, death.
-- Four clients on one PC, both maps, bots that change weapons every eleven seconds: one error found (the hit flash, [[Bugs]] #124) and fixed.
+- Four clients on one PC, both maps, bots that change weapons every eleven seconds: one error found (the hit flash, [[Bugs]] #124) and fixed, two more runs of two rounds without any error.
 - **Not tested:** real people, a phone, how the sounds sound.

@@ -3,6 +3,14 @@ tags: [system, ui, round]
 created: 2026-12-24
 ---
 # Boss and Map Reel
+> [!important] Turned round on 2026-12-24, 16:17 (user)
+> "when its spinning it should select the quarry map or shibuya and will automatically pick which boss it is based on where it is"
+> 1. **Map reel first** (3.6 s, shown 2.4 s): every card shows the place **and its boss**. The city is Sukuna's, the quarry is [[Kagari]]'s (`EventConfig.Boss.KitByMap`).
+> 2. **Then the players** (5.4 s, shown 2.2 s): "WHO WILL BE KAGARI?". The place and the boss stay as a plate on top.
+>
+> The Shibuya Incident is announced when the map lands. `EventService` draws the map first and sets `Kit` from it, the drawing is `EventSpinUI` v4. The two reels described below are the same, only their order was the other way round. State before: `ServerStorage.Backups.SpinAndPhases_20261224`.
+> The first picture of the quarry (111259857455733) is not used any more: it still showed the excavator.
+
 What everybody sees in the last 15 seconds before a round. Part of [[Master Overhaul - Progress]] (phase 2). Older version: [[Event Roll and Boss Spin]].
 
 1. **Boss reel (5.4 s).** The players of the server roll by: head, name, chance. Your own cards have a gold frame. It slows down, creeps onto the winner, slides into the middle of the card. Red frame, name in big letters, which boss it is, 20,000 health, and "YOU ARE THE BOSS" or "YOU ARE A SORCERER". Shown for 2.2 s.

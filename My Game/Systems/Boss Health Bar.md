@@ -6,6 +6,9 @@ aliases: [Boss Bar, BossBar]
 # Boss Health Bar
 Back to [[Systems Index]] · numbers behind it: [[Boss Balance]] · part of [[Master Overhaul - Progress]]
 
+> [!important] No boss has a second phase any more (user, 2026-12-24, 16:17)
+> "neither of the bosses will have a 2nd phase". `EventConfig.Boss.Phase2.On = false`. The bar shows no diamond and no "PHASE" then (`Bar.Phase(0)`). Everything the phase needs is still there: `On = true` brings it back.
+
 One bar for **every** boss, top middle, only for people who are in the round. It is drawn (no picture assets).
 
 | What | How |

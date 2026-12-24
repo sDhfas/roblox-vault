@@ -14,7 +14,7 @@ updated: 2026-12-24
 - Full details → [[Game Idea]]
 
 ## What's done
-- [x] **The big overhaul before the release** (2026-12-24, place version 576, **not published**): [[Night Report 2026-12-24]]. Lobby faster and closed, Grand Patron out, **[[Kagari]]** as the boss of the quarry, **[[Sorcerer Killer - Weapons]]** (new strokes, three abilities per weapon, keys Z X C), Kamo, Mai, Reggie, Mechamaru, Yuki, Kashimo and Sukuna's entrance reworked, **[[Only Bosses Stun]]**. Tested with 3 to 6 clients on one PC. Waiting for the user's look.
+- [x] **The big overhaul before the release** (2026-12-24, place version 582, **not published**): [[Night Report 2026-12-24]]. Lobby faster and closed, Grand Patron out, **[[Kagari]]** as the boss of the quarry, **[[Sorcerer Killer - Weapons]]** (new strokes, three abilities per weapon, keys Z X C), Kamo, Mai, Reggie, Mechamaru, Yuki, Kashimo and Sukuna's entrance reworked, **[[Only Bosses Stun]]**, no boss has a second phase, **the spin draws the map and the map decides the boss** ([[Boss and Map Reel]]), **[[Options Card and Guide]]**. Tested with 3 to 6 clients on one PC. Waiting for the user's look.
 - [x] **[[Quarry Map]]** (2026-12-24, place version 509, **not published**): a second map for the rounds, the quarry from the user's four pictures. Three levels, cave under a huge overhang, fallen stone beam, daylight. Rounds draw between city and quarry, the Shibuya Incident stays in the city. Dev button MAP under FORCE START. Waiting for the user's look.
 - [x] **[[Four New Classes]]** (2026-12-23, place version 403, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, own M1 combos, in the class roll. Waiting for the user's look.
 - [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
@@ -99,7 +99,7 @@ updated: 2026-12-24
 
 ## What's next
 00000000. **Before publishing (2026-12-24):** the list with reasons is in [[Night Report 2026-12-24]], part 8.
-    - Do all meshes and pictures load for an account that has nothing to do with the game ([[Bugs]] #85, #89, #125)?
+    - Join a live server once with an account that has nothing to do with the game: does everything load ([[Bugs]] #85, #89)? For the owner's account all 2,578 meshes, 61 pictures and 151 sounds do.
     - Does saving work in a live server?
     - Questionnaire: paid random items, and violence (the cut-off head in Kagari's entrance).
     - One round with real people, one of them on a phone.
@@ -223,6 +223,7 @@ updated: 2026-12-24
     - Slow, heavy moves are still. One long move in one direction, then a hold. The effect does the pulsing, not the body.
     - Always balanced: his weight stays between his feet, he never looks like he is about to tip over. Legs stay under the body, they never slide up into it.
     - Check it with numbers before showing anything: `dance8.py`, `balance8.py`, `legs8.py` in `Assets/Animation/v8/`, then look at the frames.
+22. **TESTS: SILENT, AND NO WINDOWS WITHOUT ASKING** (user, 2026-12-24, 16:26 and 16:28, while he played another game: "why are you loading up a million tabs right now?", "turn off the volume"). A test with several players opens one Studio window for each of them on his screen: ask first when he is at the PC. Every playtest is muted: `SoundService` groups at 0 right after the start (the suite in `TestTools_20261224` does it by itself).
 10. **Never write a loop that can run forever in execute_luau** (Studio freezes and must be force-closed). Check every loop count first, cap it (e.g. `math.min(n, 50)`), and add `task.wait()` in big loops.
 
 **Shikigami:** [[Garuda]], Yuki's circling bone serpent (Blender model and loop, `Shared.GarudaFollower`).

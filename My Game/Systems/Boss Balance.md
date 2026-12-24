@@ -34,6 +34,7 @@ Before (same simulation): 5 players 120 s, 10 players 95 s, 20 players 78 s: the
 - His hits: `1 + 0.04 per survivor`, at most 1.6, as before. New: with fewer than five survivors they are gentler (0.5 / 0.7 / 0.9 / 1.05), otherwise one player alone had no chance at all.
 - *(Since 2026-12-24, 09:48: players do not stun anybody any more, they slow. See [[Only Bosses Stun]]. The next point is the state before.)*
 - **Stuns:** every punch combo ends in a 1.6 s stun, and ten people punching could have held him still for good. He can now be stunned for 1.7 s, then nothing stuns him for 5 s (`StatusService.ChainTime`). Survivors keep the old limit (3 s, then 2.5 s free).
+- *(Since 2026-12-24, 16:17 there is no phase 2. The table above was simulated with it: in the second half the boss had 0.7 x cooldowns and 1.15 x damage. Without it the survivors win more often than the table says. Not simulated again.)*
 - Phase 2 at 50 %, his moves, speeds and cooldowns are untouched, so he still feels like himself.
 
 ## Where it happens

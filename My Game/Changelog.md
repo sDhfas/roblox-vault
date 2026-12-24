@@ -6,11 +6,13 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
-### 2026-12-24 (01:51 to the afternoon) — The big overhaul before the release. Place versions 493 to 576, not published
+### 2026-12-24 (01:51 to the afternoon) — The big overhaul before the release. Place versions 493 to 582, not published
 Full report with all numbers: [[Night Report 2026-12-24]]. Copies of the place on sDhfas's PC: `Claude outputs/Place backups/`.
 
 - **Sorcerer Killer** (user, 14:21: "he like flips his blade ... doesnt have 3 special abilities per weapon"): the flip is gone, new strokes for katana, dagger and staff, three abilities for each weapon, the hotbar changes with the weapon, keys Z, X, C, real blade sounds. [[Sorcerer Killer - Weapons]].
 - **New boss: [[Kagari]]** on the quarry map. First version in the night, then changed on the user's word: catalog head and clothes, faster, flash steps and stabs, own dash, real sword sounds, a new entrance.
+- **The spin draws the map first, and the map decides the boss** (user, 16:17): city = Sukuna, quarry = Kagari, then who plays the boss. [[Boss and Map Reel]].
+- **No boss has a second phase any more** (user, 16:17): `EventConfig.Boss.Phase2.On = false`. [[Boss Health Bar]].
 - **Taken out on the user's word:** the fist fighter Iwao, our own model of Kagari, gloves and belts, the excavator in the quarry. All in `ServerStorage.Backups`.
 - **Lobby, second pass:** all houses rebuilt as fewer, closed meshes (no more looking through from below or behind), new shut front gate, the pit and the floating wall end beside it are closed, hidden trees out, the camera stays out of walls (`CameraWalls`). Draw calls at the spawn 552 -> 434.
 - **Grand Patron is out** of the game (class, roll, screens, services). Kurogane is shown as **Sorcerer Killer** (only the shown name).
@@ -18,7 +20,9 @@ Full report with all numbers: [[Night Report 2026-12-24]]. Copies of the place o
 - **Kamo, Mai, Reggie Star, Mechamaru, Yuki** reworked: new bow and guns, own gear and goods, new clips, every effect drawn new in the class's own style ([[Drawn Effects (Ink)]]). Damage and timing as before, except Mai (below).
 - **Balance, Mai:** assault rifle 3 -> 2.5 a round, rocket 70 -> 52 (splash 25 -> 18), cooldowns of sniper 35 -> 30 s and rocket 40 -> 34 s.
 - **Only bosses stun** (user, 09:48): [[Only Bosses Stun]].
-- **Fixed on the way:** [[Bugs]] #99 and #101 to #124.
+- **New for players:** an options card at the music button (music, effects, camera shake, kept in the save), a guide in three lines for people who have never played a round, whoever falls out of the city is put back: [[Options Card and Guide]].
+- **Checked:** all 2,578 meshes, 61 pictures and 151 sounds load for the owner of the place.
+- **Fixed on the way:** [[Bugs]] #99, #101 to #124 and #129.
 - **Tested:** rounds with 3 to 6 clients on one PC, all classes, both maps, one player leaves, one dies, boss beaten, boss leaves. Every error that turned up is fixed.
 - **Not tested:** a real phone, a live server, real people, more than 6 players, how the new sounds sound.
 - **For the friend:** [[Night Report 2026-12-24#For the friend]].

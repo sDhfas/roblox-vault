@@ -5,7 +5,7 @@ created: 2026-12-24
 # Kagari, the boss of the quarry
 Back to [[00 Start Here]] · map: [[Quarry Map]] · health and team damage: [[Boss Balance]]
 
-A player is drawn as the boss as usual and gets her body and her moves (`EventConfig.Boss.KitByMap`). 20,000 health like every boss.
+The spin draws the map first. If it is the quarry, the boss is Kagari ([[Boss and Map Reel]], `EventConfig.Boss.KitByMap`). Then it draws the player who gets her body and her moves. 20,000 health like every boss.
 
 > [!note] The user's words
 > "dont call them maki or jinichi" · "The boss sword girl should be a fast flashy character who is flash stepping quickly onto them and stabbing them" · "i want realistic sword sounds" · "she seems a bit lacking for a boss in her moves. Make her dash better"
@@ -25,7 +25,9 @@ Head, shirt and trousers from the catalog (the user's links), skin in the colour
 | 3 | Vanishing Counter | she waits. Whoever hits her now gets it back from behind. Nobody does: a cut like a half moon |
 | 4 | Falling Edge | up, and straight down with a wave over the floor |
 
-At half of her health a film runs, then she is awake: more steps, more cuts.
+> [!important] One phase only (user, 2026-12-24, 16:17)
+> "neither of the bosses will have a 2nd phase". The film at half of her health, the stronger forms (`BlinkA`, `FlurryA`, `CounterA`) and the fifth move **Awakened Rush** belonged to it and are not used. They are still in the scripts: `EventConfig.Boss.Phase2.On`.
+
 M1: three quick cuts and one long one.
 
 ## Where things are
@@ -38,7 +40,7 @@ Her name on black, a cut goes through it, the halves open like doors. A head sta
 Dev buttons in the lobby: MAP -> QUARRY, then FORCE START. Alone you are always the boss.
 
 ## Tested
-- Alone: every move by damage, all four dashes, both films looked at.
+- Alone: every move by damage, all four dashes, the entrance looked at.
 - 4 clients on one PC, whole rounds, counter against bots that attack her: works, no error in her scripts.
 - **Not tested:** a phone, a live server, real people.
 

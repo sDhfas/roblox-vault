@@ -151,3 +151,7 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **Several players on one PC:** `StudioTestService:ExecuteMultiplayerTestAsync(n, args)` with `ServerStorage.Backups.TestTools_20261224.NightSuite` and `NightSuiteClient` (put them in ServerScriptService and StarterPlayerScripts, switch them on, take them out again afterwards). Bots with every class play whole rounds and report damage, errors, speed and what is left over.
 - **An anchored part inside an accessory holds the whole body.** After putting accessories on by script, let go of every part.
 - **Pictures of a hotbar that changes:** the hotbar builds itself anew when the attribute `Kit` of the player changes. Setting it to something else and back on the client is enough.
+- **Several clients = several Studio windows on the user's screen, all with sound.** Rule 22: ask first, and mute.
+- **Lines "No asset content representation found" are harmless.** They are about packed copies of the pictures (`TexturePack`). To see whether something really doesn't load: `ContentProvider:PreloadAsync(list, function(id, status) ... end)` and count what is not `Success`.
+- **A picture and its text in a reel:** a new `Image` shows a moment later than the text beside it. Give every picture its own label and switch them on and off.
+- **Don't switch the start menu off by script in a test.** It comes back half built. Click PLAY.
