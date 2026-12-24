@@ -14,7 +14,7 @@ Back to [[00 Start Here]] · the user's text: [[PROMPT - Master Overhaul (2026-1
 
 ## Checklist
 - [x] **1 Combat:** dash · every boss 20,000 health · damage by number of survivors · balancing report ([[Boss Balance]], [[Dash]]) · place v516
-- [ ] **2 Selection:** boss reel · map reel
+- [x] **2 Selection:** boss reel · map reel ([[Boss and Map Reel]]) · place v518
 - [ ] **3 Screens:** boss health bar · daily wheel with real rewards
 - [ ] **4 Auras:** bugs · calmer effects
 - [ ] **5 Crates:** lobby crates = real crates · crate spin · Free / Gold / Robux · Skip pass · Auto Roll
@@ -27,11 +27,12 @@ Back to [[00 Start Here]] · the user's text: [[PROMPT - Master Overhaul (2026-1
 - [ ] **12 Final report**
 
 ## Exact next action
-Phase 2, the reel of the boss and the reel of the map (`EventSpinUI`).
+Phase 3: boss health bar (`BossHUDController`), then the daily wheel (`WheelController` is only for show so far).
 
 ## Lines in shared scripts
 Every original is in `ServerStorage.Backups.BeforeOverhaul_20261224`.
 - **Config** Boss.MaxHealth 20000 · **EventConfig** Boss.Health / Team / Damage.Small, `TeamDamage(n)`, MinDamageForReward 200
 - **DamageService** team multiplier (last step), listeners also get `raw`, a killing blow counts only what was left · **EncounterService** team size instead of a changing boss health
 - **AuraService, KashimoService** one line each in `onDamage`: bars use `raw` · **StatusService** the boss can't be stunned for ever · **CombatService** finishers use `ChainTime` · **YukiService** the whip too
+- **EventConfig.Spin** new times, second reel · **EventService** sends the map reel, `Kit` = which boss (reads the player attribute `BossKit`, so Kagari shows by herself once something sets it) · **MapService** draws and locks the map · **EventSpinUI** rewritten (mine)
 - **Main** + DashService, HitNumberService · **Client** + DashController, HitNumbers · **Remotes** names · **VoxelUI** + DashTile
