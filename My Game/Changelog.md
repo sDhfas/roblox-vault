@@ -6,6 +6,16 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (17:57) — Shop checkup, crates for Cash, Cash in every round. Place version 452, not published
+- **Checkup** (user: "make sure all the gamepasses are functional ... if a regular player decided to join they could purchase them"), done as a player who is no developer:
+    - All 12 gamepasses, 6 Cash packs and 5 bundles are for sale at the right price. Roblox's purchase window opened for each of the 12 passes, the Special Grade License was bought through it (free test purchase).
+    - Every pass does what it says: 2x Luck measured with 14,000 real spins (Rare 15.8 -> 30.1%, Legendary 5 -> 9.7%), 4 finishers, 4 emotes, 6 name colors, 6 cards, own title, class switch, auto roll, daily Cash, double chance to be Sukuna, 2x Cash. Without the pass nothing of it works, and it is gone again if somebody gets his money back.
+- **Found and fixed:** on phones and small windows nobody could close the shop, the aura page or the roll station ([[Bugs]] #100).
+- **Safer:** if Roblox confirms a gamepass late, the player gets it by himself within ten minutes instead of after rejoining.
+- **Aura crates cost Cash too** (user, 17:50: "make the grates cost gold while also leaving the robux purchase option ... somewhat grinsd for them but not a lot"): 1,000 / 2,000 / 3,500 / 6,500. Two buttons on every crate, the balance at the top right.
+- **Every round pays Cash now**, or there would be nothing to grind: a won round about 200 to 350, a lost one about 100. Spins, XP and titles still only come from the Shibuya Incident. Switch: `EventConfig.Rewards.NormalCash` (0 = like before).
+- Backup of the touched scripts: `ServerStorage.Backups.BeforeCrateCash_20261223`.
+
 ### 2026-12-23 (16:16) — The shop: 12 gamepasses, 6 Cash packs, 5 release bundles, promo codes. Place version 439, not published
 - **What** (user's prompt "Complete Premium Shop, Gamepasses, Release Bundles & Code Redemption System"): the old shop screen was a picture, its buttons did nothing. It is a real shop now. Full note with all prices, ids and how to change things: [[Shop System]].
 - **Changed on his word** (15:07): the footsteps went out ("something less clutterlike"), **Calling Card** came in. Six Cash packs instead of five, five bundles instead of three (the two new ones hold spins, crates and a title), two 2x luck passes.

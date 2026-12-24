@@ -4,7 +4,7 @@ status: waiting for review
 updated: 2026-12-23
 ---
 # Shop System
-Back to [[Systems Index]] · since place version 439 (**not published**) · pictures: `Assets/VFX/Flame/shop_art/` · the user's text: [[PROMPT - Premium Shop (2026-12-23)]]
+Back to [[Systems Index]] · since place version 439, crates for Cash since 452 (**not published**) · pictures: `Assets/VFX/Flame/shop_art/` · the user's text: [[PROMPT - Premium Shop (2026-12-23)]]
 
 **In one line:** one shop with 5 release bundles, 12 gamepasses, 6 Cash packs and a promo code bar at the very bottom, plus a locker for everything you own.
 
@@ -23,7 +23,7 @@ Back to [[Systems Index]] · since place version 439 (**not published**) · pict
 ## Gamepasses
 | Name | Robux | What you get | Key in the scripts | Id |
 |---|---|---|---|---|
-| Special Grade License | 399 | gold title SPECIAL GRADE, 2x Cash from Shibuya Incident rewards | License | 2132347588 |
+| Special Grade License | 399 | gold title SPECIAL GRADE, 2x Cash from all match rewards | License | 2132347588 |
 | 2x Luck: Class Spins | 299 | normal spin: Rare 15 -> 30%, Legendary 5 -> 10%. Lucky spin: Rare 30 -> 60%, Legendary 20 -> 40% | LuckSpins | 2130746177 |
 | 2x Luck: Aura Crates | 399 | the two rarest auras of every crate come twice as often (Limitless 4 -> 8%) | LuckCrates | 2129537751 |
 | Final Word | 349 | 4 finishers: Black Spark, Cursed Pyre, Last Bloom, Soul Taken | Finishers | 2132000077 |
@@ -58,10 +58,10 @@ The green line on a card ("+59% per Robux") is computed from the real prices, co
 | Throne of Curses | 999 | 10,000 Cash, title HEIR TO THE THRONE, name color MALEVOLENT, card ROYAL DECREE, finisher OPEN SHRINE, emote THRONE OF SKULLS | Throne | 3750894317 |
 
 ## For Cash
-In the CASH part: class spins, 50 Cash each (1, 5 or 20). In the locker: titles GRADE 4 (250), GRADE 3 (750), GRADE 2 (2,000), SEMI-GRADE 1 (4,000), GRADE 1 (7,500), card VISITING CARD (3,000), name color ASH (1,500), emote UNIMPRESSED (2,500). Free for everybody: emote RESPECT.
+Aura crates: 1,000 / 2,000 / 3,500 / 6,500 ([[Aura System]]). In the CASH part: class spins, 50 Cash each (1, 5 or 20). In the locker: titles GRADE 4 (250), GRADE 3 (750), GRADE 2 (2,000), SEMI-GRADE 1 (4,000), GRADE 1 (7,500), card VISITING CARD (3,000), name color ASH (1,500), emote UNIMPRESSED (2,500). Free for everybody: emote RESPECT.
 
-> [!question] Open for the user: normal rounds pay no Cash
-> Only the Shibuya Incident pays (his phase 8 text). If normal rounds should pay too: `EventConfig.Rewards.PayInNormalRounds = true`. The texts in the shop change by themselves.
+> [!info] Where Cash comes from (since version 452)
+> Every round pays: 50 for taking part, 150 for a win (Sukuna 250), 2 per percent of the damage (up to 150), 100 for the most damage. A won round is about 200 to 350, a lost one about 100. In a normal round it is only Cash; spins, XP and titles belong to the Shibuya Incident. Switch: `EventConfig.Rewards.NormalCash` (1 = all of it, 0.5 = half, 0 = nothing). The texts in the shop change by themselves.
 
 ## Promo codes: how to add one
 `ServerScriptService.PromoCodes`, one line per code. Only the server can read this file. Then save **and publish**.
@@ -123,10 +123,10 @@ Small hooks in other scripts: `ClassData` and `ClassService` (chances, spending)
 - **Codes:** valid, wrong, used, expired, not started yet, all places gone. Each one says why.
 - **Leaving and coming back** with all five bundles, a pack, four codes and things put on: everything is back, used codes stay used. Only with the stand-in for the DataStore ([[Bugs]] #28).
 - **By hand in Studio:** SHOP button and yellow pad, every page, scrolling, the code bar is the last thing, buying 500 Cash and Throne of Curses through Roblox's own window (test purchases, they cost nothing) and closing the window without buying, locker, emote wheel, vault, auto roll.
+- **As a normal player** (a test window that owns nothing, no developer): Roblox's purchase window opened for all 12 gamepasses with the right name, one was bought through it, every pass gives what it says, and it is gone after a refund.
 - **Phone size** 844 x 390: everything readable and reachable. 61 frames per second with the shop open.
 
 ## Not tested
-- **Buying a gamepass through Roblox's window.** In Studio you already own all of them, so the window never opens there. What happens after it was tested without the window.
 - Real Robux, the published game, real saving on Roblox's servers (Studio has no access to them), a real phone, a gamepad.
 - The sounds: all from the Roblox library, nobody has listened to them yet.
 

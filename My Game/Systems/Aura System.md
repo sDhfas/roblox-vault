@@ -49,12 +49,14 @@ Always -> while it is on.
 **Ceilings**, whatever adds up: damage +60%, protection 40%, speed +30%, cooldowns -30%, meter gain +50%.
 
 ## Crates
-| Crate | Price | Product id |
-|---|---|---|
-| Zenin Clan | 80 Robux | 3750775458 |
-| Grade 1 Sorcerers | 150 Robux | 3750775540 |
-| Disaster Curses | 240 Robux | 3750775571 |
-| Special Grade | 400 Robux | 3750775601 |
+| Crate | Robux | or Cash | Product id |
+|---|---|---|---|
+| Zenin Clan | 80 | 1,000 | 3750775458 |
+| Grade 1 Sorcerers | 150 | 2,000 | 3750775540 |
+| Disaster Curses | 240 | 3,500 | 3750775571 |
+| Special Grade | 400 | 6,500 | 3750775601 |
+
+- **For Cash** (user, 2026-12-23: "somewhat grind for them but not a lot"): the cheapest one is about 5 rounds, the best one about 35. Change it in `Shared.Aura.Crates` (Cash = ...). Don't make them cheaper than the same amount in Cash packs, or nobody uses the Robux button. Cash can be bought, so the rules for paid random items count here too.
 
 - **Prices** are the user's (2026-12-23). They are Developer Products, not gamepasses: a gamepass can be bought only once, a crate again and again. Icons: `Assets/VFX/Flame/aura_meshes/product_icons/`.
 - **Changing a price:** Creator Hub > the game > Monetization > Developer Products. The shop shows the new price by itself, no script to change.
