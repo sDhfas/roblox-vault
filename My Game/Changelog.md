@@ -6,6 +6,15 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-24 (00:59) — A second map: the quarry. Place version 509, not published
+- **What** (user: "follow this prompt for a SECOND map dont replace the old one"): a stone quarry from his four pictures, with three levels to fight on, a cave under a huge overhang where the boss walks out, a fallen stone beam as a bridge, crane, digger, hut, forest and hills. Full note: [[Quarry Map]].
+- **Rounds draw their map now:** city or quarry, never the same one more than twice in a row. The Shibuya Incident is always the city. Developers choose with the button **MAP** under FORCE START.
+- **The city is unchanged.** Played a round there afterwards: same night, same entrance.
+- **For the friend:** two lines in `MatchService`, one in `Main`, one in `Client`. The scripts from before are in `ServerStorage.Backups.BeforeQuarry_20261224`. The city was the pattern for spawn points, invisible edge and folders, and the rules in [[Performance]] were followed.
+- **`.gitignore`:** the upload files of the map (about 190 MB) stay on Ac3sz's PC.
+- **Checked** in playtests: entrance, three of the four boss moves with their warning marks on the new ground, every way up with the real character, camera with the back to a wall, end of the round, light in the lobby afterwards. Whoever falls under the ground is put back where he last stood.
+- **Not checked:** several players, a phone, Cleave on a real target.
+
 ### 2026-12-23 (19:37) — Donation box smaller and back on the pad, the lucky cat is out. Place version 467, not published
 - **What** (user: "scale the crate down a little and remove the cat entirely"): the box with the dagger is 85% of its size and stands on the donate pad again, under the DONATE sign.
 - **For the friend:** the gold lucky cat is not in the lobby any more. Its red and dark parts and its collider went to `ServerStorage.Backups.LuckyCat_20261223`, together with the old gold mesh of the pads. The gold rings and the loose coins are still there, in a new mesh without the cat. **If you export the pads again, leave the cat out**, or it stands inside the box.

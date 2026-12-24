@@ -1,7 +1,7 @@
 ---
 tags: [home]
 game: "Cursed Throne: Jujutsu Showdown"
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # 00 Start Here — Cursed Throne: Jujutsu Showdown
 
@@ -14,6 +14,7 @@ updated: 2026-12-23
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **[[Quarry Map]]** (2026-12-24, place version 509, **not published**): a second map for the rounds, the quarry from the user's four pictures. Three levels, cave under a huge overhang, fallen stone beam, daylight. Rounds draw between city and quarry, the Shibuya Incident stays in the city. Dev button MAP under FORCE START. Waiting for the user's look.
 - [x] **[[Four New Classes]]** (2026-12-23, place version 403, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, own M1 combos, in the class roll. Waiting for the user's look.
 - [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
 - [x] **[[Shop System]]** (2026-12-23, place version 454, **not published**): 5 release bundles, 12 gamepasses, 6 Gold packs, promo codes at the very bottom, a locker, emotes (B), finishers, titles and name colors. All 23 products exist on Roblox with the user's prices.
@@ -96,6 +97,11 @@ updated: 2026-12-23
 - [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
+0000000. **Quarry map, open points (2026-12-24):** full note [[Quarry Map]].
+    - The user should look at it (MAP: QUARRY, then FORCE START), then a round with several people. Only tested alone, as the boss.
+    - Phone test and LOW graphics.
+    - Before publishing: permissions for its meshes and pictures, together with [[Bugs]] #85 and #89. The numbers are in `Assets/VFX/Flame/quarry/asset_ids.txt`.
+    - **Class for the #1 donator:** waits until the friend is done with Kurogane (user, 2026-12-23: do nothing with it for now). Then Kurogane goes to the #1 donator and the unfinished "Grand Patron" comes out of the scripts.
 000000. **Shop, open points (2026-12-23):** full note [[Shop System]].
     - The user should look through it once: SHOP button in the lobby. His word on names and prices so far: "all look good".
     - Listen to the sounds of the emotes, finishers and the shop.

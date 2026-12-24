@@ -131,3 +131,11 @@ Hard-won lessons from building Garuda, the M1s and the video copies. Read this b
 - **Rings along a shot:** `P.ring(CFrame.lookAt(a, b) * CFrame.Angles(math.pi / 2, 0, 0))` has its up side pointing backwards. Offsets along the shot are negative.
 - **Things in the hand (staff, gun arm): one model, one owner.** Three copies (back, hand, air) that are shown and hidden end up doubled or gone after a death. One model that knows where it hangs can't.
 - **Testing every new move the same way:** normal, six presses at once, stunned, knocked, class changed, nonsense as aim, killed, all during the wind-up. Then look for: damage exactly once, nothing left in the effects folder, walk speed back, not anchored, not stuck.
+
+## Big maps from own meshes (2026-12-24, [[Quarry Map]])
+- **Baked shadows and a sharp picture on the same mesh:** a SurfaceAppearance hides the vertex colours, unless its colour picture is see-through (AlphaMode Overlay). Then one sees vertex colour x (1 - alpha) + picture x alpha. Soft shadows and tints go into the vertex colours, dark cracks into the picture, relief and roughness work on top.
+- **Leaves:** AlphaMode Transparency cuts them out cleanly. Keep the normals of the cards as they are, bent ones glare white against the light. `EnvironmentSpecularScale` 0.
+- **The floor must be a closed picture.** A see-through floor swallows the red warning marks.
+- **Another light for one map:** change Lighting on the client only while the camera is there, and put the old numbers back afterwards. The other scripts only touch the exposure during films.
+- **Imported .glb files** come in turned by 180 degrees and centred. Place them with `CFrame.new(middle) * CFrame.Angles(0, math.pi, 0)`.
+- **Teleports in tests** need the attribute `ACGraceUntil` on the character first, or the anti-cheat puts you back.

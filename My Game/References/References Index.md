@@ -31,6 +31,9 @@ Files live in `References/Media/`.
 - [[REF - Fuga and WCS overhaul (2 videos)]] — anime Fuga formation (Sukuna's shots only) + Roblox recreation of Fuga and World Cutting Slash; source for the v345 overhaul, 2026-12-22
 - [[REF - Yuki Gravity Field]] — user screenshots: slab ring + dark streaks + flares for Yuki's gravity field (v249)
 
+## Maps
+- [[REF - Quarry (4 pictures)]]: the user's pictures for the second map, 2026-12-23 · his text: [[PROMPT - Quarry Map (2026-12-23)]] · result: [[Quarry Map]]
+
 ## VFX
 - [[VFX Standard (Fuga style)]]: the user's minimum bar and art style for every effect (Rule 18, 2026-12-22)
 

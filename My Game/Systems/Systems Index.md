@@ -19,5 +19,6 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Flame Arrow]] | Done | SukunaService, SukunaFX, MoveController, Shared.SukunaData / FugaFX / FireMesh / CastKit | Sukuna move 3; source files missing |
 | [[Four New Classes]] | Waiting for review | RyuService / KashimoService / ChosoService / MechaService, CasterAim, CasterController, Shared.PixelFX and per class Data / FX / Blender | Ryu, Kashimo, Choso, Mechamaru |
 | [[Shop System]] | Waiting for review | ShopService, CodeService, CosmeticService, PromoCodes, Shared.Shop / ShopFX / Emotes, ShopUI / ShopController / CosmeticController / QuickMenus | gamepasses, Gold packs, bundles, promo codes, locker, emotes, finishers |
+| [[Quarry Map]] | Waiting for review | MapService, QuarryController, DevMap, QuarryBuilder | the second map, how rounds pick a map, what a new map needs |
 | [[Donation Box]] | Waiting for review | DonationService, DonateController, Shared.Donate | donation box in the lobby, six amounts, TOP DONATORS board |
 | [[Aura System]] | Waiting for review | AuraService, AuraCrateService, PurchaseService, Shared.Aura / AuraFX, AuraController / AuraHUD / AuraUI | 20 auras, 4 crates for Robux, one free, meter, G, dev menu |
