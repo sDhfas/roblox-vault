@@ -16,3 +16,6 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Quarry map: the big pictures and meshes as they were uploaded (about 110 MB). They live on Roblox, the note says which is which
+My Game/Assets/VFX/Flame/quarry/up/
