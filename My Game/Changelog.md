@@ -6,6 +6,13 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-23 (18:01) — Cash is called Gold. Place version 454, not published
+- **What** (user: "rename it to gold"): every text a player can read. Shop, locker, aura crates, roll station, results after a round, messages, the prizes on the lobby wheel.
+- **On Roblox too:** the six packs are called 500 Gold to 35,000 Gold, the descriptions of three bundles and two gamepasses say Gold. Prices and ids are the same.
+- **Not renamed on purpose:** the name in the scripts and in the saves (`Cash`). Changing it there would take everybody's money away.
+- In `PromoCodes` you write `Gold = 500` now, the old way still works.
+- **Checked** in Studio: no "Cash" and no $ left on any screen, codes pay out, a crate was bought with Gold.
+
 ### 2026-12-23 (17:57) — Shop checkup, crates for Cash, Cash in every round. Place version 452, not published
 - **Checkup** (user: "make sure all the gamepasses are functional ... if a regular player decided to join they could purchase them"), done as a player who is no developer:
     - All 12 gamepasses, 6 Cash packs and 5 bundles are for sale at the right price. Roblox's purchase window opened for each of the 12 passes, the Special Grade License was bought through it (free test purchase).

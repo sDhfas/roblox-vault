@@ -16,7 +16,7 @@ updated: 2026-12-23
 ## What's done
 - [x] **[[Four New Classes]]** (2026-12-23, place version 403, **not published**): Ryu Ishigori, Hajime Kashimo, Choso, Mechamaru, 16 moves, own M1 combos, in the class roll. Waiting for the user's look.
 - [x] **Optimization night** (2026-12-23, versions 379 to 384, **not published**): `optimization/final-report.md`. Rounds survive errors, limits against cheaters, less work for server and phones.
-- [x] **[[Shop System]]** (2026-12-23, place version 452, **not published**): 5 release bundles, 12 gamepasses, 6 Cash packs, promo codes at the very bottom, a locker, emotes (B), finishers, titles and name colors. All 23 products exist on Roblox with the user's prices.
+- [x] **[[Shop System]]** (2026-12-23, place version 454, **not published**): 5 release bundles, 12 gamepasses, 6 Gold packs, promo codes at the very bottom, a locker, emotes (B), finishers, titles and name colors. All 23 products exist on Roblox with the user's prices.
 - [x] **[[Aura System]]** (2026-12-23, place version 420, **not published**): 20 auras, 4 crates (80 / 150 / 240 / 400 Robux, the first one is free for everybody), a meter that fills from damage to Sukuna, G turns the aura on. The effects are decoration only, the bonuses do the work. Dev menu in the lobby: DEV: AURAS.
 - [x] **Sukuna's cuts** (2026-12-22, place version 364, **not published**): new freestyle Dismantle (nine cuts, two backflips), new Cleave (uppercut grab, throat, careless toss), thrown bodies are ragdolls, last M1 = backflipping slash, new black and white slash effects and sounds. The v7 M1 combos of Sukuna and Yuki are in the game with it. See [[Sukuna Cuts]].
 - [x] **Library** (2026-12-22, Rule 20): eight training videos studied frame by frame, five central notes in `Library/`: [[ANIMATION_PRINCIPLES]], [[VFX_PRINCIPLES]], [[REFERENCE_BREAKDOWNS]], [[ANIMATION_QUALITY_CHECKLIST]], [[VFX_QUALITY_CHECKLIST]].
@@ -98,8 +98,8 @@ updated: 2026-12-23
 000000. **Shop, open points (2026-12-23):** full note [[Shop System]].
     - The user should look through it once: SHOP button in the lobby. His word on names and prices so far: "all look good".
     - Listen to the sounds of the emotes, finishers and the shop.
-    - Checked as a normal player on 2026-12-23: all 12 gamepasses can be bought and work. Crates cost Cash as well now, and every round pays Cash (`EventConfig.Rewards.NormalCash`).
-    - **Ask him:** should "Cash" be called "Gold"? He writes gold, the game says Cash everywhere.
+    - Checked as a normal player on 2026-12-23: all 12 gamepasses can be bought and work. Crates cost Gold as well now, and every round pays Gold (`EventConfig.Rewards.NormalCash`).
+    - The money is called **Gold** now (user: "rename it to gold"). In the scripts and saves it is still `Cash`, leave it like that.
     - Before publishing: the questionnaire (paid random items: yes), together with the crates (00000a).
     - After publishing: one real purchase with an account that is no developer, then leave and come back.
 00000a. **Aura system, open points (2026-12-23):** full note [[Aura System]].
