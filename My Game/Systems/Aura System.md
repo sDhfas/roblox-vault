@@ -1,7 +1,7 @@
 ---
 tags: [system, aura, shop]
 status: waiting for review
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 # Aura System
 Back to [[Systems Index]] · since place version 390, crates on sale and dev menu since 410, decoration only since 416 (**not published**) · drawings: `Assets/VFX/Flame/aura_meshes/`
@@ -12,11 +12,23 @@ Back to [[Systems Index]] · since place version 390, crates on sale and dev men
 
 > [!important] The user's decision (2026-12-23): "i want the actual effects to be just cosmetic", "rikas arms shoudnt punch". **An aura is decoration.** It never knows that you attack or hit somebody. No hands, fists, dogs or weapons that strike along, nothing drawn on the boss, and G is a show round your own body. Only the bonuses do something, and they live on the server. In every text a player reads it says "boss", not "Sukuna".
 
+> [!important] The user's decision (2026-12-24): "cleaner, more polished, less cluttered, more visually consistent, better integrated with the character. Preserve the identity of each aura." See **Calm** below before you add a piece to a look.
+
+## Calm: the rules every look follows (2026-12-24, place v527)
+1. **One thing that is its own** (the wheel, the hounds, the tide, the shrine ...) and **one quiet energy** round the legs. Nothing else is big.
+2. The energy ends at the shoulders. Head, arms and weapon stay free. Black shapes with a bright edge (`solid = true`) are never see-through: they lose the black.
+3. Few small cubes (a third of before), small rings, soft light. No flowers in the footsteps any more, no inverted screen at Limitless.
+4. While somebody attacks in a round his energy sinks to half: the punch is what the others have to see (`Visuals.Duck`).
+5. G is about two thirds of the size it had, and never pulls the arms out of a punch that is being thrown.
+
+All the numbers for this are in `Shared.Aura.Visuals`. The looks from before: `ServerStorage.Backups.BeforeOverhaul_20261224.AuraFX`.
+**Tested with five players at once** (`optimization/harness`): equip, not owned, nine quick changes, take off, save, new body, round, G with empty / full bar, end of G, killed, left while it was on, boss, after the round. Every screen shows every aura exactly once, nothing stays behind.
+
 ## How it works
 - **Wearing it** (always): a small version of the look and the small bonuses. The energy round the legs rises with the meter, so everybody can see who is almost ready.
 - **Meter:** only health that Sukuna really lost to you counts, half a percent per point of damage, so 200 damage fill it. At most 14% per hit and 24% per second. Team mates, dummies, NPCs and hits you take give nothing. It starts at 0 every round and is empty again after a defeat.
 - **G** (gamepad: D-pad up, phone: tap the sign): only a living sorcerer in a round, with an aura on and 100%. Lasts 15 s, then the meter fills again. The key is an InputContext in `PlayerScripts`. Never put it into `PlayerGui`, Roblox empties that at every spawn ([[Bugs]] #97).
-- **Sukuna has no aura**, no meter and no bonuses, also when somebody becomes Sukuna in the middle of a round or uses the dev kit.
+- **Sukuna has no aura**, no meter and no bonuses, also when somebody becomes the boss in the middle of a round or tries a boss kit with the dev menu. That counts for every boss (`ClassData.BossKitOf`), not only for Sukuna.
 - Auras can only be changed outside a round.
 - The server decides everything. The client sends "G was pressed" and nothing else.
 

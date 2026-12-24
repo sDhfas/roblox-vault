@@ -16,7 +16,7 @@ Back to [[00 Start Here]] · the user's text: [[PROMPT - Master Overhaul (2026-1
 - [x] **1 Combat:** dash · every boss 20,000 health · damage by number of survivors · balancing report ([[Boss Balance]], [[Dash]]) · place v516
 - [x] **2 Selection:** boss reel · map reel ([[Boss and Map Reel]]) · place v518
 - [x] **3 Screens:** boss health bar ([[Boss Health Bar]]) · daily wheel with real rewards ([[Daily Spin]]) · place v521
-- [ ] **4 Auras:** bugs · calmer effects
+- [x] **4 Auras:** calmer looks, bugs, five-player test ([[Aura System]]) · place v527
 - [ ] **5 Crates:** lobby crates = real crates · crate spin · Free / Gold / Robux · Skip pass · Auto Roll
 - [ ] **6 Daily emotes**
 - [ ] **7 AFK world**
@@ -27,7 +27,7 @@ Back to [[00 Start Here]] · the user's text: [[PROMPT - Master Overhaul (2026-1
 - [ ] **12 Final report**
 
 ## Exact next action
-Phase 4: read every aura script again, look at all 20 auras on a character, write down what is too loud or broken, then fix.
+Phase 5: read `AuraUI` (crate page, reel), look at the lobby chests and the real crate models, then: lobby crates, reel, three roll slots, skip pass, Auto Roll.
 
 ## Lines in shared scripts
 Every original is in `ServerStorage.Backups.BeforeOverhaul_20261224`.
@@ -37,3 +37,4 @@ Every original is in `ServerStorage.Backups.BeforeOverhaul_20261224`.
 - **EventConfig.Spin** new times, second reel · **EventService** sends the map reel, `Kit` = which boss (reads the player attribute `BossKit`, so Kagari shows by herself once something sets it) · **MapService** draws and locks the map · **EventSpinUI** rewritten (mine)
 - **Main** + DashService, HitNumberService · **Client** + DashController, HitNumbers · **Remotes** names · **VoxelUI** + DashTile
 - **BossHUDController** rewritten around the new `BossBar` · **UIController** announcements stand under the bar · **WheelController** rewritten (real rewards) · Main + DailyService · Client + DailyController · Remotes + DailyAction, DailyState, DailyResult
+- **AuraFX, Kit, Looks (4), Aura.Visuals** calmer · **AuraService, AuraController, AuraFX** ask `ClassData.BossKitOf` whether somebody is a boss
