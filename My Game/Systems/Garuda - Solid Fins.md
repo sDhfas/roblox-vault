@@ -13,3 +13,11 @@ The previous in-game source is backup/GarudaFollower-PreSolid.luau. The current 
 ## Palette update v9
 
 The studio module now uses shaded bone plates, steel prongs, dark skull recesses, orange eyes and blue-violet facets on all 13 spurs. This supersedes the single cool gray color described above. The 117-piece layout and steady orbit are unchanged. The v8 rollback file is backup/GarudaFollower-PrePalette.luau.
+
+## Reference gray palette v10
+
+The skull and plates now use the reference image's stone gray shading with compensation for the lobby lights. Prongs are silver and fins have muted blue-violet facets. Motion and geometry are unchanged. The v9 rollback is backup/GarudaFollower-v9.luau. See Garuda-Gray-Studio.jpg for the Edit view.
+
+## Neutral palette v11
+
+One neutral gray (#7C7C7C) now covers the skull, grooves, prongs, plates and tail. The fins retain lavender facets sampled from the Blender preview, and the original eye details remain visible. No lighting compensation or alternating plate colors. The running client confirmed 59 gray parts, 52 fin parts and 6 eye details. The backup is backup/GarudaFollower-v10.luau.
