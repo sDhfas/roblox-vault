@@ -15,7 +15,7 @@ Back to [[00 Start Here]] · the user's text: [[PROMPT - Master Overhaul (2026-1
 ## Checklist
 - [x] **1 Combat:** dash · every boss 20,000 health · damage by number of survivors · balancing report ([[Boss Balance]], [[Dash]]) · place v516
 - [x] **2 Selection:** boss reel · map reel ([[Boss and Map Reel]]) · place v518
-- [ ] **3 Screens:** boss health bar · daily wheel with real rewards
+- [x] **3 Screens:** boss health bar ([[Boss Health Bar]]) · daily wheel with real rewards ([[Daily Spin]]) · place v521
 - [ ] **4 Auras:** bugs · calmer effects
 - [ ] **5 Crates:** lobby crates = real crates · crate spin · Free / Gold / Robux · Skip pass · Auto Roll
 - [ ] **6 Daily emotes**
@@ -27,7 +27,7 @@ Back to [[00 Start Here]] · the user's text: [[PROMPT - Master Overhaul (2026-1
 - [ ] **12 Final report**
 
 ## Exact next action
-Phase 3: boss health bar (`BossHUDController`), then the daily wheel (`WheelController` is only for show so far).
+Phase 4: read every aura script again, look at all 20 auras on a character, write down what is too loud or broken, then fix.
 
 ## Lines in shared scripts
 Every original is in `ServerStorage.Backups.BeforeOverhaul_20261224`.
@@ -36,3 +36,4 @@ Every original is in `ServerStorage.Backups.BeforeOverhaul_20261224`.
 - **AuraService, KashimoService** one line each in `onDamage`: bars use `raw` · **StatusService** the boss can't be stunned for ever · **CombatService** finishers use `ChainTime` · **YukiService** the whip too
 - **EventConfig.Spin** new times, second reel · **EventService** sends the map reel, `Kit` = which boss (reads the player attribute `BossKit`, so Kagari shows by herself once something sets it) · **MapService** draws and locks the map · **EventSpinUI** rewritten (mine)
 - **Main** + DashService, HitNumberService · **Client** + DashController, HitNumbers · **Remotes** names · **VoxelUI** + DashTile
+- **BossHUDController** rewritten around the new `BossBar` · **UIController** announcements stand under the bar · **WheelController** rewritten (real rewards) · Main + DailyService · Client + DailyController · Remotes + DailyAction, DailyState, DailyResult
