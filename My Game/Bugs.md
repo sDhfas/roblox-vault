@@ -24,6 +24,9 @@ Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joine
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 145 | The AFK gate fell apart into jagged pieces on low graphics, and walking through it did nothing | Roblox simplified its thin round meshes: `RenderFidelity` Precise. `AfkController` now notices whoever steps into a gate. | 2026-12-25 |
+| 144 | A second you stood where you had spawned | The copy for the emote of the day is made at your place and was only put on its pad once the camera came near. It is put there at once. | 2026-12-25 |
+| 143 | Kamo's bow stood upside down through his arm and wobbled while he ran | The carrying position `CARRY` in `KamoBow` was a mirror image, not a rotation (first axis -1). | 2026-12-25 |
 | 142 | Thumbstick and jump button lay over every shop window on a phone | Roblox draws its touch controls above everything. `PhoneHud` switches `GuiService.TouchControlsEnabled` off while a big window is open. | 2026-12-24 |
 | 141 | One ran through the overturned bus and two cars in the city | They were turned over around a point at their wheels, but their blocks stayed where they were before the turn. Blocks measured from what one sees. Slabs and sandwich boards are solid now, too. A street lamp went through the fallen screen, the screen lies between two lamps now. **Next time:** a block for something that has been turned is measured after the turn. | 2026-12-24 |
 | 140 | The bulbs of the daily wheel were half inside the rim, and hollow | They sat 0.3 studs too deep and their faces only show from behind. 0.3 forward, `DoubleSided`. | 2026-12-24 |
