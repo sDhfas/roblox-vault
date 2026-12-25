@@ -10,6 +10,8 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 ## Open
 | # | Bug | Steps to reproduce | Where (system/script) | Priority | Found |
 |---|-----|--------------------|-----------------------|----------|-------|
+| 154 | A hit in the middle of a punch or move throws the animation away. The punch then also loses its step and the hit effect on one's own screen (user: "the animations break sometimes") | Punch, get hit 0.05 s later. Measured: the arm turns 19 degrees instead of 105, step 0 instead of 19 studs/s | `RigAnimator:Play` puts Flinch / HeavyHit in the place of the running clip. Only Flame Arrow and World Cutting Slash are protected (`SteadyUntil`). **Idea:** while a clip runs and he is not stunned, a hit only shakes him (`Kick`), a stun still breaks it off | High | 2026-12-25 |
+| 153 | Snapped back when a cast starts while moving (user: "i go backwards sometimes when the animation plays") | Studio with `settings().Network.IncomingReplicationLag = 0.1`, walk at 16 and cast. One frame: Flame Arrow 7.3 studs back, World Cutting Slash 7.1, Dismantle 0. More with a worse connection or out of a dash | `SukunaService.face` sets the whole CFrame of a body the player's own machine moves, so he lands where the server last saw him. Cleave starts from the server's position too (`KaiService`, not measured). **Idea:** the client turns him (MoveController already does), the server only sends the direction | High | 2026-12-25 |
 | 128 | Phones: the card "1 FREE CRATE" covers the first two moves, the AURAS button stands where the right thumb is | iPhone 13 in the emulator | AuraHUD / LobbyCrates | Medium | 2026-12-24 |
 | 127 | Pressing a move that needs a target looks through the whole world for one, and moves can be pressed while stunned (the server refuses them) | Yuki's Constriction, Sukuna's Cleave | MoveController (belongs to the other Claude) | Low | 2026-12-24 |
 | 126 | Joining builds 8,503 screen objects of the shop and 1,279 of the quick menus at once, nobody has opened them yet | Join, count PlayerGui | ShopUI, QuickMenus | Medium (slow phones) | 2026-12-24 |
@@ -20,7 +22,7 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 89 | The 174 aura and crate meshes (v390) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio. **2026-12-24:** all 2,578 meshes of the game load for the account that owns the place (3350812505), which did not upload these, so the place may use them. Not checked: other players in a live server | Join the published game with an account that is neither of the two and open the aura shop. Empty crate pictures = no permission: paste `Assets/VFX/Flame/aura_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions, together with the list of #85 and the 8 meshes of the dagger ([[Donation Box]], `Assets/VFX/Flame/donation_box/mesh_ids.txt`) | MoveFX.Aura | Medium until checked live | 2026-12-23 |
 
 ## Fixed
-Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 153.
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 155.
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
