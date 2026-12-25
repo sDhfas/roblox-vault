@@ -6,14 +6,14 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
-### 2026-12-25 (night): Lobby without fights, Kamo's bow, Kashimo's staff, AFK world. Place versions 634 to 639, not published
+### 2026-12-25 (night): Lobby without fights, Kamo's bow, Kashimo's staff, AFK world. Place versions 634 to 642, not published
 - **Lobby:** the training dummy is gone (`ServerStorage.Backups.TrainingDummy_20261225`) and nobody can fight or hold a weapon outside a round (`Services.FightGate`). Developers can while NO COOLDOWNS is on.
 - **Kamo's bow** lies level beside him while he runs (Bugs #143).
-- **Kashimo has a real staff:** dark steel, a line of lightning round it, two electrode heads. `ReplicatedStorage.KashimoAssets` (Staff, and StaffHot = the same all in light), source `Assets/ReggieStar/kashimo_staff.glb`, asset 95828056879774. On his back, and in his hand for Nyoi Rush and Lightning Rod. `KashimoFX` builds nothing out of blocks any more.
+- **Kashimo's staff after the user's picture:** long, plain, red-brown lacquer, black bound ends, brass rings and balls. `ReplicatedStorage.KashimoAssets` (Staff, and StaffHot = the same all in light), source `Assets/ReggieStar/kashimo_staff2.glb`, asset 86588651657553. On his back, and in his hand for Nyoi Rush and Lightning Rod. The first one with claws lies in `ServerStorage.Backups.KashimoAssets_LightningStaff_20261225`.
 - **AFK world:** walking through either gate is enough. After `Afk.Rejoin` = 10 minutes a player is sent into the game again and put straight back there, without the start menu. This real rejoin only happens in a live server: in Studio only the arriving half could be tested.
 - **The game goes to the group Cursed Throne Studios:** accepted, Roblox was still working on it.
 - For the friend, changed in your files: `AfkService`, `AfkController`, `Shared.Afk`, `DailyEmoteController`, `ShrineMenu`, `KamoBow`. Test switch in Studio: attribute `DbgAfkJoin` on ReplicatedStorage = arrive as after a rejoin.
-- Written but NOT in the place: the window for joining the group (5 lucky spins).
+- **Join the group, get 5 lucky spins:** the window comes right after PLAY (`Controllers.GroupInvite`, `OfferUI.Group`); the server checks the group and gives them once per player (`Services.GroupReward`, numbers in `Shared.GroupOffer`). Members get them without the window; in Studio developers always see it. Not tested: somebody who is not in the group yet.
 
 ### 2026-12-24 (21:22 to midnight): The order for the release. Place versions 595 to 629, not published
 The user, 21:22 and 21:27, in two long messages. Everything in them is in the place, and since 23:55 everything that is sold exists on Roblox, too.
