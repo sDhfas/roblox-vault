@@ -6,6 +6,27 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-24 (21:22 to midnight): The order for the release. Place versions 595 to 629, not published
+The user, 21:22 and 21:27, in two long messages. Everything in them is in the place, and since 23:55 everything that is sold exists on Roblox, too.
+
+- **[[Sorcerer Killer - Weapons|Sorcerer Killer]] fights with his body** when he holds nothing: Rushdown, Falling Axe, Blind Side, Breaker. He does about twice the damage of the other classes with every key, on purpose ("since hes a paid character").
+- **Pistol with a weapon in his hand:** he tosses the weapon to the other hand, the creature spits the pistol out, he catches it out of the air and shoots.
+- **Staff:** the first rod is in his hand, the other two hang from it with real weight and drag behind him like the sword. The fourth stroke swings one arm, not two.
+- **[[Kagari]]:** all her effects are white and black. Her sword is half as long again (0.54 to 0.80 of its first size), she holds it like the Sorcerer Killer, and she walks differently in her entrance.
+- **[[Boss Balance]], big update:** the boss hits harder, a full team needs longer for him, nearly every ability of the classes has about a third more cooldown. A boss can't be pushed around or slowed for long any more, however many people hit him.
+- **Developers are only sDhfas and Godzill0102**, also in Studio. **[[Admin Panel]]**: type a username, give him everything or the DEV menus, take it back.
+- **[[Style Slots and Lucky Spins]]:** four slots (free, 10,000 Gold, 150 Robux, 250 Robux), a SPINS page in the shop, windows that come up when Gold or lucky spins are missing, the first-buy deal with its countdown, 10 spins in the First Seal bundle.
+- **[[Leaderboards and Champions]]:** MOST WINS and ROUNDS SURVIVED count now, the top 3 of all three boards stand in front of them with their avatars. **The No. 1 donator has the Sorcerer Killer for as long as he is No. 1**, the sign over the donation box says so.
+- **[[Phone Layout]]:** double tap to hit, pushing the stick all the way runs, everything that is not the fight is behind one button.
+- **[[Map Check 2026-12-24]]:** lobby and city checked and repaired, the quarry only looked at.
+- **Tested** alone in one muted window: every new move by damage, gold window, lucky spin and its deal, slots, admin panel, champions, the No. 1 donator, a phone (simulated Galaxy A06) and a tablet, a round in the city, and a walk over stairs, curbs and through the wrecks. What a boss gets of shoves and slows was measured too. No script error.
+- **Not tested:** a purchase with real Robux, saving (Studio has no access to the saves), a round with real people, a real phone, how it sounds.
+- **On Roblox since 23:55** (user, 23:48: "create them 3rd slot will be 150 robux and the 4th will be 250 robux gamepasses"): **1 Lucky Spin** (49, product 3751812741), **5 Lucky Spins** (199, 3751812884), **Fourth Style Slot** (250, gamepass 2133093050), the third slot from 199 to **150** (2132288094). Each has its own pixel icon (`Assets/VFX/Flame/shop_art/store/`). The first lucky spin was tried out with made-up receipts: 5 the first time, 1 the second time, the same receipt twice counts once.
+- **All 15 gamepasses have an icon and a description** (user, 23:48). New texts: both slots, Technique Vault (it switches the styles in the slots now), King's Candidate (the boss is not always Sukuna any more), Auto Roll, Skip Animation, First Seal bundle (+10 spins).
+- **Noritoshi Kamo hits harder** (user, 23:52: "is everyone balanced also?"): he did a little over half of what the others do. Arrows 6 6 7 13 to 9 9 11 19, Piercing Blood 26 to 34, Blood Edge 8 to 11 per blade, Crimson Snare 10 to 16. Table of all classes in [[Boss Balance]].
+- **Somebody else worked in the same place this evening:** an animation audit (`Shared.Feet`, two spots in `RigAnimator`), a first style for somebody who has never rolled (`MatchService`, `ClassService.First`), the AFK world and the daily emotes. Nothing of that was changed or overwritten.
+- **For the friend, small edits in your files:** `DonationService` (`First()`, `Top()`), `ShopService` (lucky products, the deal, NeedGold), `AuraCrateService` (Gold window, `Everything(player)`), `ClassService` (four slots, `Granted`, `IsOwner`, `Refresh`), `RollService`, `RollUI`, `RollController`, `ShopUI`, `ShopUI.Store`, `ShopController`, `AuraUI`, `AuraController`, `DashController` (where its button is on a phone), `DevMap`, `Shop.Catalog`. Bushes of yours that stood in the stream are on the bank now (`Workspace.Shrubs.Garden`).
+
 ### 2026-12-24 (16:47 to 21:05) — Evening order: the Sorcerer Killer and Kagari. Place versions 583 to 594, not published
 The user, 16:47, in one long message. Everything in it is in the place. Backup of all scripts as they were: `ServerStorage.Backups.EveningOrder_20261224`.
 

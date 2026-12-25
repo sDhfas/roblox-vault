@@ -1,5 +1,6 @@
 # Shop icons: drawn as flat shapes at 16x, brought down to 24 x 24 pixels by majority, dark outline, written as rectangles (same format as Shared.Aura.Icons)
-import numpy as np, cv2, math, sys
+import numpy as np, cv2, math, os, sys
+HERE=os.path.dirname(os.path.abspath(__file__))
 N,S=24,16
 INK=(14,10,20)
 def h(c): return tuple(int(c[i:i+2],16) for i in (0,2,4))
@@ -144,6 +145,13 @@ i=new("Lucky"); i.poly([(2,8),(22,8),(22,11),(20.4,12.4),(22,14),(22,17),(2,17),
 i=new("Crate"); i.rect(3,9,18,12,"6A3A28"); i.rect(2.4,6,19.2,5,"A86838"); i.rect(2.4,6,19.2,1.2,"D89858"); i.rect(5.6,6,2,15,G[2]); i.rect(16.4,6,2,15,G[2]); i.rect(10,9.4,4,4.6,G[1]); i.rect(11.4,11,1.2,1.6,"3A1E18")
 # ------------------------------------------------------------ rectangles
 i=new("Slot"); i.rect(1,4,7,16,"40D68C"); i.rect(1,4,7,2,"A0FFD0"); i.rect(2.4,7.4,4.2,9.4,"124030"); i.rect(8.6,4,7,16,"FFC848"); i.rect(8.6,4,7,2,"FFF0B0"); i.rect(10,7.4,4.2,9.4,"5A3810"); i.rect(16.2,4,7,16,"A860FF"); i.rect(16.2,4,7,2,"E0C0FF"); i.rect(17.6,7.4,4.2,9.4,"2A1048"); i.rect(18.8,9,1.9,6,"FFFFFF"); i.rect(16.8,11,5.9,1.9,"FFFFFF")
+# 2026-12-24, 23:48: the fourth style slot is a pass of its own, so it has a picture of its own: three slots with something in them, one with a plus
+i=new("Slot4")
+for q,(X,Y,c,l,d) in enumerate([(1,1,"40D68C","A0FFD0","124030"),(12,1,"FFC848","FFF0B0","5A3810"),(1,12,"50A0FF","B8DCFF","102C5A"),(12,12,"FF5AA8","FFC0E0","4A0C30")]):
+    i.rect(X,Y,9.9,9.9,c); i.rect(X,Y,9.9,.9,l)
+    if q<3: i.rect(X+2,Y+3,5.9,4.9,d)
+    else: i.rect(X+1,Y+1,7.9,7.9,d)
+i.rect(16,14,1.9,5.9,"FFFFFF"); i.rect(14,16,5.9,1.9,"FFFFFF")
 D="0123456789abcdefghijklmnopqrstuvwxyz"
 # 2026-12-24 (master overhaul): skip pass, Robux slot, free slot, AFK world
 i=new("Skip"); i.poly([(2,4),(11,12),(2,20)],"FF5A96"); i.poly([(2,4),(11,12),(2,12)],"FF9AC0"); i.poly([(10,4),(19,12),(10,20)],"FFB450"); i.poly([(10,4),(19,12),(10,12)],"FFE0A0"); i.rect(19,4,3,16,"FFF4C0"); i.rect(21,4,1,16,"E0B060")
@@ -177,5 +185,5 @@ if __name__=="__main__":
         p=ic.px(); a,b,k=rects(p); assert len(a)//6<=36; tot+=k; lines.append('\t%s = { "%s", "%s" },'%(n,a,b))
         t=np.full((N+4,N+4,3),(26,18,34),np.uint8); m=p[...,3]>0; t[2:-2,2:-2][m]=p[...,:3][m]; t=cv2.resize(t,None,fx=6,fy=6,interpolation=cv2.INTER_NEAREST); cv2.putText(t,n,(4,162),cv2.FONT_HERSHEY_SIMPLEX,.42,(230,220,240),1); tiles.append(t)
     while len(tiles)%9: tiles.append(np.full_like(tiles[0],20))
-    sheet=np.vstack([np.hstack(tiles[r:r+9]) for r in range(0,len(tiles),9)]); cv2.imwrite("/home/claude/shop/art/sheet.png",sheet[...,::-1])
-    open("/home/claude/shop/art/icons.lua","w").write("\n".join(lines)); print(len(A),"icons",tot,"rects",sum(map(len,lines)),"chars")
+    sheet=np.vstack([np.hstack(tiles[r:r+9]) for r in range(0,len(tiles),9)]); cv2.imwrite(os.path.join(HERE,"icons.png"),sheet[...,::-1])
+    open(os.path.join(HERE,"icons.lua"),"w").write("\n".join(lines)); print(len(A),"icons",tot,"rects",sum(map(len,lines)),"chars")

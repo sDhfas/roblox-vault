@@ -10,9 +10,23 @@ In the scripts he is still `Kurogane`, his shown name stands in `Shared.Characte
 > [!note] The user, 2026-12-24, 14:21
 > "sorcerer killers m1s are messed up he like flips his blade whenver he is done m1ing eh also doesnt have 3 special abilities per weapon he brings out the staff is 3 nunchucks its m1s look bad and the daggers m1s look horrible fix all of this"
 
+## With empty hands (user, 24 Dec 21:22)
+> "Sorcerer killers base kit should have him aka when he has no weapons pulled out physical attacks like rushdowns and stuff instead of pulling out weapons"
+
+| Key | Move | Damage | Cooldown | In short |
+|---|---|---|---|---|
+| 1 | **Rushdown** | 6 6 7 6 8 9 20 = 62 | 16 s | he is on somebody up to 38 studs away and hits seven times, the last one is a kick. Nobody there: one long straight, 18 |
+| 2 | **Falling Axe** | 56, 36 at the rim | 20 s | up, over, and down heel first where he points |
+| 3 | **Blind Side** | 11 11 13 28 = 63 | 23 s | gone, and there: from the left, from the right, from behind, from above |
+| 4 | **Breaker** | 86 near, 48 far | 30 s | everything stands still, then one straight |
+
+He is far stronger than the others on purpose (paid, and the prize of the No. 1 donator): about twice their damage with every key. Numbers `Shared.KuroData`, server `Services.KuroHands`, looks `Shared.KuroFists`, clips `Shared.BlenderKuro5` (`Assets/Night 2026-12-24/k23_sources.zip` and `k23_clips.zip`).
+
+**The pistol is key 4 only while he holds a weapon:** he tosses the weapon to the other hand, the creature spits the pistol out, he catches it and shoots.
+
 ## Keys
 - **Z, X, C** or the three buttons at the left: katana, dagger, staff. The same key again puts it away.
-- **1, 2, 3** belong to the weapon in his hand, **4** is the pistol. With empty hands: Snapshot, Null Break, Phantom Arc, Threefold Crush as before.
+- **1, 2, 3** belong to the weapon in his hand, **4** is the pistol. With empty hands: see above.
 - He keeps the weapon while he uses its abilities.
 - **One weapon at a time** (user, 24 Dec 16:47). Another weapon, or the pistol, while he holds one: he puts it away, the creature digests it, then the other one comes by itself (the button says NEXT, press it again and he does not want it any more). Bars under the names show the digestion. Until it is over nothing comes out, but he can fight with his fists, run and dash.
 
@@ -34,8 +48,10 @@ In the scripts he is still `Kurogane`, his shown name stands in `Shared.Characte
 | Dagger | **Null Break** 7 + 10, 17 s. Breaks what somebody is winding up | **Reel In** 8 + 12, 18 s. 46 studs on the chain, pulls one player to him. A boss is too heavy: he flies to the boss | **Chain Eclipse** 3 x 5 + 11, 20 s. Round him, 12.5 then 14 studs |
 | Staff | **Threefold Crush** 34, 22 at the rim, 24 s | **Rattling Storm** 4 x 4 + 12, 17 s. He walks into them | **Full Extension** 24 near, 15 far, 14 s. 21 studs, throws them back |
 
-The first ability of each weapon is the same as with empty hands (same damage, one cooldown for both), it only begins sooner.
+The table shows the cooldowns until 24 Dec, 21:22. Since the balance update they are about a third longer, the numbers that count are in `KuroData`.
 Strokes: katana 6 7 7 6 10, dagger 7 7 8 14, staff 7 7 8 14. The same numbers and gaps as before. The last one with the dagger goes into the throat (user: "should be a lethal throat stab"): one point, one thin line, the world black and white for a blink, then he tears it out to the side.
+
+**The staff since 24 Dec, 21:22:** the first rod is in his right hand, the other two hang from it like weights on a rope and drag over the floor behind him (`KuroRope`). It never comes back into both hands. The fourth stroke swings one arm.
 
 ## Where things are
 | What | Where |

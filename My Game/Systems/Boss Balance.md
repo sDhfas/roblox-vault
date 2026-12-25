@@ -5,6 +5,44 @@ created: 2026-12-24
 # Boss Balance: 20,000 health and the size of the team
 Part of [[Master Overhaul - Progress]] (phase 1). Numbers live in `Shared.EventConfig.Boss` (Health, Team, Damage), the health itself in `Config.Boss.MaxHealth`.
 
+## Since 24 December, 21:22 (this part counts, the older one below explains the idea)
+The user: "do a major balance update the bosses should be op and keep in mind multiple people are going to be hitting them alot at once up the cooldowns on almost all abilities".
+
+- Health stays 20,000. A survivor's hit = its own number x **(16.5 / n) ^ 1.2**.
+- The boss's own hits: 1.12 + 0.05 per survivor, at most 2.15. Fewer than five survivors: 0.55 / 0.78 / 1.02 / 1.22.
+- Nearly all abilities of the classes: about a third more cooldown.
+- A boss is hard to move: a third of a shove, one every 0.9 s, none while he does a move of his own. Slows: at most 1.4 s in a row, then 4 s without. Measured with somebody slowing him all the time: slowed 2.7 of 10 seconds, stunned 3.4 of 10.
+
+| n | a hit counts | boss's own hits | light punch (7) | big move (45) | average fight | survivors win |
+|---|---|---|---|---|---|---|
+| 1 | x28.9 | x0.55 | 202 | 1,301 | 64 s | 7 % |
+| 2 | x12.6 | x0.78 | 88 | 566 | 88 s | 9 % |
+| 3 | x7.7 | x1.02 | 54 | 348 | 98 s | 7 % |
+| 5 | x4.2 | x1.37 | 29 | 189 | 122 s | 12 % |
+| 8 | x2.4 | x1.52 | 17 | 107 | 159 s | 28 % |
+| 10 | x1.8 | x1.62 | 13 | 82 | 176 s | 39 % |
+| 15 | x1.1 | x1.87 | 8 | 50 | 207 s | 59 % |
+| 20 | x0.8 | x2.12 | 6 | 36 | 222 s | 69 % |
+
+### The classes against each other
+Worked out from the numbers (user, 23:52: "is everyone balanced also?"). "Dummy" = damage per second on somebody who stands still. "Boss fight" = fists reach the boss 40 % of the time, shots hit 75 %, abilities 65 to 70 %. Those shares are a guess, not measured.
+
+| Class | Rarity | Dummy | Boss fight |
+|---|---|---|---|
+| Noritoshi Kamo | Common, shoots | 11.0 (was 7.7) | 8.0 (was 5.6) |
+| Mai Zenin | Uncommon, shoots | 12.5 | 9.0 |
+| Choso | Uncommon | 15.0 | 7.4 |
+| Reggie Star | Rare, throws | 13.8 | 10.1 |
+| Ryu Ishigori | Rare | 14.9 | 7.8 |
+| Mechamaru | Rare | 15.7 | 7.6 |
+| Hajime Kashimo | Legendary | 18.1 (without his awakening) | 8.8 |
+| Yuki Tsukumo | Legendary | 17.0 | 7.8 |
+| **Sorcerer Killer**, fists | paid | 30.6 | 15.2 |
+
+He is about twice as strong as the rest on purpose. If one class turns out too strong with real people, Reggie is the first to look at.
+
+**The table with n above is simulated, not played** (900 fights each, one player in ten is the Sorcerer Killer, average players). If small teams never win with real people, change `Team.Full` first, `Damage.Small` after that.
+
 ## The rule
 **Every boss has exactly 20,000 health.** It never changes any more: not with the number of players, not when somebody leaves.
 

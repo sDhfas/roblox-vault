@@ -11,13 +11,16 @@ The spin draws the map first. If it is the quarry, the boss is Kagari ([[Boss an
 > "dont call them maki or jinichi" · "The boss sword girl should be a fast flashy character who is flash stepping quickly onto them and stabbing them" · "i want realistic sword sounds" · "she seems a bit lacking for a boss in her moves. Make her dash better"
 
 ## Her look
-Head, shirt and trousers from the catalog (the user's links), skin in the colour of the head, no gloves, no belts, no model of our own. Sword at 0.54 of its first size, it is in the sheath on her back until she draws it in the entrance, afterwards the empty sheath stays there. `Services.CharacterLook`, `ReplicatedStorage.Characters.Kagari`.
+Head, shirt and trousers from the catalog (the user's links), skin in the colour of the head, no gloves, no belts, no model of our own. Sword at 0.80 of its first size (it was 0.54 until the user said on 24 Dec, 21:22: "make the sword that kagari uses bigger"), it is in the sheath on her back until she draws it in the entrance, afterwards the empty sheath stays there. `Services.CharacterLook`, `ReplicatedStorage.Characters.Kagari`.
 
 > [!warning] Never leave an accessory anchored in `Characters.Kagari.Model`
 > On 24 December one was, and she could not walk for three hours. `CharacterLook.quiet` lets go of everything now.
 
+## White and black
+All her effects are white and black (user, 24 Dec 21:22: "Kagari should have white and black vfx not pink"). The pink ones are in `ServerStorage.Backups.Ink_20261224_pink`.
+
 ## How she moves
-She stands, walks and runs with the clips of the Sorcerer Killer (user, 24 Dec 16:47: "sorcerer killer and kagari should share most animations like idle run and walk"): `Shared.CharacterBody`, `Styles.Kagari`. The sword trails low behind her. Every clip of hers begins and ends in that stance.
+She stands, walks and runs with the clips of the Sorcerer Killer (user, 24 Dec 16:47: "sorcerer killer and kagari should share most animations like idle run and walk"): `Shared.CharacterBody`, `Styles.Kagari`. The sword trails low behind her. Every clip of hers begins and ends in that stance. She holds the sword like him, too, and it drags over the floor behind her (`Shared.BladeDrag`).
 
 ## Moves
 | Key | Move | In short |
@@ -31,7 +34,7 @@ She stands, walks and runs with the clips of the Sorcerer Killer (user, 24 Dec 1
 > [!important] One phase only (user, 2026-12-24, 16:17)
 > "neither of the bosses will have a 2nd phase". The film at half of her health, the stronger forms (`BlinkA`, `FlurryA`, `CounterA`) and the fifth move **Awakened Rush** belonged to it and are not used. They are still in the scripts: `EventConfig.Boss.Phase2.On`.
 
-M1: three quick cuts and one long one.
+M1: three quick cuts and one long one. With the longer sword she reaches further (10 to 10.8 studs instead of 8.6 to 9.4) and stands a step further away from whoever she hits.
 
 ## Where things are
 `KagariService`, `KagariRound` (the round), `Shared.KagariData / KagariFX / KagariFilm`, her dash `Shared.FlashDash` (she shares it with the Sorcerer Killer), clips `Shared.BlenderKagari2, 3, 4` (Blender: `Assets/Animation/k22/kag20.py`). Her name: `ReplicatedStorage.CHANGE_NAMES_HERE`, the names of her moves: `Shared.CharacterNames`. Sounds: `Shared.SFX`, rows `steel_*`, only recordings of real blades.

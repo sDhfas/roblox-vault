@@ -38,9 +38,15 @@ def put(im, name, cx, cy, scale):
     sh = Image.new("RGBA", ic.size, INK + (0,)); sh.putalpha(ic.split()[3].point(lambda v: 150 if v else 0))
     im.paste(sh, (cx - ic.width // 2 + 8, cy - ic.height // 2 + 12), sh)
     im.paste(ic, (cx - ic.width // 2, cy - ic.height // 2), ic)
+GLYPH = {"x": ["...", "#.#", ".#.", "#.#", "..."], "5": ["###", "#..", "##.", "..#", "##."]}
+def word(im, s, x, y, k):                                    # white pixel letters with a dark rim: (s, x, y, size of one pixel)
+    px = [(x + (q * 4 + i) * k, y + j * k) for q, ch in enumerate(s) for j, row in enumerate(GLYPH[ch]) for i, v in enumerate(row) if v == "#"]
+    d = ImageDraw.Draw(im); r = max(4, k // 2)
+    for a, b in px: d.rectangle((a - r, b - r, a + k - 1 + r, b + k - 1 + r + 4), fill=INK)
+    for a, b in px: d.rectangle((a, b, a + k - 1, b + k - 1), fill=(255, 255, 255))
 def make(out, key, c1, c2, parts):
     im = back(c1, c2)
-    for p in parts: put(im, *p)
+    for p in parts: (word if p[0] == "x5" else put)(im, *p)
     im.save(os.path.join(out, key + ".png"))
     return im
 M = 256
@@ -53,6 +59,9 @@ LIST = {
  "Pass_AutoRoll": ((255,90,150),(255,180,80),[("AutoRoll",M,M,14)]), "Pass_Forge": ((255,130,60),(120,60,60),[("Forge",M,M,14)]),
  "Pass_SkipRoll": ((255,90,150),(255,214,110),[("Skip",M+6,M,13)]),
  "Pass_StyleSlot": ((170,96,255),(255,200,90),[("Slot",M,M,14)]),
+ "Pass_StyleSlot4": ((255,120,200),(170,96,255),[("Slot4",M,M,13)]),
+ "Lucky_L1": ((255,200,80),(255,90,150),[("Lucky",M,M,17)]),
+ "Lucky_L5": ((255,170,60),(200,60,240),[("Lucky",M-52,M-104,10),("Lucky",M+30,M-58,10),("Lucky",M-40,M-12,10),("Lucky",M+42,M+34,10),("Lucky",M-28,M+80,10),("x5",268,318,22)]),
  "Pack_P1": ((190,170,140),(110,90,80),[("Cash1",M,M,14)]), "Pack_P2": ((110,210,150),(50,120,110),[("Cash2",M,M,14)]), "Pack_P3": ((100,180,255),(80,80,200),[("Cash3",M,M,14)]),
  "Pack_P4": ((255,200,80),(230,90,50),[("Cash4",M,M,14)]), "Pack_P5": ((255,120,50),(255,210,90),[("Cash5",M,M,14)]), "Pack_P6": ((240,40,60),(255,190,70),[("Cash6",M,M,14)]),
  "Bundle_FirstSeal": ((120,190,255),(236,240,255),[("Talisman",M,M-16,14),("Coin",356,356,5)]),
@@ -64,7 +73,7 @@ LIST = {
 if __name__ == "__main__":
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     ims = [(k, make(out, k, *v)) for k, v in LIST.items()]
-    sheet = Image.new("RGB", (8 * 200, 3 * 200), (30, 28, 36))
+    sheet = Image.new("RGB", (8 * 200, -(-len(ims) // 8) * 200), (30, 28, 36))
     mask = Image.new("L", (190, 190), 0); ImageDraw.Draw(mask).ellipse((0, 0, 189, 189), fill=255)
     for i, (k, im) in enumerate(ims): sheet.paste(im.resize((190, 190), Image.LANCZOS), ((i % 8) * 200 + 5, (i // 8) * 200 + 5), mask)
     sheet.save(os.path.join(here, "store_sheet.png")); print(len(ims), "pictures")

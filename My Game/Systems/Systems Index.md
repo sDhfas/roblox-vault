@@ -27,3 +27,8 @@ Back to [[00 Start Here]] · template: [[_System Template]]
 | [[Only Bosses Stun]] | Done | StatusService (Slow, Drag), CasterKit | the user's rule, how slows work |
 | [[Drawn Effects (Ink)]] | Done | Shared.InkKit / InkMesh, MoveFX.Ink | the drawings every class uses, rules for new ones |
 | [[Options Card and Guide]] | Waiting for review | MusicController, Shared.Comfort, OptionsService, LobbyWelcome, FallGuard | sound and camera shake for players, three lines for new players, the net under the city |
+| [[Admin Panel]] | Waiting for review | AdminService, AdminPanel | give a username everything or the DEV menus |
+| [[Style Slots and Lucky Spins]] | Waiting for review | ClassService, RollService, RollUI, ShopService, OfferUI, Shared.Shop.Catalog | four slots, spins for Gold, lucky spins, first-buy deal |
+| [[Leaderboards and Champions]] | Waiting for review | RecordService, LobbyStatues, KillerService, KillerPass, DonationService | three boards, top 3 with avatars, No. 1 donator gets the Sorcerer Killer |
+| [[Phone Layout]] | Waiting for review | PhoneHud, TouchLayout, CombatController, MovementController | double tap, one menu button |
+| [[Map Check 2026-12-24]] | Done (lobby, city) | tools in the repository | how the maps are checked by script |
