@@ -6,6 +6,24 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-24 (16:47 to 21:05) — Evening order: the Sorcerer Killer and Kagari. Place versions 583 to 594, not published
+The user, 16:47, in one long message. Everything in it is in the place. Backup of all scripts as they were: `ServerStorage.Backups.EveningOrder_20261224`.
+
+- **The names have a script of their own: `ReplicatedStorage.CHANGE_NAMES_HERE`** (Kagari, Katana, Staff, Dagger). Write between the quotation marks, save, done. A typing mistake in there does not break the game, then the old names stay. Everything else is still in `Shared.CharacterNames`.
+- **[[Kagari]]** stands, walks and runs like the Sorcerer Killer ("should share most animations"). Her left arm was stuck to a sheath that is on her back now, that is over. All her clips are new from Blender and end in his stance.
+- **Her entrance is new:** she walks up with the head in her hand, stops, looks at it, tosses it to the side, then her hand goes over the shoulder, the blade slides out of the sheath on her back, one cut, the point at the camera.
+- **[[Sorcerer Killer - Weapons]], one weapon at a time:** he puts it away before another one comes out, the creature swallows it and digests it (one sees it in its belly, it sleeps over it and burps). Ask for another weapon meanwhile and it comes by itself.
+- **The staff comes out in three pieces**, one pull for each rod. Then he brings the loose rods round to his front with the wrist, and his left hand takes the last one out of the air. It goes back in in three gulps. It is a real rope now that does not go through him.
+- **Nothing goes through him any more** when a weapon comes out or goes in. Measured in the game picture by picture (numbers in the note).
+- **Flash step** when he has stood still for a while: he goes down and gathers himself, is torn into level strokes, and is somewhere else. No purple copies, nothing breaks on the floor. **His dash is the same thing**, like Kagari's: 24 studs ahead, 18 back, 19 to the sides, every 2.2 s, no damage.
+- **The last stroke with the dagger** goes into the throat. Damage and moment as before (14).
+- **Late sounds:** a sound needed 0.35 to 0.43 s before it really started, now 0.02 to 0.04 s (30 of them measured, [[Bugs]] #130). His whooshes were moved so that one hears them with the cut.
+- **Picture of the Sorcerer Killer:** a pixel dagger on its chain (18 x 18) on his card in the DEV list.
+- **Tested:** alone, in one muted window: every weapon out and in with the clipping meter, asking for another one, changing one's mind, the pistol with a weapon in his hand, all 13 abilities and all strokes by damage (as before), both dashes, also from the side of somebody who watches (a second body that gets the same messages), the entrance, one whole round in the quarry. No error in the output.
+- **Not tested:** a round with real other players on it (needs more windows, ask first), a phone, a live server. The sounds were measured, not heard.
+- **Left as it is:** in some strokes and abilities with the staff the end of the first rod still goes into his chest for a few pictures (up to 0.4 studs in Threefold Crush, Rattling Storm and Full Extension). The order was about taking out and putting away.
+- **For the friend:** `CombatController` starts the swing sound of a stroke with a weapon 0.10 s before the hit instead of 0.08 s and plays `kuro_swing` for the staff. `SFX` keeps every sound loaded (folder `SoundService.SFXBank`, only on the client). `KagariDash` is gone, `Shared.FlashDash` lends numbers to `DashData` for both of them. Your files are unchanged.
+
 ### 2026-12-24 (01:51 to the afternoon) — The big overhaul before the release. Place versions 493 to 582, not published
 Full report with all numbers: [[Night Report 2026-12-24]]. Copies of the place on sDhfas's PC: `Claude outputs/Place backups/`.
 

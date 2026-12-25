@@ -11,6 +11,8 @@ created: 2026-12-24
 - A stun, a grab, a hit (more than 3 health) or a wall ends it. A punch or move out of the dash takes the last 0.1 s of speed with it.
 - **It protects from nothing.** It only takes you out of the way.
 
+- **Kagari and the Sorcerer Killer have a dash of their own**: gone, and there. `Shared.FlashDash` lends their numbers to `DashData` on their own screen and draws it, everything here stays as it is. The way is checked on the server (`KagariService.onDash`, `KuroService.onFlash`).
+
 ## How
 | Part | What |
 |---|---|

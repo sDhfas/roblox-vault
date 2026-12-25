@@ -5,7 +5,7 @@ created: 2026-12-24
 # Sorcerer Killer: his weapons
 Back to [[00 Start Here]] · how he walks and draws: [[Kurogane - R6 weapons and movement]] · drawings: [[Drawn Effects (Ink)]]
 
-In the scripts he is still `Kurogane`, the shown name stands in `Shared.CharacterNames`.
+In the scripts he is still `Kurogane`, his shown name stands in `Shared.CharacterNames`. **The names of the three weapons: `ReplicatedStorage.CHANGE_NAMES_HERE`.**
 
 > [!note] The user, 2026-12-24, 14:21
 > "sorcerer killers m1s are messed up he like flips his blade whenver he is done m1ing eh also doesnt have 3 special abilities per weapon he brings out the staff is 3 nunchucks its m1s look bad and the daggers m1s look horrible fix all of this"
@@ -13,7 +13,20 @@ In the scripts he is still `Kurogane`, the shown name stands in `Shared.Characte
 ## Keys
 - **Z, X, C** or the three buttons at the left: katana, dagger, staff. The same key again puts it away.
 - **1, 2, 3** belong to the weapon in his hand, **4** is the pistol. With empty hands: Snapshot, Null Break, Phantom Arc, Threefold Crush as before.
-- He keeps the weapon while he uses its abilities. For the pistol the creature takes it and gives it back.
+- He keeps the weapon while he uses its abilities.
+- **One weapon at a time** (user, 24 Dec 16:47). Another weapon, or the pistol, while he holds one: he puts it away, the creature digests it, then the other one comes by itself (the button says NEXT, press it again and he does not want it any more). Bars under the names show the digestion. Until it is over nothing comes out, but he can fight with his fists, run and dash.
+
+| | takes out | back down its throat after | then digests |
+|---|---|---|---|
+| Katana | 2.1 s | 1.10 s | 2.0 s |
+| Dagger | 1.6 s | 0.75 s | 1.5 s |
+| Staff | 2.6 s, three pulls | 1.53 s, three gulps | 2.0 s |
+| Moves of the empty hand | in the move | in the move | 0.9 s |
+
+`KuroData.Carry`, `Quick`, `QuickDigest`. Attributes of his character: `KuroWeapon`, `KuroDrawUntil`, `KuroDigestUntil`, `KuroNext`.
+- **The staff** ([[Bugs]] #131): three pulls, then the wrist brings the two loose rods past his right side to his front and his left hand takes the last one out of the air 0.7 s after the mouth has let go (`KuroRope`: `Swing`, `Catch`).
+- **Q** is his own dash, a flash step like Kagari's: 24 studs ahead, 18 back, 19 to the sides, every 2.2 s, no damage (`KuroData.Dash`, `Shared.FlashDash`).
+- He stands still for 25 s: he goes down, gathers himself, and is on his left, on his right, and where he was.
 
 | Weapon | 1 | 2 | 3 |
 |---|---|---|---|
@@ -22,7 +35,7 @@ In the scripts he is still `Kurogane`, the shown name stands in `Shared.Characte
 | Staff | **Threefold Crush** 34, 22 at the rim, 24 s | **Rattling Storm** 4 x 4 + 12, 17 s. He walks into them | **Full Extension** 24 near, 15 far, 14 s. 21 studs, throws them back |
 
 The first ability of each weapon is the same as with empty hands (same damage, one cooldown for both), it only begins sooner.
-Strokes: katana 6 7 7 6 10, dagger 7 7 8 14, staff 7 7 8 14. The same numbers and gaps as before.
+Strokes: katana 6 7 7 6 10, dagger 7 7 8 14, staff 7 7 8 14. The same numbers and gaps as before. The last one with the dagger goes into the throat (user: "should be a lethal throat stab"): one point, one thin line, the world black and white for a blink, then he tears it out to the side.
 
 ## Where things are
 | What | Where |
@@ -32,14 +45,31 @@ Strokes: katana 6 7 7 6 10, dagger 7 7 8 14, staff 7 7 8 14. The same numbers an
 | Which keys | `Shared.ClassData`: `Classes.Kurogane.Weapons`, `KitFor` |
 | Weapon in his hand, rest, strokes | `Shared.KuroFX` |
 | Looks and sounds of the abilities | `Shared.KuroMoves` |
-| Body clips | `Shared.BlenderKuro2` (strokes), `Shared.BlenderKuro3` (abilities), made by `kuro20.py` and `export20.py` |
+| Body clips | `Shared.BlenderKuro2` (strokes), `Shared.BlenderKuro3` (abilities), made by `kuro20.py` and `export20.py`. `Shared.BlenderKuro4` (taking out, putting away, throat stab, flash step), made by `Assets/Animation/k22/kuro22.py` and `export_kuro.py` |
+| The staff on its way out and in | `Shared.KuroRope`, tried outside the game with `Assets/Animation/k22/rope` (README there) |
+| The creature: pulls, swallows, digests | `Shared.CurseWorm` (`Reach`, `Swallow`, `Digest`) |
+| Flash step | `Shared.FlashFX`, drawings `KuroBlur` and `KuroRush` (`Assets/VFX/Ink/kuro4_draw.py`) |
 | Drawings | `MoveFX.Ink.Kuro*`, made by `kuro2_draw.py`, `kuro3_draw.py` |
 | Buttons, keys, hotbar | `StarterPlayerScripts.KuroLoadout` |
 
-Sources: `Assets/Night 2026-12-24/kuro.zip`, `ink.zip`.
+Sources: `Assets/Night 2026-12-24/kuro.zip`, `ink.zip`, `k22_clips.zip`.
 
 ## The flip, so that nobody builds it in again
 After a stroke the edge pointed down, but the rest pose had the edge up. So the blade rolled half round its own length in a tenth of a second, after nearly every stroke. Now `KuroFX` asks which way is shorter (`READY` or `READY * OVER`) and takes its time (0.1 to 0.42 s), and every clip brings the weapon home without rolling. `run20.py` measures it ("roll").
+
+## Clipping, measured
+`NightProbe` (`ServerStorage.Backups.TestTools_20261224`) looks at every picture in the game: how deep is the middle line of every visible piece inside his body? In studs, the hand that holds it does not count.
+
+| | before | now |
+|---|---|---|
+| Katana out | head 0.28, forearm 0.36 (half a second) | head 0.09 (1 picture), forearm 0.17 |
+| Katana in | head 0.32 (26 pictures) | forearm 0.23, while he pushes the grip in |
+| Dagger out / in | leg 0.18 to 0.38 (its chain) / head 0.18 | head 0.07 (1 picture) / forearm 0.27 (4 pictures) |
+| Staff out | chest 0.41 (half a second), head 0.27, forearm 0.49 | forearm 0.15 (6 pictures) |
+| Staff in | head 0.11, forearm 0.49 | forearm 0.15 |
+
+The staff: 17 times taken out and put away with the meter, and 300 times taken out outside the game with 30 to 144 pictures a second: nothing in head, chest, legs or the other arm. The forearm is the one that holds the weapon. In about one of twenty a loose rod still makes a small jump on its way round (seen in the numbers only).
+**Still open:** strokes and abilities with the staff (the end of the first rod in his chest for a few pictures, up to 0.4).
 
 ## Tested
 - Alone on dummies: every stroke and ability by damage, stun at two moments of every ability, pistol with every weapon, stow, change, other class, death.
