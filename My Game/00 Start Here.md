@@ -1,7 +1,7 @@
 ---
 tags: [home]
 game: "Cursed Throne: Jujutsu Showdown"
-updated: 2026-12-24
+updated: 2026-12-25
 ---
 # 00 Start Here — Cursed Throne: Jujutsu Showdown
 
@@ -14,6 +14,8 @@ updated: 2026-12-24
 - Full details → [[Game Idea]]
 
 ## What's done
+- [x] **THE GAME IS PUBLIC** (2026-12-25, 13:00, place version 655): [[Changelog]]. https://www.roblox.com/games/92799164919819/ . Tested on Roblox's real servers with the user's main account: both maps, both bosses, shop, code, group gift, saving, AFK world, no error. New way into the class spin (out of the pool, floats down; **no flip and no superhero landing, he does not want them**). Only players of 16 and older for now. **Still open: [[00 Start Here#What's next|the list below]].**
+- [x] **Ready for the upload** (2026-12-25, morning, place version 649): [[Changelog]]. Game page with name, text, codes (CHRISTMAS is new) and his own thumbnail, 3 players start a round, five lucky spins for joining the group, **the game belongs to the group Cursed Throne Studios now**, no alcohol in any picture, rating form sent (Moderate). **Still open: [[00 Start Here#What's next|the list below]].**
 - [x] **The order for the release** (2026-12-24, place version 629, **not published**): [[Changelog]]. Sorcerer Killer with his fists, Kagari in white and black, [[Boss Balance|big balance update]], [[Admin Panel]], [[Style Slots and Lucky Spins|four slots, spins, lucky spins]], [[Leaderboards and Champions]], [[Phone Layout]], [[Map Check 2026-12-24|maps checked]]. Lucky spins and slots are on sale on Roblox, every gamepass has an icon and a description. **Still open: a round with real people, a real phone, a purchase with real Robux.**
 - [x] **Evening order: Sorcerer Killer and Kagari** (2026-12-24, place version 594, **not published**): [[Changelog]]. Kagari walks up with the head and draws from her back, both stand and walk alike, one weapon at a time with digestion, the staff in three pieces, flash step, throat stab, no late sounds. **Names of Kagari, katana, staff and dagger: `ReplicatedStorage.CHANGE_NAMES_HERE`.** Waiting for the user's look.
 - [x] **The big overhaul before the release** (2026-12-24, place version 582, **not published**): [[Night Report 2026-12-24]]. Lobby faster and closed, Grand Patron out, **[[Kagari]]** as the boss of the quarry, **[[Sorcerer Killer - Weapons]]** (new strokes, three abilities per weapon, keys Z X C), Kamo, Mai, Reggie, Mechamaru, Yuki, Kashimo and Sukuna's entrance reworked, **[[Only Bosses Stun]]**, no boss has a second phase, **the spin draws the map and the map decides the boss** ([[Boss and Map Reel]]), **[[Options Card and Guide]]**. Tested with 3 to 6 clients on one PC. Waiting for the user's look.
@@ -100,6 +102,15 @@ updated: 2026-12-24
 - [x] **World Cutting Slash revamp (2026-12-13, v253):** Blender hand-sign animation, chant captions (Scale of the Dragon / Recoil / Twin Meteors), impact frames, crescent, space split, fissure, layered sound cues with easy asset-id slots; server unchanged: [[REF - World Cutting Slash (video)]] · [[Changelog]]. Custom audio still to upload (Bugs #72)
 
 ## What's next
+000000000. **After the release (2026-12-25), the game is public:**
+    - A round with three real people, one of them on a phone. The user has a second account for it. Somebody who is not in the group presses YES in the group window.
+    - **Ads: not yet** (user, 25 Dec 13:20: first a test with friends). Then create.roblox.com/advertise: at least 5 ad credits a day, 1 credit = 263 Robux, credits can't be turned back. He has 2,732 Robux. Show him the exact total first, the ad account and its terms need his yes too.
+    - **A round keeps needing 3 players** (asked again on 25 Dec, his choice). Whoever is alone in a server can't fight.
+    - Players under 16: 100 age-checked players who really play within 60 days, and a fee of 1,000 Robux that comes back after 90 days ([[Tips and Tricks]], Publishing).
+    - An account in the AFK world for more than 10 minutes: is it sent into the game again and put back onto the island?
+    - One real purchase with an account that is no developer, then look at the group's funds.
+    - Payout 25 % Godzill0102, 75 % inthecenterofsolace: Creator Hub, group, Finances, Payouts. Roblox still blocks it for the new group (looked at on 25 Dec, after the move).
+    - Take the code CHRISTMAS out after Christmas (`ServerScriptService.PromoCodes`), and its line in the description of the game page.
 00000000. **Before publishing (2026-12-24):** the list with reasons is in [[Night Report 2026-12-24]], part 8.
     - Join a live server once with an account that has nothing to do with the game: does everything load ([[Bugs]] #85, #89)? For the owner's account all 2,578 meshes, 61 pictures and 151 sounds do.
     - Does saving work in a live server?

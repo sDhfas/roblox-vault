@@ -67,7 +67,7 @@ Aura crates: 1,000 / 2,000 / 3,500 / 6,500 ([[Aura System]]). In the GOLD part: 
 ## Promo codes: how to add one
 `ServerScriptService.PromoCodes`, one line per code. Only the server can read this file. Then save **and publish**.
 ```lua
-["RELEASE"] = { Gold = 500, Until = "2027-02-28" },
+["RELEASE"] = { Gold = 300, Spins = 5, Until = "2027-02-28" },
 ["MYCODE"]  = { Spins = 3, Crates = { Zenin = 1 }, Items = { "T_DayOne" }, Limit = 500 },
 ```
 - Rewards, any mix: `Gold`, `Spins`, `Lucky`, `Crates` (Zenin, Grade1, Disaster, Special), `Items` (ids from `Shared.Shop.Items`).
@@ -76,10 +76,11 @@ Aura crates: 1,000 / 2,000 / 3,500 / 6,500 ([[Aura System]]). In the GOLD part: 
 
 | Code now | Gives | Ends |
 |---|---|---|
-| CURSEDTHRONE | 300 Gold + title DAY ONE | never |
-| RELEASE | 500 Gold | 2027-02-28 |
-| SHOWDOWN | 2 class spins | never |
-| FIRST500 | name color FIRST LIGHT | after 500 players |
+| CHRISTMAS | 1,000 Gold + 10 lucky spins (2026-12-25) | never |
+| CURSEDTHRONE | 300 Gold + 5 class spins + title DAY ONE | never |
+| RELEASE | 300 Gold + 5 class spins | 2027-02-28 |
+| SHOWDOWN | 300 Gold + 5 class spins | never |
+| FIRST500 | 300 Gold + 5 class spins + name color FIRST LIGHT | after 500 players |
 
 ## How to change things
 - **A price:** Creator Hub > the game > Monetization > Passes or Developer Products. The shop always shows the real price from Roblox, no script to change.

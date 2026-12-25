@@ -5,6 +5,18 @@ created: 2026-12-24
 # Boss Balance: 20,000 health and the size of the team
 Part of [[Master Overhaul - Progress]] (phase 1). Numbers live in `Shared.EventConfig.Boss` (Health, Team, Damage), the health itself in `Config.Boss.MaxHealth`.
 
+## Since 25 December, 15:33 (this part counts)
+- Health = 35,000 + 10,000 x survivors at the start of the round (`Config.Boss.MaxHealth`, `EventConfig.Boss.PerSurvivor`).
+- A survivor's hit = its own number x (16.5 / n) ^ 1.2 x **health / (20,000 x Tough)**, Tough = 1.5. Without the last part nobody could win in the 5 minutes: with ten survivors 135,000 health at x1.8.
+- | survivors | health | a hit counts |
+  |---|---|---|
+  | 1 | 45,000 | x43.4 |
+  | 3 | 65,000 | x16.8 |
+  | 5 | 85,000 | x11.9 |
+  | 10 | 135,000 | x8.2 |
+  | 20 | 235,000 | x6.2 |
+- Not simulated again. Harder or easier boss: change `Tough` only.
+
 ## Since 24 December, 21:22 (this part counts, the older one below explains the idea)
 The user: "do a major balance update the bosses should be op and keep in mind multiple people are going to be hitting them alot at once up the cooldowns on almost all abilities".
 

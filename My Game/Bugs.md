@@ -20,10 +20,17 @@ Back to [[00 Start Here]] · see also [[Changelog]]
 | 89 | The 174 aura and crate meshes (v390) were uploaded by 1371724734, the place belongs to 3350812505. They load in Studio. **2026-12-24:** all 2,578 meshes of the game load for the account that owns the place (3350812505), which did not upload these, so the place may use them. Not checked: other players in a live server | Join the published game with an account that is neither of the two and open the aura shop. Empty crate pictures = no permission: paste `Assets/VFX/Flame/aura_meshes/mesh_ids.txt` into the game's Creator Hub page > Configurations > Permissions, together with the list of #85 and the 8 meshes of the dagger ([[Donation Box]], `Assets/VFX/Flame/donation_box/mesh_ids.txt`) | MoveFX.Aura | Medium until checked live | 2026-12-23 |
 
 ## Fixed
-Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 143.
+Numbers 68 to 87 were #40 to #59 in Ac3sz's copy until the two vaults were joined (2026-12-22). Next free number: 153.
 
 | # | Bug | Fix | Fixed on |
 |---|-----|-----|----------|
+| 152 | The default Roblox face showed through Sukuna's head accessory | The real head under it still had its face. `RoleService.wearPerson` takes the face off and keeps it off. **Next time:** do not hide the whole head, the accessory has gaps and one looks through him. | 2026-12-25 |
+| 151 | With shift lock on, one stayed stuck looking in one direction after a move | Every move and the dash remembered `AutoRotate` and put it back. When two overlapped, one put "off" back for good. `Shared.Turning` counts who holds: nobody holds = he turns. **Next time:** never save and restore AutoRotate, use `Turning.Hold / Release`. | 2026-12-25 |
+| 150 | At the class spin a black square with a note looked out from behind the slots | `MusicController` only hid its button during the old cutscene. It now hides while somebody is at the station (attribute `Rolling`) and during the film. | 2026-12-25 |
+| 149 | FORCE START alone on a live server: "Round cancelled: not enough eligible players" | `MatchService` allowed a round with one player only in Studio. A round a developer forces may start with one everywhere now. | 2026-12-25 |
+| 148 | FORCE START, MAP and ADMIN did not take a click in the live game (in Studio they did) | They stood at the top right, where Roblox's own player list lies. They are at the bottom left next to DEV now and go away while a big screen is open. **Next time:** nothing of ours at the top right. | 2026-12-25 |
+| 147 | Live, Roblox's player list covered the X of the shop, the chances at the class spin and LEAVE in the AFK world | New script `PlayerListKeeper`: the list is off while one of our big screens is open. | 2026-12-25 |
+| 146 | Whoever walked into the class spin just stood there, the flight out of the pool was gone | It got lost when the scene was rebuilt on 23 Dec. New clip and film, see [[Changelog]]. | 2026-12-25 |
 | 145 | The AFK gate fell apart into jagged pieces on low graphics, and walking through it did nothing | Roblox simplified its thin round meshes: `RenderFidelity` Precise. `AfkController` now notices whoever steps into a gate. | 2026-12-25 |
 | 144 | A second you stood where you had spawned | The copy for the emote of the day is made at your place and was only put on its pad once the camera came near. It is put there at once. | 2026-12-25 |
 | 143 | Kamo's bow stood upside down through his arm and wobbled while he ran | The carrying position `CARRY` in `KamoBow` was a mirror image, not a rotation (first axis -1). | 2026-12-25 |

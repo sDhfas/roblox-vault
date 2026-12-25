@@ -11,7 +11,7 @@ Back to [[00 Start Here]]
 | Slot | Price | Where |
 |---|---|---|
 | 1 | free | |
-| 2 | 10,000 Gold | `Config.Roll.SlotPrice` |
+| 2 | 5,000 Gold (until 25 Dec 10,000) | `Config.Roll.SlotPrice` |
 | 3 | 150 Robux | gamepass 2132288094 ("Extra Style Slot") |
 | 4 | 250 Robux | gamepass 2133093050 ("Fourth Style Slot") |
 
