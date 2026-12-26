@@ -6,6 +6,12 @@ Back to [[00 Start Here]] · see also [[Bugs]]
 
 Newest first.
 
+### 2026-12-25 (19:25): No more snap back, hits no longer break attacks. Place version 669, saved, not published yet (667 and 668 were saved by somebody else)
+- **Snap back when casting while moving** (user: "i go backwards sometimes when the animation plays"): [[Bugs]] 153. The server no longer moves Sukuna's body to turn him, his own machine does. Measured with 0.1 s of simulated lag: Flame Arrow 0 studs back (was 7.3), World Cutting Slash 0 (was 7.1), Cleave 0.2.
+- **Broken animations** (user: "the animations break sometimes"): [[Bugs]] 154. A hit now shakes the body and the punch or move goes on, for every class. A stun still breaks it off. Measured: a punch that is hit turns the arm 105 degrees (was 19) and keeps its step (19 studs/s, was 0).
+- Sukuna's 4th punch and Dismantle still carry him backwards on purpose (backflips).
+- Small edits in SukunaService, MoveController, RigAnimator, AnimClips. Backup: `ServerStorage.Backups.SnapFlinch_20261225`. Tested alone as Sukuna, no script errors. Not tested: real players, a phone.
+
 ### 2026-12-25 (16:22 and 16:26): Yuki is Rare, Ryu and Kashimo are Legendary. Place version 666, published about 16:31
 - User: "put yuki in the rare section and kashimo a legendary", then "make ryu a legendary". `Shared.ClassData`: two rarities (Kashimo already was Legendary) and the `Order`, so the lists go by rarity.
 - Normal / lucky spin now: Ryu and Kashimo 2.5 % / 10 % each, Yuki, Reggie and Mechamaru 5 % / 10 % each. Kamo, Mai and Choso as before. (Version 665 had only Yuki's change.)
